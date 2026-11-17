@@ -1,1 +1,128 @@
-/* You can add global styles to this file, and also import other style files */
+@import "bootstrap/scss/bootstrap";
+@import "@fortawesome/fontawesome-free/css/all.min.css";
+@import "aos/dist/aos.css";
+@import "bootstrap-icons/font/bootstrap-icons.css";
+@import url('https://fonts.googleapis.com/css2?family=Zalando+Sans+SemiExpanded:ital,wght@0,200..900;1,200..900&display=swap');
+$primary-color: #8080FF;
+$secondary-color: #bda8ff;
+$accent-blue: #68c3ff;
+$dark-navy: #141d3f;
+$dark-surface: #141d3f;
+$card-surface: #f7f7ff;
+$glass-bg: rgba(255, 255, 255, 0.08);
+$main-bg: #f3f5ff;
+$heading: #171b33;
+$text: #404c78;
+$white: #ffffff;
+$yellow-text: #bdff3e;
+$shadow-lg: 0 30px 80px rgba(58, 82, 148, 0.12);
+$shadow-md: 0 18px 42px rgba(71, 74, 137, 0.12);
+$radius-lg: 2rem;
+$radius-md: 1.25rem;
+$container: 1200px;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #fff;
+  color: $heading;
+  font-family:  "Zalando Sans SemiExpanded", sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-size: 16px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  font-weight: 700;
+  color: $heading;
+}
+
+.container {
+  width: min($container, calc(100% - 2rem));
+  margin: 0 auto;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0.9rem 1.6rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  text-decoration: none;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #8d7aff 0%, #6dc7ff 100%);
+  color: #fff;
+  box-shadow: 0 16px 40px rgba(116, 119, 255, 0.36);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.55rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(138, 126, 251, 0.12);
+  border: 1px solid rgba(164, 155, 255, 0.28);
+  color: #d7d5ff;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.eyebrow-dark {
+  background: rgba(121, 104, 255, 0.09);
+  border-color: rgba(93, 79, 176, 0.18);
+  color: #5148a8;
+}
+
+::selection {
+  background: rgba(121, 107, 255, 0.25);
+}
+.yellow-text{
+    color: $yellow-text !important;
+}
