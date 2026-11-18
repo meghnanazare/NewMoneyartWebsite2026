@@ -1,0 +1,88 @@
+<section class="moneyart-fintech-showcase" aria-labelledby="fintech-showcase-title">
+  <div class="moneyart-fintech-showcase-inner container-fluid">
+    <div class="moneyart-fintech-heading" data-aos="fade-up">
+<p class="moneyart-fintech-eyebrow">
+  <span aria-hidden="true" class="hr-right"></span>
+  <span class="eyebrow-text">
+    Build Your <span class="text-dark">Fintech</span><br>
+    Business with <span class="text-dark">Moneyart</span>
+  </span>
+</p>
+
+      <h2 id="fintech-showcase-title">
+
+        Turn your business vision into a scalable digital financial ecosystem with Moneyart.  
+        <span class="moneyart-fintech-heading-muted">From powerful APIs and white-label solutions</span>
+       to secure transactions and seamless integrations, <span class="moneyart-fintech-heading-muted">get everything you need to launch faster, serve more customers,</span>
+        and grow with confidence. 
+      </h2>
+  
+    </div>
+
+    <div class="moneyart-fintech-features" aria-label="MoneyArt platform features">
+      <div class="moneyart-fintech-feature">
+        <span class="moneyart-fintech-feature-icon"><i class="fa-solid fa-code-branch" aria-hidden="true"></i></span>
+        <span>Industry-leading APIs</span>
+      </div>
+      <div class="moneyart-fintech-feature">
+        <span class="moneyart-fintech-feature-icon"><i class="fa-solid fa-puzzle-piece" aria-hidden="true"></i></span>
+        <span>Seamless Integration</span>
+      </div>
+      <div class="moneyart-fintech-feature">
+        <span class="moneyart-fintech-feature-icon"><i class="fa-solid fa-chart-column" aria-hidden="true"></i></span>
+        <span>Real-time Reports</span>
+      </div>
+    </div>
+
+    <div class="moneyart-fintech-card-area">
+      <button
+        class="moneyart-fintech-stack-toggle"
+        type="button"
+        [attr.aria-expanded]="fintechShowcaseExpanded"
+        (click)="toggleFintechShowcase()"
+      >
+        {{ fintechShowcaseExpanded ? 'Collapse cards' : 'Explore audiences' }}
+        <i
+          class="fa-solid"
+          [class.fa-chevron-up]="fintechShowcaseExpanded"
+          [class.fa-chevron-down]="!fintechShowcaseExpanded"
+          aria-hidden="true"
+        ></i>
+      </button>
+
+      <div
+        class="moneyart-fintech-card-stack"
+        [class.moneyart-fintech-stack-expanded]="fintechShowcaseExpanded"
+        aria-label="MoneyArt solutions for different business types"
+      >
+        @for (audience of fintechAudiences; track audience.title) {
+          <article
+            class="moneyart-fintech-card"
+            [class.moneyart-fintech-card-retail]="audience.position === 'center'"
+            [class.moneyart-fintech-card-merchants]="audience.position === 'left'"
+            [class.moneyart-fintech-card-enterprise]="audience.position === 'right'"
+          >
+           
+            <h3>{{ audience.title }}</h3>
+            <p>{{ audience.description }}</p>
+
+            <div class="moneyart-fintech-illustration" aria-hidden="true">
+              <span class="moneyart-fintech-illustration-orbit"></span>
+              <span class="moneyart-fintech-illustration-main">
+                <i [class]="audience.icon"></i>
+              </span>
+              <span class="moneyart-fintech-illustration-detail">
+                <i [class]="audience.detailIcon"></i>
+              </span>
+            </div>
+
+            <a class="moneyart-fintech-check" href="#contact">
+              Check Now
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+          </article>
+        }
+      </div>
+    </div>
+  </div>
+</section>
