@@ -199,3 +199,946 @@
     height: 520px;
   }
 }
+.moneyart-trusted-section {
+  position: relative;
+  padding: 90px 0;
+  overflow: hidden;
+  background: #ffffff;
+
+
+.moneyart-trusted-card {
+  position: relative;
+  overflow: hidden;
+  padding: 105px 175px;
+
+  background-color: #20203A;
+  background-image: url('../../../../src/assets/Images/Group\ 1321315562.png');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+
+  border-radius: 296px;
+  isolation: isolate;
+
+  // Left ellipse image
+  &::before {
+    content: '';
+    position: absolute;
+    left: -178px;
+    top: 50%;
+    width: 450px;
+    height: 300px;
+    transform: translateY(-50%);
+
+    background-image: url('../../../../src/assets/Images/ellipse-1.svg');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  // Right ellipse image
+  &::after {
+    content: '';
+    position: absolute;
+    right: -175px;
+    top: 50%;
+    width: 450px;
+    height: 300px;
+    transform: translateY(-50%);
+
+    background-image: url('../../../../src/assets/Images/ellipse-2.svg');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+
+    pointer-events: none;
+    z-index: 0;
+  }
+}
+
+.moneyart-trusted-card > * {
+  position: relative;
+  z-index: 1;
+}
+  
+
+
+  /* =========================
+     BACKGROUND M
+     ========================= */
+
+  .moneyart-trusted-bg {
+  grid-area: 1 / 1;
+
+  width: 310px;
+  height: 310px;
+
+  background-image: url('../../../../src/assets/Images/m-logo.svg');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+
+  opacity: 0.9;
+
+  pointer-events: none;
+  }
+
+
+  /* =========================
+     CONTENT
+     ========================= */
+
+  .moneyart-trusted-content {
+
+    h2 {
+      margin: 0 0 12px;
+
+      color: #ffffff;
+
+      font-size: clamp(25px, 2.5vw, 36px);
+      line-height: 1.08;
+
+      font-weight: 500;
+      letter-spacing: -0.8px;
+
+      span {
+        color: #9595DB;
+      }
+    }
+
+
+    p {
+
+margin: 0 0 25px;
+    color: #fff;
+    opacity: 80%;
+    font-size: 13px;
+    line-height: 1.5;
+    }
+  }
+
+
+  /* =========================
+     TRANSACTION STAT
+     ========================= */
+
+  .moneyart-trusted-stat {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 6px 11px;
+
+    border-radius: 30px;
+
+background: linear-gradient(90deg, #7976FF 0%, rgba(0, 0, 0, 0) 100%);
+
+
+    color: #ffffff;
+
+    strong {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    span {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.85);
+    }
+  }
+
+
+  /* =========================
+     LOGO AREA
+     ========================= */
+
+  .moneyart-logo-animation {
+  grid-area: 1 / 1;
+
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  width: 100%;
+  height: 370px;
+
+  overflow: hidden;
+  }
+
+
+  /* Individual scrolling viewport */
+
+  .moneyart-logo-track-wrapper {
+    position: relative;
+
+width: 205px;
+    height: 292px;
+
+    overflow: hidden;
+
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      #000 12%,
+      #000 88%,
+      transparent 100%
+    );
+
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      #000 12%,
+      #000 88%,
+      transparent 100%
+    );
+  }
+
+
+  /* =========================
+     LOGO TRACK
+     ========================= */
+
+  .moneyart-logo-track {
+  position: absolute;
+  left: 0;
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+
+  will-change: transform;
+  }
+
+
+  /* LEFT → BOTTOM TO TOP */
+
+.moneyart-logo-track-up {
+  top: 0;
+
+  animation: moneyart-logo-scroll-up 10s linear infinite;
+}
+
+
+  /* RIGHT → TOP TO BOTTOM */
+
+.moneyart-logo-track-down {
+  top: 0;
+
+  animation: moneyart-logo-scroll-down 10s linear infinite;
+}
+
+
+  /* =========================
+     LOGO CARD
+     ========================= */
+
+  .moneyart-logo-item {
+    position: relative;
+
+    flex: 0 0 55px;
+
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 8px 15px;
+
+    border-radius: 25px;
+
+    // background:
+    //   linear-gradient(
+    //     135deg,
+    //     rgba(75, 74, 122, 0.72),
+    //     rgba(28, 28, 65, 0.78)
+    //   );
+background: rgb(121 118 255 / 14%);
+
+    // border: 1px solid rgba(150, 146, 255, 0.13);
+
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.08),
+      0 4px 10px rgba(0, 0, 0, 0.12);
+
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+
+    overflow: hidden;
+
+    transition:
+      transform 0.3s ease,
+      border-color 0.3s ease;
+
+    img {
+    width: 120px;
+    height: auto;
+
+      object-fit: contain;
+
+      display: block;
+    }
+
+    &:hover {
+      transform: scale(1.04);
+
+      border-color: rgba(140, 133, 255, 0.5);
+    }
+  }
+}
+
+
+/* ===================================
+   LEFT COLUMN
+   BOTTOM → TOP
+   =================================== */
+
+/* Bottom → Top */
+@keyframes moneyart-logo-scroll-up {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(calc(-50% - 4px));
+  }
+}
+
+
+/* ===================================
+   RIGHT COLUMN
+   TOP → BOTTOM
+   =================================== */
+
+@keyframes moneyart-logo-scroll-down {
+  from {
+    transform: translateY(calc(-50% - 4px));
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+
+/* ===================================
+   TABLET
+   =================================== */
+
+@media (max-width: 991.98px) {
+
+  .moneyart-trusted-section {
+    padding: 70px 0;
+
+    .moneyart-trusted-card {
+      min-height: 350px;
+
+      padding: 45px 45px;
+
+      border-radius: 130px;
+    }
+
+    .moneyart-logo-animation {
+      height: 240px;
+    }
+
+    .moneyart-logo-track-wrapper {
+      width: 125px;
+      height: 220px;
+    }
+
+    .moneyart-logo-item {
+      flex-basis: 38px;
+    }
+
+    .moneyart-trusted-bg {
+      width: 350px;
+      height: 350px;
+    }
+  }
+}
+
+
+/* ===================================
+   MOBILE
+   =================================== */
+
+@media (max-width: 767.98px) {
+
+  .moneyart-trusted-section {
+    padding: 55px 15px;
+
+    .moneyart-trusted-card {
+      min-height: auto;
+
+      padding: 50px 25px 45px;
+
+      border-radius: 70px;
+    }
+
+
+    .moneyart-trusted-content {
+      text-align: center;
+
+      h2 {
+        font-size: 27px;
+      }
+
+      p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+    }
+
+
+    .moneyart-logo-animation {
+      height: 220px;
+
+      margin-top: 35px;
+
+      gap: 6px;
+    }
+
+
+    .moneyart-logo-track-wrapper {
+      width: 125px;
+      height: 205px;
+    }
+
+
+    .moneyart-logo-item {
+      flex-basis: 37px;
+
+      padding: 6px 12px;
+    }
+
+
+    .moneyart-trusted-bg {
+      width: 300px;
+      height: 300px;
+    }
+  }
+}
+
+
+/* ===================================
+   SMALL MOBILE
+   =================================== */
+
+@media (max-width: 400px) {
+
+  .moneyart-trusted-section {
+
+    .moneyart-trusted-card {
+      padding-left: 18px;
+      padding-right: 18px;
+
+      border-radius: 55px;
+    }
+
+    .moneyart-logo-track-wrapper {
+      width: 110px;
+    }
+
+    .moneyart-logo-item {
+      padding-left: 8px;
+      padding-right: 8px;
+    }
+  }
+}
+.moneyart-logo-area {
+  display: grid;
+  grid-template-columns: 1fr;
+  place-items: center;
+
+  position: relative;
+
+  min-height: 270px;
+}
+@media (max-width: 767.98px) {
+
+  .moneyart-logo-area {
+    min-height: 220px;
+    margin-top: 30px;
+  }
+
+  .moneyart-trusted-bg {
+    width: 260px;
+    height: 260px;
+    opacity: 0.09;
+  }
+
+  .moneyart-logo-animation {
+    height: 220px;
+  }
+}
+.moneyart-business-model {
+  position: relative;
+  overflow: hidden;
+  padding: 30px 0 0;
+
+
+  // =========================================
+  // MAIN CARD
+  // =========================================
+
+  .moneyart-business-model-card {
+    position: relative;
+    overflow: hidden;
+    padding: 35px 40px 0;
+
+    // background-color: #20203A;
+    background-image: url('../../../../src/assets/Images/white-label-bg.png');
+    background-repeat: no-repeat;
+    background-position: top;
+    background-size: cover;
+    isolation: isolate;
+
+  }
+
+  // =========================================
+  // BUSINESS MODEL TITLE
+  // =========================================
+
+  .moneyart-business-title {
+    position: relative;
+    z-index: 3;
+    width: fit-content;
+    margin-left: 35px;
+    text-align: left;
+
+    h6 {
+      margin: 0 0 8px;
+      color: #ffffff;
+      font-size: 40px;
+      line-height: 1.2;
+      font-weight: 500;
+
+      span {
+        color: #aaa5ff;
+      }
+    }
+
+    p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.55);
+      font-size: 20px;
+      line-height: 1.4;
+
+      span {
+        color: #20203A;
+        background-color: #BDFF3E;
+      }
+    }
+  }
+
+  // =========================================
+  // LION IMAGE
+  // =========================================
+
+  .moneyart-lion-visual {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: min(1000px, 90%);
+    margin: 35px auto 0;
+  }
+
+  .moneyart-lion-image {
+    display: block;
+    width: 80%;
+    // max-width: 520px;
+    height: auto;
+    object-fit: contain;
+  }
+
+  // =========================================
+  // CTA BUTTON
+  // =========================================
+
+  .moneyart-business-action {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    justify-content: center;
+    margin-top: 5px;
+  }
+
+  .moneyart-business-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 23px;
+
+    color: #ffffff;
+    background: #3333334D;
+    border: 1px solid rgba(147, 133, 255, 0.5);
+    border-radius: 50px;
+
+    font-size: 12px;
+    line-height: 1;
+    text-decoration: none;
+
+
+    transition: all 0.3s ease;
+backdrop-filter: blur(13.117462158203125px);
+
+box-shadow: 0px 1.09px 8.74px 0px #0000001A;
+
+box-shadow: 0px 0px 2.19px 0px #0000001A;
+
+box-shadow: 0px 0px 17.49px 0px #F2F2F2 inset;
+
+box-shadow: 0px 0px 1.09px 1.09px #999999 inset;
+
+box-shadow: 0px 0px 1.09px 1.09px #FFFFFF26 inset;
+
+box-shadow: -1.09px -1.09px 1.09px 0.55px #FFFFFFBF inset;
+
+box-shadow: 1.09px 1.09px 1.09px 0.55px #FFFFFFBF inset;
+
+box-shadow: 3.28px 3.28px 0.55px -3.83px #FFFFFFCC inset;
+
+box-shadow: 3.28px 3.28px 0.55px -3.83px #FFFFFFBF inset;
+
+    &:hover {
+      color: #ffffff;
+      transform: translateY(-2px);
+
+      box-shadow:
+        0 0 18px rgba(103, 91, 255, 0.55),
+        inset 0 0 10px rgba(103, 91, 255, 0.2);
+    }
+  }
+
+  // =========================================
+  // DESCRIPTION
+  // =========================================
+.moneyart-business-description-cursive{
+    position: relative;
+    z-index: 3;
+    max-width: 700px;
+    margin: 5px auto 0;
+    text-align: center;
+    
+
+    h3 {
+      margin: 0 0 10px;
+      color: #ffffff;
+      font-size:67px;
+      line-height: 1.2;
+      font-weight: 500;
+font-family: "Allison", cursive;
+      span {
+        color: #9595DB;
+      }
+    }
+        p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.48);
+      font-size: 17px;
+      line-height: 1.6;
+    }
+}
+  .moneyart-business-description {
+    position: relative;
+    z-index: 3;
+    max-width: 700px;
+    margin: 105px auto 0;
+    text-align: center;
+
+    h3 {
+      margin: 0 0 10px;
+      color: #ffffff;
+      font-size:40px;
+      line-height: 1.2;
+      font-weight: 500;
+
+      span {
+        color: #9595DB;
+      }
+    }
+
+    p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.48);
+      font-size: 17px;
+      line-height: 1.6;
+    }
+  }
+
+  // =========================================
+  // STATISTICS
+  // =========================================
+
+  .moneyart-business-stats {
+    position: relative;
+    z-index: 3;
+    max-width: 850px;
+    margin: 75px auto 0;
+  }
+
+  .moneyart-business-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+
+    strong {
+      color: #ffffff;
+      font-size: 45px;
+      line-height: 1;
+      font-weight: 400;
+    }
+
+    span {
+      margin-top: 15px;
+      color: #ffffff;
+      font-weight: 400;
+      font-size: 20px;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+  }
+
+  // =========================================
+  // HAND / FLOATING ICON AREA
+  // =========================================
+
+  .moneyart-hand-section {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    max-width: 750px;
+    height: 500px;
+    margin: 25px auto 0;
+  }
+
+  // =========================================
+  // FLOATING ICONS
+  // =========================================
+
+  .moneyart-floating-icon {
+    position: absolute;
+    z-index: 5;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 78px;
+    height: 78px;
+
+    color: #ffffff;
+    border: 1px solid rgba(147, 140, 255, 0.7);
+    border-radius: 50%;
+box-shadow: 0px 0px 24px 0px #7976FF inset;
+
+box-shadow: 0px 0px 32px 0px #7976FF;
+
+background: #7976FF33;
+
+
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+
+    animation: moneyart-floating-icon 3s ease-in-out infinite;
+
+    i {
+      font-size: 25px;
+    }
+  }
+
+  .moneyart-icon-1 {
+    top: 90px;
+    left: 18%;
+  }
+
+  .moneyart-icon-2 {
+    top: 90px;
+    right: 18%;
+    animation-delay: 0.6s;
+  }
+
+  .moneyart-icon-3 {
+    top: 250px;
+    left: -8%;
+    animation-delay: 1.1s;
+  }
+
+  .moneyart-icon-4 {
+    top: 250px;
+    right: -8%;
+    animation-delay: 1.6s;
+  }
+
+  // =========================================
+  // FLOATING ANIMATION
+  // =========================================
+
+  @keyframes moneyart-floating-icon {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+
+  // =========================================
+  // TABLET RESPONSIVE
+  // =========================================
+
+  @media (max-width: 991.98px) {
+
+    .moneyart-business-model-card {
+      padding: 30px 25px 0;
+      background-size: auto 75%;
+    }
+
+    .moneyart-business-title {
+      margin-left: 20px;
+    }
+
+    .moneyart-lion-visual {
+      width: min(450px, 90%);
+      margin-top: 25px;
+    }
+
+    .moneyart-business-description {
+      margin-top: 40px;
+    }
+
+    .moneyart-hand-section {
+      height: 420px;
+    }
+
+    .moneyart-icon-1 {
+      left: 12%;
+    }
+
+    .moneyart-icon-2 {
+      right: 12%;
+    }
+
+    .moneyart-icon-3 {
+      top: 230px;
+      left: 5%;
+    }
+
+    .moneyart-icon-4 {
+      top: 230px;
+      right: 5%;
+    }
+  }
+
+  // =========================================
+  // MOBILE RESPONSIVE
+  // =========================================
+
+  @media (max-width: 767.98px) {
+
+    padding-top: 20px;
+
+    .moneyart-business-model-card {
+
+      padding: 25px 15px 0;
+      background-size: auto 55%;
+      background-position: center bottom;
+
+    }
+
+    .moneyart-business-title {
+      margin-left: 10px;
+
+      h6 {
+        font-size: 12px;
+      }
+
+      p {
+        font-size: 5px;
+      }
+    }
+
+    .moneyart-lion-visual {
+      width: 100%;
+      margin-top: 20px;
+    }
+
+    .moneyart-business-description {
+      margin-top: 35px;
+
+      h3 {
+        font-size: 18px;
+      }
+
+      p {
+        font-size: 7px;
+      }
+    }
+
+    .moneyart-business-stats {
+      margin-top: 25px;
+    }
+
+    .moneyart-business-stat {
+      margin-bottom: 15px;
+
+      strong {
+        font-size: 20px;
+      }
+
+      span {
+        font-size: 6px;
+      }
+    }
+
+    .moneyart-hand-section {
+      height: 330px;
+      margin-top: 5px;
+    }
+
+    .moneyart-floating-icon {
+      width: 30px;
+      height: 30px;
+
+      i {
+        font-size: 10px;
+      }
+    }
+
+    .moneyart-icon-1 {
+      top: 45px;
+      left: 18%;
+    }
+
+    .moneyart-icon-2 {
+      top: 45px;
+      right: 18%;
+    }
+
+    .moneyart-icon-3 {
+      top: 165px;
+      left: 7%;
+    }
+
+    .moneyart-icon-4 {
+      top: 165px;
+      right: 7%;
+    }
+  }
+
+}

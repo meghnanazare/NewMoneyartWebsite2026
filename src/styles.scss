@@ -3,6 +3,7 @@
 @import "aos/dist/aos.css";
 @import "bootstrap-icons/font/bootstrap-icons.css";
 @import url('https://fonts.googleapis.com/css2?family=Zalando+Sans+SemiExpanded:ital,wght@0,200..900;1,200..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Allison&family=Zalando+Sans+SemiExpanded:ital,wght@0,200..900;1,200..900&display=swap');
 $primary-color: #8080FF;
 $secondary-color: #bda8ff;
 $accent-blue: #68c3ff;
@@ -20,7 +21,7 @@ $shadow-md: 0 18px 42px rgba(71, 74, 137, 0.12);
 $radius-lg: 2rem;
 $radius-md: 1.25rem;
 $container: 1200px;
-
+$secondary-font: "Allison", cursive;
 html {
   scroll-behavior: smooth;
 }
