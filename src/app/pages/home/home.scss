@@ -200,90 +200,111 @@
   }
 }
 .moneyart-trusted-section {
-  position: relative;
-  padding: 90px 0;
-  overflow: hidden;
-  background: #ffffff;
+position: relative;
+    padding: 290px 0 0;
+    overflow: hidden;
+    margin-top: 315px;
 
+  /* =========================
+     TRUSTED CARD
+     ========================= */
 
-.moneyart-trusted-card {
-  position: relative;
-  overflow: hidden;
-  padding: 105px 175px;
+  .moneyart-trusted-card {
+    position: relative;
+    overflow: hidden;
 
-  background-color: #20203A;
-  background-image: url('../../../../src/assets/Images/Group\ 1321315562.png');
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: cover;
+    padding: 105px 175px;
 
-  border-radius: 296px;
-  isolation: isolate;
-
-  // Left ellipse image
-  &::before {
-    content: '';
-    position: absolute;
-    left: -178px;
-    top: 50%;
-    width: 450px;
-    height: 300px;
-    transform: translateY(-50%);
-
-    background-image: url('../../../../src/assets/Images/ellipse-1.svg');
+    background-color: #20203A;
+    background-image: url('../../../../src/assets/Images/Group\ 1321315562.png');
     background-repeat: no-repeat;
     background-position: center;
-    background-size: contain;
+    background-size: cover;
 
-    pointer-events: none;
-    z-index: 0;
+    border-radius: 296px;
+    isolation: isolate;
+
+    /* Left ellipse image */
+    &::before {
+      content: "";
+      position: absolute;
+
+      left: -178px;
+      top: 50%;
+
+      width: 450px;
+      height: 300px;
+
+      transform: translateY(-50%);
+
+      background-image: url('../../../../src/assets/Images/ellipse-1.svg');
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: contain;
+
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Right ellipse image */
+    &::after {
+      content: "";
+      position: absolute;
+
+      right: -175px;
+      top: 50%;
+
+      width: 450px;
+      height: 300px;
+
+      transform: translateY(-50%);
+
+      background-image: url('../../../../src/assets/Images/ellipse-2.svg');
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: contain;
+
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Keep content above background effects */
+    > * {
+      position: relative;
+      z-index: 1;
+    }
   }
-
-  // Right ellipse image
-  &::after {
-    content: '';
-    position: absolute;
-    right: -175px;
-    top: 50%;
-    width: 450px;
-    height: 300px;
-    transform: translateY(-50%);
-
-    background-image: url('../../../../src/assets/Images/ellipse-2.svg');
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: contain;
-
-    pointer-events: none;
-    z-index: 0;
-  }
-}
-
-.moneyart-trusted-card > * {
-  position: relative;
-  z-index: 1;
-}
-  
 
 
   /* =========================
      BACKGROUND M
      ========================= */
 
+  .moneyart-logo-area {
+    position: relative;
+    width: 100%;
+  }
+
   .moneyart-trusted-bg {
-  grid-area: 1 / 1;
+    position: absolute;
 
-  width: 310px;
-  height: 310px;
+    top: 50%;
+    left: 50%;
 
-  background-image: url('../../../../src/assets/Images/m-logo.svg');
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: contain;
+    width: 310px;
+    height: 310px;
 
-  opacity: 0.9;
+    transform: translate(-50%, -50%);
 
-  pointer-events: none;
+    background-image: url('../../../../src/assets/Images/m-logo.svg');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+
+    opacity: 0.9;
+
+    pointer-events: none;
+    z-index: 0;
   }
 
 
@@ -309,14 +330,14 @@
       }
     }
 
-
     p {
+      margin: 0 0 25px;
 
-margin: 0 0 25px;
-    color: #fff;
-    opacity: 80%;
-    font-size: 13px;
-    line-height: 1.5;
+      color: #ffffff;
+      opacity: 0.8;
+      font-family:"Zalando Sans SemiExpanded", sans-serif !important ;
+      font-size: 17px;
+      line-height: 1.5;
     }
   }
 
@@ -334,18 +355,23 @@ margin: 0 0 25px;
 
     border-radius: 30px;
 
-background: linear-gradient(90deg, #7976FF 0%, rgba(0, 0, 0, 0) 100%);
-
+    background: linear-gradient(
+      90deg,
+      #7976FF 0%,
+      rgba(0, 0, 0, 0) 100%
+    );
 
     color: #ffffff;
 
     strong {
-      font-size: 14px;
+      font-size: 22px;
       font-weight: 700;
+      font-family:"Zalando Sans SemiExpanded", sans-serif !important ;
     }
 
     span {
-      font-size: 11px;
+      font-size: 12px;
+       font-weight: 400;
       color: rgba(255, 255, 255, 0.85);
     }
   }
@@ -356,30 +382,30 @@ background: linear-gradient(90deg, #7976FF 0%, rgba(0, 0, 0, 0) 100%);
      ========================= */
 
   .moneyart-logo-animation {
-  grid-area: 1 / 1;
+    position: relative;
+    z-index: 2;
 
-  position: relative;
-  z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-  display: flex;
-  align-items: center;
-  justify-content: center;
+    gap: 12px;
 
-  gap: 12px;
+    width: 100%;
+    height: 370px;
 
-  width: 100%;
-  height: 370px;
-
-  overflow: hidden;
+    overflow: hidden;
   }
 
 
-  /* Individual scrolling viewport */
+  /* =========================
+     INDIVIDUAL SCROLLING VIEWPORT
+     ========================= */
 
   .moneyart-logo-track-wrapper {
     position: relative;
 
-width: 205px;
+    width: 205px;
     height: 292px;
 
     overflow: hidden;
@@ -407,45 +433,51 @@ width: 205px;
      ========================= */
 
   .moneyart-logo-track {
-  position: absolute;
-  left: 0;
-  width: 100%;
+    position: absolute;
 
-  display: flex;
-  flex-direction: column;
-  gap: 13px;
+    left: 0;
 
-  will-change: transform;
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 13px;
+
+    will-change: transform;
   }
 
 
-  /* LEFT → BOTTOM TO TOP */
+  /* =========================
+     LEFT → BOTTOM TO TOP
+     ========================= */
 
-.moneyart-logo-track-up {
-  top: 0;
+  .moneyart-logo-track-up {
+    top: 0;
 
-  animation: moneyart-logo-scroll-up 10s linear infinite;
-}
-
-
-  /* RIGHT → TOP TO BOTTOM */
-
-.moneyart-logo-track-down {
-  top: 0;
-
-  animation: moneyart-logo-scroll-down 10s linear infinite;
-}
+    animation: moneyart-logo-scroll-up 10s linear infinite;
+  }
 
 
   /* =========================
-     LOGO CARD
+     RIGHT → TOP TO BOTTOM
+     ========================= */
+
+  .moneyart-logo-track-down {
+    top: 0;
+
+    animation: moneyart-logo-scroll-down 10s linear infinite;
+  }
+
+
+  /* =========================
+     GLASS LOGO CARD
      ========================= */
 
   .moneyart-logo-item {
     position: relative;
 
     flex: 0 0 55px;
-
     width: 100%;
 
     display: flex;
@@ -456,32 +488,69 @@ width: 205px;
 
     border-radius: 25px;
 
-    // background:
-    //   linear-gradient(
-    //     135deg,
-    //     rgba(75, 74, 122, 0.72),
-    //     rgba(28, 28, 65, 0.78)
-    //   );
-background: rgb(121 118 255 / 14%);
+    /*
+     * Dark translucent glass.
+     * Allows the purple M/background to
+     * remain slightly visible underneath.
+     */
+background: linear-gradient(
+  135deg,
+  rgba(70, 70, 120, 0.48) 0%,
+  rgba(32, 32, 58, 0.58) 100%
+);
 
-    // border: 1px solid rgba(150, 146, 255, 0.13);
+    /*
+     * Thin glass border
+     */
+    border: 1px solid rgba(255, 255, 255, 0.28);
 
+    /*
+     * Glass depth + inner highlight
+     */
     box-shadow:
-      inset 0 1px 1px rgba(255, 255, 255, 0.08),
-      0 4px 10px rgba(0, 0, 0, 0.12);
+      inset 0 1px 0 rgba(255, 255, 255, 0.10),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.18),
+      0 8px 20px rgba(0, 0, 0, 0.12);
 
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    /*
+     * Frosted glass
+     */
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
 
     overflow: hidden;
 
     transition:
       transform 0.3s ease,
-      border-color 0.3s ease;
+      border-color 0.3s ease,
+      box-shadow 0.3s ease;
+
+    /*
+     * Glass highlight layer
+     */
+    &::before {
+      content: "";
+
+      position: absolute;
+      inset: 0;
+
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.08) 0%,
+        rgba(255, 255, 255, 0.02) 35%,
+        transparent 65%
+      );
+
+      pointer-events: none;
+      z-index: 0;
+    }
 
     img {
-    width: 120px;
-    height: auto;
+      position: relative;
+      z-index: 1;
+
+      width: 120px;
+      height: auto;
 
       object-fit: contain;
 
@@ -491,7 +560,11 @@ background: rgb(121 118 255 / 14%);
     &:hover {
       transform: scale(1.04);
 
-      border-color: rgba(140, 133, 255, 0.5);
+      border-color: rgba(255, 255, 255, 0.42);
+
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        0 10px 25px rgba(0, 0, 0, 0.18);
     }
   }
 }
@@ -700,7 +773,7 @@ background: rgb(121 118 255 / 14%);
     background-image: url('../../../../src/assets/Images/white-label-bg.png');
     background-repeat: no-repeat;
     background-position: top;
-    background-size: cover;
+    background-size: 100% 100%;
     isolation: isolate;
 
   }
@@ -921,7 +994,7 @@ font-family: "Allison", cursive;
     z-index: 3;
     width: 100%;
     max-width: 750px;
-    height: 500px;
+    height: 700px;
     margin: 25px auto 0;
   }
 
@@ -1141,4 +1214,804 @@ background: #7976FF33;
     }
   }
 
+}
+
+/* ==========================================================================
+   WHY CHOOSE MONEYART SECTION
+   ========================================================================== */
+
+.moneyart-why-choose-section {
+  position: relative;
+
+  overflow: hidden;
+
+  /* ── Main Outside Header ── */
+  .moneyart-wc-header {
+    margin-bottom: 50px;
+    .moneyart-wc-main-title {
+      font-size: clamp(2rem, 3.8vw, 2.85rem);
+      font-weight: 400;
+      color: #20203a;
+      letter-spacing: -0.03em;
+      margin: 0;
+      .wc-brand-highlight {
+        font-weight: 700;
+        background: linear-gradient(135deg, #3730a3 0%, #4f46e5 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+    }
+  }
+
+  /* ── Main Capsule Card ── */
+  .moneyart-wc-capsule {
+
+    @media (max-width: 1399.98px) {
+      max-width: 1100px;
+      padding: 100px 150px 120px;
+    }
+    @media (max-width: 1199.98px) {
+      max-width: 980px;
+      padding: 90px 110px 110px;
+      border-radius: 999px;
+    }
+    @media (max-width: 991.98px) {
+      max-width: 720px;
+      border-radius: 300px;
+      padding: 80px 60px 100px;
+    }
+    @media (max-width: 767.98px) {
+      max-width: 560px;
+      border-radius: 180px;
+      padding: 70px 42px 90px;
+    }
+    @media (max-width: 575.98px) {
+      max-width: 100%;
+      border-radius: 60px;
+      padding: 55px 24px 75px;
+    }
+  }
+
+  /* ── Neon Arc Accents ── */
+  .moneyart-wc-neon-arc {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 55%;
+    max-width: 480px;
+    pointer-events: none;
+    z-index: 1;
+    svg { width: 100%; height: 36px; display: block; }
+    &.moneyart-wc-arc-top    { top: 22px;    filter: drop-shadow(0  2px 14px rgba(129,140,248,0.6)); }
+    &.moneyart-wc-arc-bottom { bottom: 22px; filter: drop-shadow(0 -2px 14px rgba(129,140,248,0.6)); }
+  }
+
+  /* ── Concentric Radar Rings ── */
+  .moneyart-wc-radar-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+
+    .wc-radar-cluster {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      .wc-ring {
+        position: absolute;
+        border-radius: 50%;
+        border: 1px solid rgba(139,92,246,0.14);
+        pointer-events: none;
+      }
+    }
+
+    /* 3 ring clusters matching the design rings in top/middle/bottom */
+    .wc-radar-top {
+      top: 50px;
+      .wc-ring-1 { width: 260px; height: 260px; }
+      .wc-ring-2 { width: 430px; height: 430px; border-color: rgba(139,92,246,0.10); }
+      .wc-ring-3 { width: 640px; height: 640px; border-color: rgba(139,92,246,0.07); }
+      .wc-ring-4 { width: 870px; height: 870px; border-color: rgba(139,92,246,0.04); }
+    }
+    .wc-radar-middle {
+      top: 42%;
+      .wc-ring-1 { width: 300px; height: 300px; }
+      .wc-ring-2 { width: 520px; height: 520px; border-color: rgba(139,92,246,0.09); }
+      .wc-ring-3 { width: 780px; height: 780px; border-color: rgba(139,92,246,0.05); }
+    }
+    .wc-radar-bottom {
+      bottom: 100px;
+      .wc-ring-1 { width: 280px; height: 280px; }
+      .wc-ring-2 { width: 460px; height: 460px; border-color: rgba(139,92,246,0.10); }
+      .wc-ring-3 { width: 680px; height: 680px; border-color: rgba(139,92,246,0.06); }
+      .wc-ring-4 { width: 900px; height: 900px; border-color: rgba(139,92,246,0.03); }
+    }
+  }
+
+  /* ── Roadmap SVG ── */
+  .moneyart-wc-roadmap-container {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    .moneyart-wc-roadmap-svg { width: 100%; height: 100%; display: block; }
+  }
+
+  /* ── Content Flow ── */
+  .moneyart-wc-content-flow {
+    position: relative;
+    z-index: 2;
+    padding: 80px 170px 100px;
+  }
+
+  /* ── Badges ── */
+  .moneyart-wc-badge,
+  .moneyart-wc-badge-bottom {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: rgba(99,102,241,0.18);
+    border: 1.5px solid rgba(167,139,250,0.45);
+    color: #c4b5fd;
+    font-size: 1.1rem;
+    box-shadow: 0 0 20px rgba(139,92,246,0.35);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  .moneyart-wc-badge-bottom { border-radius: 50%; }
+
+  /* ── Top Node ── */
+  .moneyart-wc-node-top {
+    margin-bottom: 60px;
+
+    .moneyart-wc-lead-title {
+      font-size: clamp(1.3rem, 2.2vw, 1.9rem);
+      font-weight: 600;
+      color: #ffffff;
+      line-height: 1.35;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+      .wc-glow-text {
+        color: #818cf8;
+        text-shadow: 0 0 16px rgba(129,140,248,0.35);
+      }
+    }
+    .moneyart-wc-lead-desc {
+      font-size: clamp(0.82rem, 1.05vw, 0.93rem);
+      color: rgba(224,231,255,0.70);
+      line-height: 1.65;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+  }
+
+  /* ── Bottom Node ── */
+  .moneyart-wc-node-bottom {
+    margin-top: 70px;
+
+    .moneyart-wc-lead-title {
+      font-size: clamp(1.3rem, 2.2vw, 1.9rem);
+      font-weight: 600;
+      color: #ffffff;
+      line-height: 1.35;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+      .wc-glow-text {
+        color: #818cf8;
+        text-shadow: 0 0 16px rgba(129,140,248,0.35);
+      }
+    }
+    .moneyart-wc-lead-desc {
+      font-size: clamp(0.82rem, 1.05vw, 0.93rem);
+      color: rgba(224,231,255,0.70);
+      line-height: 1.65;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+  }
+
+  /* ══════════════════════════════════════════════════
+     SERPENTINE JOURNEY GRID
+     2-column grid. Steps alternate left/right per the
+     screenshot — some rows use only one column (single
+     item pushed left or right). Text above, image below.
+     ══════════════════════════════════════════════════ */
+  .moneyart-wc-journey-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    row-gap: 0;
+    column-gap: 20px;
+    align-items: start;
+  }
+
+  /* ── Individual Step ── */
+  .moneyart-wc-step {
+    position: relative;
+    padding: 40px 10px;
+
+    /* Shared card: text then image stacked */
+    .moneyart-wc-step-card {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      max-width: 420px;
+    }
+
+    /* ── LEFT column: grid-column 1, text+image left-aligned ── */
+    &.moneyart-wc-step-left {
+      grid-column: 1;
+
+      .moneyart-wc-step-card {
+        align-items: flex-start;
+        text-align: left;
+        margin-left: 0;
+        margin-right: auto;
+      }
+      .moneyart-wc-step-visual {
+        justify-content: flex-start;
+      }
+    }
+
+    /* ── RIGHT column: grid-column 2, text+image left-aligned within column ── */
+    &.moneyart-wc-step-right {
+      grid-column: 2;
+
+      .moneyart-wc-step-card {
+        align-items: flex-start;
+        text-align: left;
+        margin-left: 0;
+        margin-right: auto;
+      }
+      .moneyart-wc-step-visual {
+        justify-content: flex-start;
+      }
+    }
+
+    /* ── Special: right-only full row (no left neighbour) ──
+       "Make Every Transaction Count" sits only in col 2
+       in screenshot — column 1 of that row is visually empty */
+    &.moneyart-wc-step-span-right {
+      grid-column: 2;
+    }
+
+    /* ── Special: left-only full row (no right neighbour) ──
+       "Your Brand, Your Platform" sits only in col 1 */
+    &.moneyart-wc-step-span-left {
+      grid-column: 1;
+    }
+
+    /* Per-step vertical padding to match serpentine stagger */
+    &.moneyart-wc-step-rocket   { padding-top: 10px;  padding-bottom: 40px; }
+    &.moneyart-wc-step-growth   { padding-top: 55px;  padding-bottom: 40px; }
+    &.moneyart-wc-step-rupee    { padding-top: 10px;  padding-bottom: 40px; }
+    &.moneyart-wc-step-brand    { padding-top: 10px;  padding-bottom: 40px; }
+    &.moneyart-wc-step-tech     { padding-top: 10px;  padding-bottom: 40px; }
+    &.moneyart-wc-step-security { padding-top: 55px;  padding-bottom: 40px; }
+
+    /* ── Responsive collapse to single column ── */
+    @media (max-width: 767.98px) {
+      grid-column: 1 / -1 !important;
+      padding: 24px 0;
+
+      &.moneyart-wc-step-rocket,
+      &.moneyart-wc-step-growth,
+      &.moneyart-wc-step-rupee,
+      &.moneyart-wc-step-brand,
+      &.moneyart-wc-step-tech,
+      &.moneyart-wc-step-security {
+        padding-top: 24px;
+        padding-bottom: 24px;
+      }
+
+      .moneyart-wc-step-card {
+        align-items: flex-start !important;
+        text-align: left !important;
+        max-width: 100%;
+      }
+    }
+  }
+
+  /* ── Step Typography ── */
+  .moneyart-wc-step-title {
+    font-size: clamp(1.0rem, 1.55vw, 1.25rem);
+    font-weight: 600;
+    color: #ffffff;
+    line-height: 1.35;
+    margin-bottom: 8px;
+
+    .wc-text-light-blue {
+      color: #93c5fd;
+    }
+    .wc-highlight-lime {
+      color: #bef264;
+      text-shadow: 0 0 12px rgba(190,242,100,0.4);
+    }
+  }
+
+  .moneyart-wc-step-desc {
+    font-size: clamp(0.76rem, 0.9vw, 0.84rem);
+    color: rgba(224,231,255,0.68);
+    line-height: 1.65;
+    max-width: 280px;
+    margin-bottom: 0;
+  }
+
+  /* ── Visuals ── */
+  .moneyart-wc-step-visual,
+  .moneyart-wc-insights-visual {
+    display: flex;
+    align-items: center;
+    padding-top: 4px;
+    transition: transform 0.4s cubic-bezier(0.16,1,0.3,1), filter 0.4s ease;
+    &:hover {
+      transform: translateY(-6px) scale(1.04);
+      filter: drop-shadow(0 14px 28px rgba(129,140,248,0.4));
+    }
+  }
+
+  .moneyart-wc-img {
+    width: 160px;
+    height: 160px;
+    object-fit: contain;
+    filter: drop-shadow(0 10px 22px rgba(0,0,0,0.38));
+
+    @media (max-width: 575.98px) { width: 130px; height: 130px; }
+  }
+
+  .moneyart-wc-img-large {
+    width: 200px;
+    height: 200px;
+    @media (max-width: 575.98px) { width: 160px; height: 160px; }
+  }
+
+  /* ── Insights Center Node ── */
+  .moneyart-wc-node-insights {
+    margin-top: 55px;
+
+    .moneyart-wc-insights-card {
+      max-width: 400px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      margin: 0 auto;
+
+      .moneyart-wc-step-title { text-align: center; font-size: clamp(1.1rem, 1.7vw, 1.35rem); }
+      .moneyart-wc-step-desc  { text-align: center; max-width: 360px; }
+    }
+
+    .moneyart-wc-insights-visual {
+      justify-content: center;
+      /* Dashed frame box visible in screenshot */
+      border: 1.5px dashed rgba(129,140,248,0.45);
+      border-radius: 18px;
+      padding: 22px 32px;
+      background: rgba(99,102,241,0.06);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+  }
+}
+.moneyart-ready-section {
+  position: relative;
+  min-height: 700px;
+  padding: 75px 24px 115px;
+  overflow: hidden;
+  isolation: isolate;
+  text-align: center;
+
+  /* LEFT IMAGE */
+  &::before {
+    content: "";
+    position: absolute;
+
+left: -183px;
+    top: 50%;
+    width: 60%;
+    height: 1200px;
+
+    background-image: url('../../../../src/assets/Images/left-bg.svg');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 100% 100%;
+
+    transform: translateY(-50%) rotate(-8deg);
+
+    z-index: -4;
+    pointer-events: none;
+  }
+
+  /* RIGHT IMAGE */
+  &::after {
+    content: "";
+    position: absolute;
+
+    right: -180px;
+    top: 50%;
+
+    width: 60%;
+    height: 1200px;
+
+    background-image: url('../../../../src/assets/Images/right-bg.svg');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 100% 100%;
+
+    transform: translateY(-50%) rotate(8deg);
+
+    z-index: -4;
+    pointer-events: none;
+  }
+
+  /* Footer SVG */
+  .moneyart-ready-bg {
+    position: absolute;
+    left: 0;
+    bottom: -170px;
+    width: 100%;
+    height: 570px;
+
+    background-image: url('../../../../src/assets/Images/footer-bg.svg');
+    background-repeat: no-repeat;
+    background-position: center bottom;
+    background-size: cover;
+
+    transform: rotate(180deg);
+    transform-origin: center;
+
+    opacity: 0.95;
+    z-index: -3;
+    pointer-events: none;
+  }
+}
+
+
+/* Content wrapper */
+
+.moneyart-ready-container {
+  position: relative;
+  z-index: 2;
+}
+
+
+/* Badge */
+
+.moneyart-ready-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  padding: 11px 14px;
+
+  background: #8C8C8C40;
+  // border: 1px solid rgba(115, 105, 210, 0.12);
+  border-radius: 50px;
+
+backdrop-filter: blur(12px);
+
+box-shadow: 0px 1px 8px 0px #0000001A;
+
+box-shadow: 0px 0px 2px 0px #0000001A;
+
+box-shadow: 0px 0px 8px 0px #F2F2F2 inset;
+
+box-shadow: 0px 0px 0px 1px #A6A6A6 inset;
+
+box-shadow: -2px -2px 0.5px -2px #262626 inset;
+
+box-shadow: 2px 2px 0.5px -2px #262626 inset;
+
+box-shadow: 3px 3px 0.5px -3.5px #FFFFFF inset;
+
+
+  span:first-child {
+    color: #20203A;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .moneyart-ready-badge-dot {
+    width: 17px;
+    height: 17px;
+    flex: 0 0 17px;
+
+   background: linear-gradient(145.59deg, #8080FF 7.64%, #4D4D99 92.36%);
+
+
+    border-radius: 50%;
+
+  }
+}
+
+
+/* Heading */
+
+.moneyart-ready-content {
+  margin-top: 40px;
+
+  h2 {
+    margin: 0;
+
+    color: #17152d;
+    font-size: 35px;
+    font-weight: 500;
+    letter-spacing: -1.5px;
+
+    span {
+      color: #8d87ef;
+    }
+  }
+
+  p {
+margin: 14px auto 0;
+    max-width: 100%;
+    color: #20203A;
+    font-size: 17px;
+    font-weight: 300;
+  }
+}
+
+
+/* UPI visual */
+
+.moneyart-upi-visual {
+  position: relative;
+  margin: 80px auto 0;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  z-index: 3;
+}
+
+
+/* Existing UPI image */
+
+.moneyart-upi-image {
+  position: relative;
+
+    width: 436px;
+    height: auto;
+
+  object-fit: contain;
+
+  z-index: 2;
+}
+
+
+/* Rupee GIF */
+
+.moneyart-rupee-gif {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  width: 62px;
+  height: 62px;
+
+  object-fit: contain;
+  transform: translate(-50%, -50%);
+
+  z-index: 4;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+
+/* CTA */
+
+.moneyart-ready-action {
+  position: relative;
+  z-index: 5;
+
+  margin-top: 24px;
+}
+
+
+.moneyart-ready-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  min-width: 242px;
+  padding: 11px 9px 11px 14px;
+
+  color: #20203A;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+
+background: #CFCFFF;
+
+border: 0.88px solid;
+
+border-image-source: linear-gradient(90.82deg, rgba(255, 255, 255, 0.56) 22.14%, #FFFFFF 76.56%);
+
+
+  border: 0.88px solid;
+
+border-image-source: linear-gradient(90.82deg, rgba(255, 255, 255, 0.56) 22.14%, #FFFFFF 76.56%);
+
+
+  border-radius: 50px;
+
+  box-shadow: 9.68px 3.52px 33.2px 0px #7976FF69;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    background 0.3s ease;
+
+  &:hover {
+    color: #fff;
+
+    transform: translateY(-2px);
+
+    background: linear-gradient(
+      135deg,
+      #9c95ff 0%,
+      #7b72f4 100%
+    );
+
+    box-shadow:
+      0 12px 28px rgba(91, 82, 210, 0.32);
+  }
+}
+
+
+.moneyart-ready-btn-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 29px;
+  height: 29px;
+
+  background: linear-gradient(145.59deg, #8080FF 7.64%, #4D4D99 92.36%);
+box-shadow: 1.76px 1.76px 2.2px 0px #00000040;
+
+
+
+  border-radius: 50%;
+
+  i {
+    font-size: 7px;
+  }
+}
+.moneyart-rupee-gif {
+  z-index: 4;
+}
+
+.moneyart-upi-image {
+  z-index: 2;
+}
+.moneyart-rupee-gif {
+width: 200px;
+    height: 200px;
+}
+@media (max-width: 991.98px) {
+
+  .moneyart-ready-section {
+    min-height: 650px;
+    padding: 65px 20px 100px;
+
+    .moneyart-ready-bg {
+      bottom: -120px;
+      height: 500px;
+    }
+  }
+
+  .moneyart-ready-content {
+    h2 {
+      font-size: 34px;
+    }
+
+    p {
+      font-size: 11px;
+    }
+  }
+}
+
+
+@media (max-width: 575.98px) {
+
+  .moneyart-ready-section {
+    min-height: 600px;
+    padding: 55px 18px 90px;
+
+    &::before {
+      top: -30px;
+      left: -160px;
+      width: 85%;
+      height: 400px;
+    }
+
+    &::after {
+      top: -30px;
+      right: -160px;
+      width: 85%;
+      height: 400px;
+    }
+
+    .moneyart-ready-bg {
+      bottom: -90px;
+      width: 150%;
+      left: -25%;
+      height: 390px;
+    }
+  }
+
+
+  .moneyart-ready-badge {
+    max-width: 290px;
+
+    span:first-child {
+      font-size: 7px;
+    }
+  }
+
+
+  .moneyart-ready-content {
+    margin-top: 15px;
+
+    h2 {
+      font-size: 29px;
+      line-height: 1.12;
+      letter-spacing: -0.8px;
+    }
+
+    p {
+      max-width: 320px;
+      font-size: 10px;
+      line-height: 1.5;
+    }
+  }
+
+
+  .moneyart-upi-visual {
+    width: 175px;
+    height: 140px;
+    margin-top: 25px;
+  }
+
+
+  .moneyart-upi-image {
+    width: 155px;
+    height: 125px;
+  }
+
+
+  .moneyart-rupee-gif {
+    width: 55px;
+    height: 55px;
+  }
+
+
+  .moneyart-ready-action {
+    margin-top: 20px;
+  }
+}
+.moneyart-ready-bg {
+  bottom: -170px;
+  height: 570px;
+}
+.bg-blue-arc{
+  position: relative;
+    margin: 0 auto;
+       overflow: hidden;
+    background-image: url('../../../../src/assets/Images/arc-blue-bg.svg');
+    background-repeat: no-repeat;
+    background-position: top;
+    background-size: cover;
+    isolation: isolate;
 }

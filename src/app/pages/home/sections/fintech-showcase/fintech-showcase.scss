@@ -1,7 +1,8 @@
 .moneyart-fintech-showcase {
   position: relative;
   overflow: hidden;
-  padding: 100px 180px;
+  padding: 100px 0px;
+  padding-bottom: 250px;
   // background:
   //   radial-gradient(ellipse at 50% 77%, rgba(147, 132, 255, 0.26), transparent 35%),
   //   #f3f1ff;
@@ -572,7 +573,7 @@ box-shadow: 2.64px 2.64px 0.44px -3.08px #FFFFFF inset;
 .moneyart-fintech-showcase::before {
   content: "";
   position: absolute;
-top: 54%;
+top: 47%;
     left: 18%;
     width: 1100px;
     height: 1061px;

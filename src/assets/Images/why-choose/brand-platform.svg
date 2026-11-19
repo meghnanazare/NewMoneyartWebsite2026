@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 260" width="260" height="260" fill="none">
+  <defs>
+    <linearGradient id="platTop1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#4f46e5"/>
+    </linearGradient>
+    <linearGradient id="platTop2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="glassPlate" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="rgba(129, 140, 248, 0.4)"/>
+      <stop offset="100%" stop-color="rgba(30, 27, 75, 0.7)"/>
+    </linearGradient>
+    <filter id="platGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#4f46e5" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+
+  <!-- Ambient Under-glow -->
+  <ellipse cx="130" cy="180" rx="75" ry="30" fill="#6366f1" opacity="0.2"/>
+
+  <!-- BOTTOM LAYER PLATFORM -->
+  <g transform="translate(0, 45)" filter="url(#platGlow)">
+    <!-- Base Plate Top -->
+    <path d="M70 110 L130 80 L190 110 L130 140 Z" fill="url(#glassPlate)" stroke="rgba(147, 197, 253, 0.4)" stroke-width="1.5"/>
+    <!-- Edge -->
+    <path d="M70 110 L130 140 L130 148 L70 118 Z" fill="#1e1b4b" stroke="rgba(147, 197, 253, 0.3)" stroke-width="1"/>
+    <path d="M130 140 L190 110 L190 118 L130 148 Z" fill="#312e81" stroke="rgba(147, 197, 253, 0.3)" stroke-width="1"/>
+  </g>
+
+  <!-- MIDDLE LAYER PLATFORM -->
+  <g transform="translate(0, 22)" filter="url(#platGlow)">
+    <path d="M80 95 L130 70 L180 95 L130 120 Z" fill="url(#platTop2)" opacity="0.75" stroke="rgba(56, 189, 248, 0.7)" stroke-width="1.8"/>
+    <!-- Edge -->
+    <path d="M80 95 L130 120 L130 126 L80 101 Z" fill="#1d4ed8"/>
+    <path d="M130 120 L180 95 L180 101 L130 126 Z" fill="#1e40af"/>
+    <!-- App UI Mock Elements on surface -->
+    <path d="M100 93 L120 83 L135 90 L115 100 Z" fill="rgba(255,255,255,0.4)"/>
+    <line x1="140" y1="92" x2="160" y2="83" stroke="rgba(255,255,255,0.6)" stroke-width="2"/>
+    <line x1="140" y1="98" x2="155" y2="90" stroke="rgba(255,255,255,0.4)" stroke-width="2"/>
+  </g>
+
+  <!-- TOP LAYER (Floating Brand Tile) -->
+  <g filter="url(#platGlow)">
+    <path d="M90 78 L130 58 L170 78 L130 98 Z" fill="url(#platTop1)" stroke="#a5b4fc" stroke-width="2"/>
+    <!-- Edge -->
+    <path d="M90 78 L130 98 L130 105 L90 85 Z" fill="#3730a3"/>
+    <path d="M130 98 L170 78 L170 85 L130 105 Z" fill="#4338ca"/>
+
+    <!-- Glowing Brand Diamond on Top -->
+    <path d="M130 68 L142 74 L130 80 L118 74 Z" fill="#ffffff" opacity="0.9"/>
+    <circle cx="130" cy="74" r="2" fill="#6366f1"/>
+  </g>
+</svg>
