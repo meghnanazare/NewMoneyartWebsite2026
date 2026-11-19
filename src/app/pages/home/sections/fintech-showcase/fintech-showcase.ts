@@ -8,31 +8,29 @@ import { Component } from '@angular/core';
 })
 export class FintechShowcaseComponent {
   fintechAudiences = [
+
     {
     
-      title: 'For Retailers',
+      title: 'For Developers',
       description:
-        'Simplify everyday business operations with Moneyart’s smart fintech solutions. Enable seamless payments, smarter customer experiences, and real-time financial insights to improve efficiency and grow your retail business with confidence.',
-      icon: 'fa-solid fa-store',
-      detailIcon: 'fa-solid fa-cart-shopping',
-      position: 'center',
-    },
-    {
-     
-      title: 'For Merchants',
-      description:
-        'Accept payments with confidence through secure processing, smooth integrations, and the tools you need to serve more customers and manage every transaction.',
-      icon: 'fa-solid fa-credit-card',
-      detailIcon: 'fa-solid fa-arrow-right-arrow-left',
+        'Bring your fintech ideas to life with Moneyart’s powerful APIs and seamless integration capabilities. Build, customize, and scale innovative financial applications faster with secure, flexible technology designed to simplify development and deliver exceptional digital experiences.',
+      illustration: '/src/assets/Images/Shipping.gif',
       position: 'left',
     },
     {
      
-      title: 'For Enterprises',
+      title: 'For Retailers',
       description:
-        'Scale financial operations with reliable infrastructure, powerful API integrations, and real-time reporting built to support your next stage of growth.',
-      icon: 'fa-solid fa-building',
-      detailIcon: 'fa-solid fa-chart-line',
+        'Simplify everyday business operations with Moneyart’s smart fintech solutions. Enable seamless payments, enhance customer experiences, and gain real-time transaction insights to improve efficiency, build customer loyalty, and grow your retail business with confidence.',
+      illustration: '/src/assets/Images/RetailerStorefront.gif',
+      position: 'center',
+    },
+    {
+     
+      title: 'Innovation and Growth',
+      description:
+        'Turn possibilities into progress with Moneyart’s scalable fintech ecosystem. Leverage customizable white-label solutions, secure transactions, and real-time insights to accelerate innovation, unlock new opportunities, and expand your business with confidence.',
+      illustration: '/src/assets/Images/Innovation.gif',
       position: 'right',
     },
   ];

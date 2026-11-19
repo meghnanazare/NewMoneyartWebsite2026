@@ -78,13 +78,11 @@
             <p>{{ audience.description }}</p>
 
             <div class="moneyart-fintech-illustration" aria-hidden="true">
-              <span class="moneyart-fintech-illustration-orbit"></span>
-              <span class="moneyart-fintech-illustration-main">
-                <i [class]="audience.icon"></i>
-              </span>
-              <span class="moneyart-fintech-illustration-detail">
-                <i [class]="audience.detailIcon"></i>
-              </span>
+              <img
+                class="moneyart-fintech-illustration-main moneyart-fintech-illustration-gif"
+                [src]="audience.illustration"
+                alt=""
+              >
             </div>
 
             <a class="moneyart-fintech-check" href="#contact">

@@ -73,7 +73,7 @@
   .moneyart-fintech-features {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px;
+    gap: 30px;
     padding-top: 94px;
   }
 
@@ -260,9 +260,6 @@ border-image-source: linear-gradient(188.26deg, rgba(25, 20, 65, 0.55) 21.76%, r
   .moneyart-fintech-illustration {
     position: relative;
     display: grid;
-    width: 130px;
-    height: 115px;
-    flex: 0 0 115px;
     margin-top: 12px;
     place-items: center;
   }
@@ -278,17 +275,12 @@ border-image-source: linear-gradient(188.26deg, rgba(25, 20, 65, 0.55) 21.76%, r
   }
 
   .moneyart-fintech-illustration-main {
-    position: relative;
-    display: grid;
-    width: 76px;
-    height: 76px;
-    place-items: center;
-    border: 1px solid rgba(112, 99, 215, 0.22);
-    border-radius: 23px;
-    background: linear-gradient(145deg, rgba(255, 255, 255, 0.8), rgba(166, 155, 255, 0.55));
-    box-shadow: 0 12px 24px rgba(79, 68, 173, 0.17);
-    color: #5549c9;
-    font-size: 39px;
+    width: 322px;
+    height: 279px;
+  }
+
+  .moneyart-fintech-illustration-gif {
+    object-fit: contain;
   }
 
   .moneyart-fintech-illustration-detail {
