@@ -200,10 +200,10 @@
   }
 }
 .moneyart-trusted-section {
-position: relative;
-    padding: 290px 0 0;
-    overflow: hidden;
-    margin-top: 315px;
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  margin-top: clamp(40px, 6vw, 90px);
 
   /* =========================
      TRUSTED CARD
@@ -1220,133 +1220,98 @@ background: #7976FF33;
    WHY CHOOSE MONEYART SECTION
    ========================================================================== */
 
+/* ==========================================================================
+   WHY CHOOSE MONEYART SECTION
+   ========================================================================== */
+
 .moneyart-why-choose-section {
   position: relative;
+  padding: clamp(24px, 4vw, 60px) 0;
 
-  overflow: hidden;
+  > .container-fluid { padding: 0; }
 
-  /* ── Main Outside Header ── */
-  .moneyart-wc-header {
-    margin-bottom: 50px;
-    .moneyart-wc-main-title {
-      font-size: clamp(2rem, 3.8vw, 2.85rem);
-      font-weight: 400;
-      color: #20203a;
-      letter-spacing: -0.03em;
-      margin: 0;
-      .wc-brand-highlight {
-        font-weight: 700;
-        background: linear-gradient(135deg, #3730a3 0%, #4f46e5 100%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-      }
-    }
+  /* ── Tablet / mobile: glow behind the capsule, drawn in CSS ── */
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0;
+    bottom: -90px;
+    height: 320px;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(60% 100% at 50% 35%, rgba(121,118,255,.85), transparent 70%);
   }
 
-  /* ── Main Capsule Card ── */
+  /* ── Capsule (tablet / mobile: pill drawn in CSS) ── */
   .moneyart-wc-capsule {
-
-    @media (max-width: 1399.98px) {
-      max-width: 1100px;
-      padding: 100px 150px 120px;
-    }
-    @media (max-width: 1199.98px) {
-      max-width: 980px;
-      padding: 90px 110px 110px;
-      border-radius: 999px;
-    }
-    @media (max-width: 991.98px) {
-      max-width: 720px;
-      border-radius: 300px;
-      padding: 80px 60px 100px;
-    }
-    @media (max-width: 767.98px) {
-      max-width: 560px;
-      border-radius: 180px;
-      padding: 70px 42px 90px;
-    }
-    @media (max-width: 575.98px) {
-      max-width: 100%;
-      border-radius: 60px;
-      padding: 55px 24px 75px;
-    }
-  }
-
-  /* ── Neon Arc Accents ── */
-  .moneyart-wc-neon-arc {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 55%;
-    max-width: 480px;
-    pointer-events: none;
-    z-index: 1;
-    svg { width: 100%; height: 36px; display: block; }
-    &.moneyart-wc-arc-top    { top: 22px;    filter: drop-shadow(0  2px 14px rgba(129,140,248,0.6)); }
-    &.moneyart-wc-arc-bottom { bottom: 22px; filter: drop-shadow(0 -2px 14px rgba(129,140,248,0.6)); }
-  }
-
-  /* ── Concentric Radar Rings ── */
-  .moneyart-wc-radar-bg {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
+    position: relative;
     overflow: hidden;
+    isolation: isolate;
+    width: 100%;
+    margin: 0 auto;
+    padding: clamp(60px, 9vw, 100px) clamp(20px, 6vw, 70px);
+    background:
+      radial-gradient(circle at 50% 22%, rgba(129,140,248,.22) 0, transparent 38%),
+      radial-gradient(circle at 50% 78%, rgba(129,140,248,.22) 0, transparent 38%),
+      #20203a;
+    border-radius: 300px;
 
-    .wc-radar-cluster {
-      position: absolute;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-
-      .wc-ring {
-        position: absolute;
-        border-radius: 50%;
-        border: 1px solid rgba(139,92,246,0.14);
-        pointer-events: none;
-      }
-    }
-
-    /* 3 ring clusters matching the design rings in top/middle/bottom */
-    .wc-radar-top {
-      top: 50px;
-      .wc-ring-1 { width: 260px; height: 260px; }
-      .wc-ring-2 { width: 430px; height: 430px; border-color: rgba(139,92,246,0.10); }
-      .wc-ring-3 { width: 640px; height: 640px; border-color: rgba(139,92,246,0.07); }
-      .wc-ring-4 { width: 870px; height: 870px; border-color: rgba(139,92,246,0.04); }
-    }
-    .wc-radar-middle {
-      top: 42%;
-      .wc-ring-1 { width: 300px; height: 300px; }
-      .wc-ring-2 { width: 520px; height: 520px; border-color: rgba(139,92,246,0.09); }
-      .wc-ring-3 { width: 780px; height: 780px; border-color: rgba(139,92,246,0.05); }
-    }
-    .wc-radar-bottom {
-      bottom: 100px;
-      .wc-ring-1 { width: 280px; height: 280px; }
-      .wc-ring-2 { width: 460px; height: 460px; border-color: rgba(139,92,246,0.10); }
-      .wc-ring-3 { width: 680px; height: 680px; border-color: rgba(139,92,246,0.06); }
-      .wc-ring-4 { width: 900px; height: 900px; border-color: rgba(139,92,246,0.03); }
-    }
+    @media (max-width: 767.98px) { border-radius: 160px; }
+    @media (max-width: 575.98px) { border-radius: 60px; }
   }
 
-  /* ── Roadmap SVG ── */
-  .moneyart-wc-roadmap-container {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 1;
-    .moneyart-wc-roadmap-svg { width: 100%; height: 100%; display: block; }
-  }
-
-  /* ── Content Flow ── */
+  /* ── Content column ── */
   .moneyart-wc-content-flow {
     position: relative;
     z-index: 2;
-    padding: 80px 170px 100px;
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: clamp(20px, 4vw, 40px) 0;
+  }
+
+  /* ── Desktop: the SVG draws pill, arcs, rings and glow ── */
+  @media (min-width: 1200px) {
+    padding: 0;
+    aspect-ratio: 1690 / 3371;         /* = the pill's height inside the SVG */
+    display: flex;
+    flex-direction: column;
+
+    &::after { display: none; }
+
+    > .container-fluid {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .moneyart-wc-capsule {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: none;                /* the SVG is the background */
+      border-radius: 0;
+      overflow: visible;
+      padding: 8% 0;                   /* keeps text clear of the rounded ends */
+    }
+
+    .moneyart-wc-content-flow {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 0;
+    }
+  }
+
+  /* ── Roadmap ── */
+  .moneyart-wc-roadmap-container {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    .moneyart-wc-roadmap-svg { width: 100%; height: 100%; display: block; }
+    @media (max-width: 767.98px) { display: none; }
   }
 
   /* ── Badges ── */
@@ -1355,226 +1320,128 @@ background: #7976FF33;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 44px;
-    height: 44px;
+    width: 44px; height: 44px;
     border-radius: 12px;
-    background: rgba(99,102,241,0.18);
-    border: 1.5px solid rgba(167,139,250,0.45);
+    background: rgba(99,102,241,.18);
+    border: 1.5px solid rgba(167,139,250,.45);
     color: #c4b5fd;
     font-size: 1.1rem;
-    box-shadow: 0 0 20px rgba(139,92,246,0.35);
+    box-shadow: 0 0 20px rgba(139,92,246,.35);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
   }
   .moneyart-wc-badge-bottom { border-radius: 50%; }
 
-  /* ── Top Node ── */
-  .moneyart-wc-node-top {
-    margin-bottom: 60px;
+  /* ── Top / Bottom nodes ── */
+  .moneyart-wc-node-top    { margin-bottom: clamp(30px, 5vw, 50px); }
+  .moneyart-wc-node-bottom { margin-top: clamp(40px, 5vw, 60px); }
 
-    .moneyart-wc-lead-title {
-      font-size: clamp(1.3rem, 2.2vw, 1.9rem);
-      font-weight: 600;
-      color: #ffffff;
-      line-height: 1.35;
-      letter-spacing: -0.02em;
-      margin-bottom: 14px;
-      .wc-glow-text {
-        color: #818cf8;
-        text-shadow: 0 0 16px rgba(129,140,248,0.35);
-      }
-    }
-    .moneyart-wc-lead-desc {
-      font-size: clamp(0.82rem, 1.05vw, 0.93rem);
-      color: rgba(224,231,255,0.70);
-      line-height: 1.65;
-      max-width: 500px;
-      margin: 0 auto;
-    }
-  }
-
-  /* ── Bottom Node ── */
+  .moneyart-wc-node-top,
   .moneyart-wc-node-bottom {
-    margin-top: 70px;
+    position: relative;
+    z-index: 2;
 
     .moneyart-wc-lead-title {
-      font-size: clamp(1.3rem, 2.2vw, 1.9rem);
+      font-size: clamp(1.15rem, 2.2vw, 1.7rem);
       font-weight: 600;
-      color: #ffffff;
+      color: #fff;
       line-height: 1.35;
-      letter-spacing: -0.02em;
+      letter-spacing: -.02em;
       margin-bottom: 14px;
-      .wc-glow-text {
-        color: #818cf8;
-        text-shadow: 0 0 16px rgba(129,140,248,0.35);
-      }
+      .wc-glow-text { color: #818cf8; text-shadow: 0 0 16px rgba(129,140,248,.35); }
     }
     .moneyart-wc-lead-desc {
-      font-size: clamp(0.82rem, 1.05vw, 0.93rem);
-      color: rgba(224,231,255,0.70);
+      font-size: clamp(.78rem, 1vw, .9rem);
+      color: rgba(224,231,255,.7);
       line-height: 1.65;
-      max-width: 500px;
+      max-width: 460px;
       margin: 0 auto;
     }
   }
 
-  /* ══════════════════════════════════════════════════
-     SERPENTINE JOURNEY GRID
-     2-column grid. Steps alternate left/right per the
-     screenshot — some rows use only one column (single
-     item pushed left or right). Text above, image below.
-     ══════════════════════════════════════════════════ */
+  /* ── Serpentine grid: explicit rows ── */
   .moneyart-wc-journey-grid {
+    position: relative;
+    z-index: 2;
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(16px, 6vw, 90px);
     row-gap: 0;
-    column-gap: 20px;
     align-items: start;
   }
 
-  /* ── Individual Step ── */
   .moneyart-wc-step {
     position: relative;
-    padding: 40px 10px;
+    padding: 0 0 clamp(28px, 4vw, 50px);
 
-    /* Shared card: text then image stacked */
     .moneyart-wc-step-card {
       display: flex;
       flex-direction: column;
-      gap: 20px;
-      max-width: 420px;
+      align-items: flex-start;
+      gap: 16px;
+      max-width: 340px;
+      text-align: left;
     }
 
-    /* ── LEFT column: grid-column 1, text+image left-aligned ── */
-    &.moneyart-wc-step-left {
-      grid-column: 1;
+    &.moneyart-wc-step-rocket   { grid-column: 1; grid-row: 1; }
+    &.moneyart-wc-step-growth   { grid-column: 2; grid-row: 1; margin-top: clamp(20px, 4vw, 50px); }
+    &.moneyart-wc-step-rupee    { grid-column: 2; grid-row: 2; }
+    &.moneyart-wc-step-brand    { grid-column: 1; grid-row: 2; margin-top: clamp(0px, 2vw, 20px); }
+    &.moneyart-wc-step-tech     { grid-column: 1; grid-row: 3; }
+    &.moneyart-wc-step-security { grid-column: 2; grid-row: 3; margin-top: clamp(20px, 4vw, 50px); }
 
-      .moneyart-wc-step-card {
-        align-items: flex-start;
-        text-align: left;
-        margin-left: 0;
-        margin-right: auto;
-      }
-      .moneyart-wc-step-visual {
-        justify-content: flex-start;
-      }
-    }
+    &.moneyart-wc-step-right .moneyart-wc-step-card { margin-left: auto; }
 
-    /* ── RIGHT column: grid-column 2, text+image left-aligned within column ── */
-    &.moneyart-wc-step-right {
-      grid-column: 2;
-
-      .moneyart-wc-step-card {
-        align-items: flex-start;
-        text-align: left;
-        margin-left: 0;
-        margin-right: auto;
-      }
-      .moneyart-wc-step-visual {
-        justify-content: flex-start;
-      }
-    }
-
-    /* ── Special: right-only full row (no left neighbour) ──
-       "Make Every Transaction Count" sits only in col 2
-       in screenshot — column 1 of that row is visually empty */
-    &.moneyart-wc-step-span-right {
-      grid-column: 2;
-    }
-
-    /* ── Special: left-only full row (no right neighbour) ──
-       "Your Brand, Your Platform" sits only in col 1 */
-    &.moneyart-wc-step-span-left {
-      grid-column: 1;
-    }
-
-    /* Per-step vertical padding to match serpentine stagger */
-    &.moneyart-wc-step-rocket   { padding-top: 10px;  padding-bottom: 40px; }
-    &.moneyart-wc-step-growth   { padding-top: 55px;  padding-bottom: 40px; }
-    &.moneyart-wc-step-rupee    { padding-top: 10px;  padding-bottom: 40px; }
-    &.moneyart-wc-step-brand    { padding-top: 10px;  padding-bottom: 40px; }
-    &.moneyart-wc-step-tech     { padding-top: 10px;  padding-bottom: 40px; }
-    &.moneyart-wc-step-security { padding-top: 55px;  padding-bottom: 40px; }
-
-    /* ── Responsive collapse to single column ── */
     @media (max-width: 767.98px) {
       grid-column: 1 / -1 !important;
-      padding: 24px 0;
-
-      &.moneyart-wc-step-rocket,
-      &.moneyart-wc-step-growth,
-      &.moneyart-wc-step-rupee,
-      &.moneyart-wc-step-brand,
-      &.moneyart-wc-step-tech,
-      &.moneyart-wc-step-security {
-        padding-top: 24px;
-        padding-bottom: 24px;
-      }
-
-      .moneyart-wc-step-card {
-        align-items: flex-start !important;
-        text-align: left !important;
-        max-width: 100%;
-      }
+      grid-row: auto !important;
+      margin-top: 0 !important;
+      padding-bottom: 28px;
+      .moneyart-wc-step-card,
+      &.moneyart-wc-step-right .moneyart-wc-step-card { max-width: 100%; margin-left: 0; }
     }
   }
 
-  /* ── Step Typography ── */
+  /* ── Step typography ── */
   .moneyart-wc-step-title {
-    font-size: clamp(1.0rem, 1.55vw, 1.25rem);
+    font-size: clamp(.95rem, 1.4vw, 1.2rem);
     font-weight: 600;
-    color: #ffffff;
+    color: #fff;
     line-height: 1.35;
     margin-bottom: 8px;
-
-    .wc-text-light-blue {
-      color: #93c5fd;
-    }
-    .wc-highlight-lime {
-      color: #bef264;
-      text-shadow: 0 0 12px rgba(190,242,100,0.4);
-    }
+    .wc-text-light-blue { color: #93c5fd; }
+    .wc-highlight-lime  { color: #bef264; text-shadow: 0 0 12px rgba(190,242,100,.4); }
   }
-
   .moneyart-wc-step-desc {
-    font-size: clamp(0.76rem, 0.9vw, 0.84rem);
-    color: rgba(224,231,255,0.68);
+    font-size: clamp(.74rem, .9vw, .82rem);
+    color: rgba(224,231,255,.68);
     line-height: 1.65;
     max-width: 280px;
     margin-bottom: 0;
   }
 
-  /* ── Visuals ── */
+  /* ── Images ── */
   .moneyart-wc-step-visual,
   .moneyart-wc-insights-visual {
     display: flex;
     align-items: center;
-    padding-top: 4px;
-    transition: transform 0.4s cubic-bezier(0.16,1,0.3,1), filter 0.4s ease;
-    &:hover {
-      transform: translateY(-6px) scale(1.04);
-      filter: drop-shadow(0 14px 28px rgba(129,140,248,0.4));
-    }
+    transition: transform .4s cubic-bezier(.16,1,.3,1), filter .4s ease;
+    &:hover { transform: translateY(-6px) scale(1.04); filter: drop-shadow(0 14px 28px rgba(129,140,248,.4)); }
   }
-
   .moneyart-wc-img {
-    width: 160px;
-    height: 160px;
+    width: clamp(110px, 14vw, 150px);
+    height: auto;
+    aspect-ratio: 1 / 1;
     object-fit: contain;
-    filter: drop-shadow(0 10px 22px rgba(0,0,0,0.38));
-
-    @media (max-width: 575.98px) { width: 130px; height: 130px; }
+    filter: drop-shadow(0 10px 22px rgba(0,0,0,.38));
   }
+  .moneyart-wc-img-large { width: clamp(130px, 17vw, 190px); }
 
-  .moneyart-wc-img-large {
-    width: 200px;
-    height: 200px;
-    @media (max-width: 575.98px) { width: 160px; height: 160px; }
-  }
-
-  /* ── Insights Center Node ── */
+  /* ── Insights ── */
   .moneyart-wc-node-insights {
-    margin-top: 55px;
+    position: relative;
+    z-index: 2;
+    margin-top: clamp(20px, 3vw, 40px);
 
     .moneyart-wc-insights-card {
       max-width: 400px;
@@ -1583,18 +1450,15 @@ background: #7976FF33;
       align-items: center;
       gap: 18px;
       margin: 0 auto;
-
-      .moneyart-wc-step-title { text-align: center; font-size: clamp(1.1rem, 1.7vw, 1.35rem); }
-      .moneyart-wc-step-desc  { text-align: center; max-width: 360px; }
+      .moneyart-wc-step-title { text-align: center; }
+      .moneyart-wc-step-desc  { text-align: center; max-width: 340px; margin-inline: auto; }
     }
-
     .moneyart-wc-insights-visual {
       justify-content: center;
-      /* Dashed frame box visible in screenshot */
-      border: 1.5px dashed rgba(129,140,248,0.45);
+      border: 1.5px dashed rgba(129,140,248,.45);
       border-radius: 18px;
-      padding: 22px 32px;
-      background: rgba(99,102,241,0.06);
+      padding: 18px 28px;
+      background: rgba(99,102,241,.06);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
     }
@@ -1603,7 +1467,7 @@ background: #7976FF33;
 .moneyart-ready-section {
   position: relative;
   min-height: 700px;
-  padding: 75px 24px 115px;
+  padding: 40px 24px 115px;
   overflow: hidden;
   isolation: isolate;
   text-align: center;
@@ -2005,15 +1869,21 @@ width: 200px;
   bottom: -170px;
   height: 570px;
 }
-.bg-blue-arc{
+.bg-blue-arc {
   position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  box-sizing: border-box;
+  background: #fff;
+  padding-bottom: clamp(30px, 5vw, 80px);
+
+  @media (min-width: 1200px) {
+    max-width: 100%;
     margin: 0 auto;
-       overflow: hidden;
-    background-image: url('../../../../src/assets/Images/arc-blue-bg.svg');
-    background-repeat: no-repeat;
-    background-position: top;
-    background-size: cover;
-    isolation: isolate;
+    padding-bottom: 40px;              /* space under the trusted card, adjust to taste */
+    /* aspect-ratio removed: the height now follows the content */
+    background: #fff url('../../../../src/assets/Images/arc-blue-bg.svg') center top / 100% auto no-repeat;
+  }
 }
 
 
