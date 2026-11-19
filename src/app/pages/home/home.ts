@@ -1,12 +1,13 @@
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { Component, Inject, PLATFORM_ID, afterNextRender } from '@angular/core';
 import AOS from 'aos';
+import { BusinessModelSectionComponent } from './sections/business-model-section/business-model-section';
 import { FintechShowcaseComponent } from './sections/fintech-showcase/fintech-showcase';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, FintechShowcaseComponent],
+  imports: [CommonModule, FintechShowcaseComponent, BusinessModelSectionComponent],
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })

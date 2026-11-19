@@ -2015,3 +2015,94 @@ width: 200px;
     background-size: cover;
     isolation: isolate;
 }
+
+
+:host {
+  display: block;
+}
+
+.laptop-section {
+  position: relative;
+  overflow: hidden;
+  background: #ffffff;
+
+  .laptop-wrap {
+    width: 100%;
+    margin: 0 auto;
+
+    .laptop-frame {
+      position: relative;
+      container-type: inline-size; /* lets `top` use cqw = % of image width */
+
+      .laptop-img {
+        display: block;
+        width: 100%;
+        height: auto;
+        user-select: none;
+        -webkit-user-drag: none;
+      }
+
+      /* ---------- GIF / image overlays ----------
+         Measured on a 2145px wide laptop image.
+         left / width  = % of image width
+         top / height  = cqw (also % of image width, so it
+                         never depends on the image height)  */
+      .slots {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+
+        .slot {
+          position: absolute;
+
+          img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+          }
+
+          /* half circle chart (1200 x 1200 canvas, gauge sits in the middle) */
+          &.half-chart {
+            left: 68.5%;
+            top: 8.87cqw;
+            width: 8.98%;
+            aspect-ratio: 1 / 1;
+          }
+
+          /* lavender pill behind the two store icons */
+          &.store-capsule {
+            left: 66.5%;
+            top: 18.89cqw;
+            width: 4.06%;
+            height: 1.96cqw;
+            border-radius: 999px;
+            background: linear-gradient(180deg, #d3cff8 0%, #bdb7f0 100%);
+            box-shadow: inset 0 2px 6px rgba(80, 70, 200, 0.25);
+          }
+
+          /* store icons (500 x 500 canvas, icon sits left of centre) */
+          &.store-play {
+           left: 67.69%;
+    top: 17.7cqw;
+    width: 3.7%;
+    aspect-ratio: 1 / 1;
+          }
+// success badge (purple check + dots) in the white wallet card
+&.success-badge {
+    left: 58%;
+    top: 10.50cqw;
+    width: 4.26%;
+    aspect-ratio: 1 / 1;
+}
+          &.store-app {
+        left: 65.9%;
+    top: 17.7cqw;
+    width: 3.7%;
+    aspect-ratio: 1 / 1;
+          }
+        }
+      }
+    }
+  }
+}
