@@ -1,17 +1,37 @@
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { Component, Inject, PLATFORM_ID, afterNextRender } from '@angular/core';
 import AOS from 'aos';
+import { HeroBannerComponent, HeroBannerConfig } from '../../components/hero-banner/hero-banner';
 import { BusinessModelSectionComponent } from './sections/business-model-section/business-model-section';
 import { FintechShowcaseComponent } from './sections/fintech-showcase/fintech-showcase';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, FintechShowcaseComponent, BusinessModelSectionComponent],
+  imports: [CommonModule, HeroBannerComponent, FintechShowcaseComponent, BusinessModelSectionComponent],
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })
 export class HomePage {
+  heroConfig: HeroBannerConfig = {
+    showBanner: true,
+    backgroundImage: '/src/assets/Images/home-header-bg.svg',
+    gif: '/src/assets/Images/Innovation.gif',
+    title: 'Explore Future-Ready Banking System',
+    highlight: '& Verification Technology',
+    description:
+      'Power smarter banking with next-gen technology and seamless verification solutions. Simplify transactions, strengthen security, and verify identities with confidence.',
+    actions: [
+      { label: 'Get Solution!', href: '#products', variant: 'primary' },
+      { label: 'Contact Us', href: '#contact', variant: 'secondary' },
+    ],
+    supportingContent: {
+      title: 'Next Generation Banking Solutions',
+      highlight: 'for Modern Businesses',
+      description: 'Looking to grow your business?',
+    },
+  };
+
   services = [
     {
       icon: 'fa-solid fa-wallet',

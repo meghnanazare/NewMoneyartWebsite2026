@@ -1,0 +1,67 @@
+@if (config.showBanner) {
+  <section class="moneyart-hero position-relative" id="top" aria-labelledby="moneyart-hero-title">
+    <div
+      class="moneyart-hero-background"
+      aria-hidden="true"
+      [style.background-image]="'url(' + config.backgroundImage + ')'"
+    ></div>
+
+    @if (config.gif) {
+      <img class="moneyart-hero-gif" [src]="config.gif" alt="" aria-hidden="true">
+    }
+
+    <div class="moneyart-hero-content">
+      <h1 id="moneyart-hero-title" data-aos="fade-up">
+        {{ config.title }}
+        @if (config.highlight) {
+          <span>{{ config.highlight }}</span>
+        }
+      </h1>
+      @if (config.description) {
+        <p data-aos="fade-up" data-aos-delay="100">{{ config.description }}</p>
+      }
+
+      @if (config.actions?.length) {
+        <div class="moneyart-hero-actions" data-aos="fade-up" data-aos-delay="180">
+          @for (action of config.actions; track action.href) {
+            <a
+              class="moneyart-hero-button"
+              [class.moneyart-hero-button-primary]="action.variant === 'primary'"
+              [class.moneyart-hero-button-secondary]="action.variant === 'secondary'"
+              [href]="action.href"
+            >
+              {{ action.label }}
+            </a>
+          }
+        </div>
+      }
+
+      <div class="moneyart-hero-art" data-aos="zoom-in" data-aos-delay="250" aria-label="MoneyArt banking app preview">
+
+      </div>
+    </div>
+      @if (config.supportingContent; as supporting) {
+    <section class="moneyart-banner-content" aria-labelledby="moneyart-banner-content-title">
+      @if (supporting.eyebrow) {
+        <p class="moneyart-banner-eyebrow">{{ supporting.eyebrow }}</p>
+      }
+      <h2 id="moneyart-banner-content-title">
+        {{ supporting.title }}
+        @if (supporting.highlight) {
+          <span>{{ supporting.highlight }}</span>
+        }
+      </h2>
+      @if (supporting.description) {
+        <p class="moneyart-banner-description">{{ supporting.description }}</p>
+      }
+      @if (supporting.action) {
+        <a class="moneyart-banner-action" [href]="supporting.action.href">
+          {{ supporting.action.label }}
+        </a>
+      }
+    </section>
+  }
+  </section>
+
+
+}
