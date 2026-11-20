@@ -3,13 +3,11 @@
   z-index: 2;                                 // keep heading and cards above the laptop image
   margin-top: calc(-1 * min(30vw, 558px));    // pull up over the pedestal gradient
   overflow: hidden;
-  padding: 50px 100px;
+  padding: 50px 60px;
   color: #28243f;
   .moneyart-business-heading {
     position: relative;
     z-index: 3;
-
-    margin-left: 35px;
     text-align: left;
         margin-bottom: 45px;
 
@@ -75,30 +73,41 @@
     }
   }
 
-  .moneyart-business-card {
-    position: relative;
-    min-height: 220px;
-    height: 100%;
-    overflow: hidden;
-    padding: 18px;
-    border: 1px solid #dcd9f1;
-    border-radius: 8px;
-    background: linear-gradient(145deg, #fbfaff, #f0efff);
-    box-shadow: 0 5px 16px rgba(83, 75, 145, .06);
-    isolation: isolate;
-    transition: transform 220ms ease, box-shadow 220ms ease;
+.moneyart-business-card {
+  position: relative;
+  min-height: 220px;
+  height: 100%;
+  overflow: hidden;
+    padding: 35px 50px;
+    padding-right: 20px;
 
-    &:hover {
-      box-shadow: 0 10px 24px rgba(83, 75, 145, .12);
-      transform: translateY(-2px);
-    }
+  border-image: linear-gradient(
+    236.68deg,
+    rgba(25, 20, 65, 0.55) 17.43%,
+    rgba(144, 156, 232, 0.209) 50.31%,
+    rgba(40, 41, 70, 0.55) 82.57%
+  ) 1;
+
+  border-radius: 19px;
+  background: linear-gradient(145deg, #fbfaff, #f0efff);
+  box-shadow: 0 5px 16px rgba(83, 75, 145, 0.06);
+  isolation: isolate;
+  transition: transform 220ms ease, box-shadow 220ms ease;
+background: #7976FF1A;
+
+  &:hover {
+    box-shadow: 0 10px 24px rgba(83, 75, 145, 0.12);
+    transform: translateY(-2px);
   }
+}
 
   .moneyart-card-large,
   .moneyart-card-payment {
-    min-height: 260px;
+    min-height: 683px;
   }
-
+  .moneyart-card-small{
+    min-height: 441px;
+  }
   .moneyart-card-product-dashboard,
   .moneyart-card-cpaas {
     min-height: 240px;
@@ -110,21 +119,21 @@
     max-width: 65%;
 
     h3 {
-      max-width: 310px;
       margin: 0;
-      color: #29253f;
-      font-size: clamp(14px, 1.55vw, 18px);
-      font-weight: 650;
+      color: #20203A;
+      font-size: clamp(14px, 1.55vw, 22px);
+      font-weight: 600;
       letter-spacing: -.035em;
-      line-height: 1.2;
+      font-family: "Zalando Sans SemiExpanded", sans-serif !important;
     }
 
     p {
-      max-width: 340px;
-      margin: 7px 0 0;
-      color: #6d6a86;
-      font-size: 10px;
-      line-height: 1.45;
+    max-width: 505px;
+    margin: 10px 0 14px 0;
+    color: #20203A;
+    font-size: 12px;
+    font-family: "Zalando Sans SemiExpanded", sans-serif !important;
+    font-weight: 300;
     }
   }
 
@@ -133,13 +142,20 @@
     align-items: center;
     gap: 7px;
     margin-top: 9px;
-    padding: 5px 11px;
-    border: 1px solid #e1def5;
+    padding: 13px 15px;
     border-radius: 999px;
-    background: #fff;
-    box-shadow: 0 2px 6px rgba(86, 74, 160, .08);
-    color: #5f52c7;
-    font-size: 9px;
+    background: rgba(255, 255, 255, 0.6509803922);
+    -webkit-backdrop-filter: blur(10.5625px);
+    backdrop-filter: blur(10.5625px);
+    box-shadow: 0px 0.88px 7.04px 0px rgba(0, 0, 0, 0.1019607843);
+    box-shadow: 0px 0px 1.76px 0px rgba(0, 0, 0, 0.1019607843);
+    box-shadow: 0px 0px 7.04px 0px #F2F2F2 inset;
+    box-shadow: 0px 0px 0px 0.88px #A6A6A6 inset;
+    box-shadow: -1.76px -1.76px 0.44px -1.76px #262626 inset;
+    box-shadow: 1.76px 1.76px 0.44px -1.76px #262626 inset;
+    box-shadow: 2.64px 2.64px 0.44px -3.08px #FFFFFF inset;
+    color: #20203A;
+    font-size: 11px;
     font-weight: 600;
     text-decoration: none;
     transition: background-color 180ms ease, color 180ms ease;
@@ -162,40 +178,95 @@
     pointer-events: none;
   }
 
-  .moneyart-business-wave {
-    position: absolute;
-    z-index: 0;
-    right: -3%;
-    bottom: 0;
-    left: -3%;
-    height: 39%;
-    background: linear-gradient(150deg, #d9d4ff, #9284ee 62%, #7795e9);
-    clip-path: polygon(0 56%, 17% 48%, 32% 62%, 49% 43%, 67% 58%, 84% 38%, 100% 48%, 100% 100%, 0 100%);
 
-    &::after {
-      position: absolute;
-      inset: 20% 0 -35%;
-      border-top: 1px solid rgba(255, 255, 255, .7);
-      border-radius: 50%;
-      content: '';
-      transform: rotate(-6deg);
-    }
-  }
-
-  .moneyart-card-banking,
-  .moneyart-card-dashboard,
   .moneyart-card-cpaas {
-    background: linear-gradient(135deg, #fbfaff, #efedff 60%, #e8e7ff);
+    background-image:url('../../../../../../src/assets/Images/smart-digital-bg.png') ;
+    background-repeat: no-repeat;
+    background-size: cover;
   }
-
+  .moneyart-card-banking,
+  .moneyart-card-dashboard
+   {
+    background-image:url('../../../../../../src/assets/Images/smart-digital-bg.png') ;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+  }
+  .moneyart-card-payment{
+     background-image:url('../../../../../../src/assets/Images/seamless-payment-bg.png') ;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;   
+  }
+  .moneyart-card-payout{
+        background-image:url('../../../../../../src/assets/Images/smart-payout-bg.png') ;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;    
+   .payout-main-img {
+    width: 149px;
+    height: 383px;
+    object-fit: cover;
+}
+  }
+  .moneyart-card-utility{
+        background-image:url('../../../../../../src/assets/Images/utility-bg.png') ;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;    
+   .utility-main-img {
+    width: 338px;
+    height: 381px;
+    object-fit: cover;
+}
+  }
+  .moneyart-card-kyc{
+        background-image:url('../../../../../../src/assets/Images/seamless-kyc-bg.png') ;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;    
+   .kyc-main-img {
+    width: 338px;
+    height: 381px;
+    object-fit: cover;
+}
+  }
+    .moneyart-card-cpaas{
+        background-image:url('../../../../../../src/assets/Images/cpaas-bg.png') ;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;    
+   .cpaas-main-img {
+width: 789px;
+    height: auto;
+    object-fit: cover;
+}
+  }
+    .moneyart-card-collections{
+        background-image:url('../../../../../../src/assets/Images/smart-collection-bg.png') ;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;    
+   .collection-main-img {
+width: 309px;
+    height: 410px;
+    object-fit: cover;
+}
+  }
+    .moneyart-card-unified{
+        background-image:url('../../../../../../src/assets/Images/unified-bg.png') ;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;    
+   .unified-main-img {
+    width: 977px;
+    height: 418px;
+    object-fit: cover;
+}
+    }
   .moneyart-card-banking .moneyart-business-card-copy {
     max-width: 49%;
   }
 
   .moneyart-banking-visual {
-    right: 8%;
-    width: 43%;
-    height: 92%;
+right: 4%;
+.business-main-img{
+      width: 531px;
+    height: 522px;
+    object-fit: cover;
+}
   }
 
   .moneyart-business-phone,
@@ -258,8 +329,11 @@
 
   .moneyart-payment-visual {
     right: 0;
-    width: 70%;
-    height: 68%;
+.seamless-main-img{
+  width: 417px;
+    height: 497px;
+    object-fit: cover;
+}
   }
 
   .moneyart-payment-halo,
@@ -321,21 +395,15 @@
 
   .moneyart-payout-visual,
   .moneyart-utility-visual {
-    right: 12px;
-    bottom: 10px;
-    left: 12px;
-    height: 72px;
-    padding: 9px;
-    border: 1px solid #e6e3f7;
-    border-radius: 7px;
-    background: rgba(255, 255, 255, .82);
+right: 33%;
+    bottom: 7%;
   }
 
   .moneyart-payout-visual { justify-content: space-between; }
 
   .moneyart-utility-visual {
-    display: block;
-    height: 82px;
+    right: 13%;
+    bottom: 5%;
   }
 
   .moneyart-kyc-visual {
@@ -380,8 +448,7 @@
   .moneyart-unified-visual {
     right: 13px;
     bottom: 0;
-    width: 39%;
-    height: 68%;
+
   }
 
   .moneyart-unified-phone,
@@ -470,10 +537,9 @@
   .moneyart-card-collections .moneyart-business-card-copy { max-width: 72%; }
 
   .moneyart-collections-visual {
-    right: 13px;
-    bottom: 7px;
-    width: 70%;
-    height: 66%;
+        right: 19%;
+    bottom: 3%;
+
     justify-content: flex-start;
   }
 
@@ -493,10 +559,9 @@
   .moneyart-card-cpaas .moneyart-business-card-copy { max-width: 100%; }
 
   .moneyart-cpaas-visual {
-    right: 0;
-    bottom: 6px;
+      right: 12%;
+    bottom: 5%;
     left: 0;
-    height: 58%;
     flex-direction: column;
     justify-content: flex-end;
   }
@@ -548,7 +613,7 @@
     .moneyart-card-large,
     .moneyart-card-payment { min-height: 240px; }
     .moneyart-business-phone { width: 112px; height: 164px; }
-    .moneyart-banking-visual { right: 3%; width: 45%; }
+    .moneyart-banking-visual { right: 3%; }
     .moneyart-kyc-visual { right: 6px; width: 88px; }
   }
 
@@ -563,7 +628,7 @@
     .moneyart-business-card-copy h3 { font-size: 16px; }
     .moneyart-business-card-copy p { font-size: 9px; }
     .moneyart-card-banking .moneyart-business-card-copy { max-width: 55%; }
-    .moneyart-banking-visual { right: 2%; width: 43%; }
+    .moneyart-banking-visual { right: 2%; }
     .moneyart-business-phone { width: 104px; height: 150px; }
     .moneyart-payment-visual { width: 57%; height: 63%; }
     .moneyart-payment-person { width: 65px; height: 90px; }
