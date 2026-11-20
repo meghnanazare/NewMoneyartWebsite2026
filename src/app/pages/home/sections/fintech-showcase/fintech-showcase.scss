@@ -1,56 +1,76 @@
+/* ==========================================================================
+   FINTECH SHOWCASE: fluid, tuned to 1536px, scales for every screen
+   ========================================================================== */
+
 .moneyart-fintech-showcase {
+  /* ── design tokens (equal your current design at 1536px) ── */
+  --card-w: clamp(230px, 26.3vw, 404px);
+  --card-h: calc(var(--card-w) * 1.555 + (404px - var(--card-w)) * 0.45);
+  --spread: calc(var(--card-w) * 1.08);        /* hover / expanded distance */
+  --fan-x: calc(var(--card-w) * 0.156);        /* collapsed fan offsets */
+  --fan-y: calc(var(--card-w) * 0.057);
+  --stack-h: calc(var(--card-h) * 1.363);
+  --mask-w: clamp(560px, 71.6vw, 1100px);
+
   position: relative;
   overflow: hidden;
-  padding: 100px 0px;
-  padding-bottom: 100px;
-  // background:
-  //   radial-gradient(ellipse at 50% 77%, rgba(147, 132, 255, 0.26), transparent 35%),
-  //   #f3f1ff;
+  isolation: isolate;
+  padding: clamp(50px, 6.5vw, 100px) 0;
   color: #24203e;
 
-  // .moneyart-fintech-showcase-inner {
-  //   width: min(1120px, 100%);
-  //   margin: 0 auto;
-  // }
-
-  // .moneyart-fintech-heading {
-  //   max-width: 930px;
-  // }
-
-.moneyart-fintech-eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding-bottom: 94px;
-  margin: 0;
-  color: #8f8fe0;
-  font-size: 40px;
-  font-weight: 300;
-  line-height: 1.15;
-  letter-spacing: 0.2px;
-
-  // vertical bar
-  .hr-right {
-    display: block;
-    flex: 0 0 8px;
-    width: 8px;
-    height: 85px;
-    border-radius: 999px;
-    background: #8a7dff;
-    box-shadow: 0 0 14px rgba(129, 113, 255, 0.34);
+  /* ── glow image behind everything ── */
+  &::before {
+    content: "";
+    position: absolute;
+    top: 47%;
+    left: calc(53.8% - var(--mask-w) / 2);     /* keeps the same centre as your design */
+    width: var(--mask-w);
+    aspect-ratio: 1100 / 1061;
+    background: url('../../../../../../src/assets/Images/Mask\ group.png') center / 100% 100% no-repeat;
+    z-index: 0;
+    pointer-events: none;
   }
 
-  // dark highlighted words
-  .text-dark {
-    color: #1a1a2e;
-    font-weight: 400;
+  /* content sits above the glow */
+  .moneyart-fintech-showcase-inner {
+    position: relative;
+    z-index: 1;
   }
-}
 
+  /* ── Eyebrow ── */
+  .moneyart-fintech-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: clamp(10px, 1vw, 16px);
+    padding-bottom: clamp(32px, 6.1vw, 94px);
+    margin: 0;
+    color: #8f8fe0;
+    font-size: clamp(16px, 2.6vw, 40px);
+    font-weight: 300;
+    line-height: 1.15;
+    letter-spacing: 0.2px;
+
+    .hr-right {
+      display: block;
+      flex: 0 0 clamp(5px, 0.52vw, 8px);
+      width: clamp(5px, 0.52vw, 8px);
+      height: 2.1em;
+      border-radius: 999px;
+      background: #8a7dff;
+      box-shadow: 0 0 14px rgba(129, 113, 255, 0.34);
+    }
+
+    .text-dark {
+      color: #1a1a2e;
+      font-weight: 400;
+    }
+  }
+
+  /* ── Heading ── */
   .moneyart-fintech-heading h2 {
     margin: 0;
     color: #20203A;
-    font-size: 51px;
+    font-size: clamp(22px, 3.32vw, 51px);
     font-weight: 300;
     letter-spacing: -0.045em;
     text-wrap: balance;
@@ -61,77 +81,62 @@
     color: #20203A40;
   }
 
-  .moneyart-fintech-description {
-    max-width: 800px;
-    margin: 10px 0 0;
-    color: #8d8ba7;
-    font-size: clamp(14px, 1.6vw, 18px);
-    letter-spacing: -0.015em;
-    line-height: 1.5;
-  }
-
+  /* ── Feature pills ── */
   .moneyart-fintech-features {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 30px;
-    padding-top: 94px;
+    gap: clamp(10px, 2vw, 30px);
+    padding-top: clamp(28px, 6.1vw, 94px);
   }
 
   .moneyart-fintech-feature {
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 15px 14px;
+    gap: clamp(8px, 0.8vw, 12px);
+    padding: clamp(8px, 1vw, 15px) clamp(9px, 0.9vw, 14px);
     border: 2px solid;
-
-border-image-source: linear-gradient(90deg, rgba(128, 126, 255, 0.64) 0%, rgba(77, 75, 153, 0.14) 100%);
-
-    border-radius: 27px;
+    border-image-source: linear-gradient(90deg, rgba(128, 126, 255, 0.64) 0%, rgba(77, 75, 153, 0.14) 100%);
+    border-radius: clamp(16px, 1.76vw, 27px);
     background: rgba(255, 255, 255, 0.72);
-   box-shadow: -30px 39px 111.3px 1px #3C3A8E40;
-
+    box-shadow: -30px 39px 111.3px 1px #3C3A8E40;
     color: #20203A;
-    font-size: 20px;
+    font-size: clamp(12px, 1.3vw, 20px);
     font-weight: 500;
+    min-width: 0;
   }
 
-.moneyart-fintech-feature-icon {
-  position: relative;
-  display: grid;
-  width: 44px;
-  height: 44px;
-  flex: 0 0 44px;
-  place-items: center;
-  border-radius: 11px;
-  background: linear-gradient(145.59deg, #8080FF 7.64%, #4D4D99 92.36%);
-  box-shadow: 0 4px 10px rgba(102, 91, 214, 0.2);
-  color: #fff;
-  font-size: 20px;
-  isolation: isolate;
+  .moneyart-fintech-feature-icon {
+    position: relative;
+    display: grid;
+    width: clamp(28px, 2.9vw, 44px);
+    height: clamp(28px, 2.9vw, 44px);
+    flex: 0 0 clamp(28px, 2.9vw, 44px);
+    place-items: center;
+    border-radius: clamp(8px, 0.72vw, 11px);
+    background: linear-gradient(145.59deg, #8080FF 7.64%, #4D4D99 92.36%);
+    box-shadow: 0 4px 10px rgba(102, 91, 214, 0.2);
+    color: #fff;
+    font-size: clamp(12px, 1.3vw, 20px);
+    isolation: isolate;
 
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    padding: 2px;
-    border-radius: 11px;
-    background: linear-gradient(
-      90deg,
-      rgba(128, 126, 255, 0.64) 0%,
-      rgba(77, 75, 153, 0.14) 100%
-    );
-    -webkit-mask:
-      linear-gradient(#fff 0 0) content-box,
-      linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    pointer-events: none;
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      padding: 2px;
+      border-radius: inherit;
+      background: linear-gradient(90deg, rgba(128, 126, 255, 0.64) 0%, rgba(77, 75, 153, 0.14) 100%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
   }
-}
 
+  /* ── Card area ── */
   .moneyart-fintech-card-area {
     position: relative;
-    margin:50px auto 0;
+    margin: clamp(24px, 3.3vw, 50px) auto 0;
 
     &::before {
       position: absolute;
@@ -147,50 +152,33 @@ border-image-source: linear-gradient(90deg, rgba(128, 126, 255, 0.64) 0%, rgba(7
     }
   }
 
-  .moneyart-fintech-stack-toggle {
-    display: none;
-  }
+  .moneyart-fintech-stack-toggle { display: none; }
 
   .moneyart-fintech-card-stack {
     position: relative;
     z-index: 1;
     width: 100%;
-    height: 856px;
-
-    @media (hover: hover) and (pointer: fine) {
-      &:hover,
-      &:focus-within {
-        .moneyart-fintech-card-merchants {
-          transform: translate(calc(-80% - 315px), -50%) rotate(0);
-        }
-
-        .moneyart-fintech-card-enterprise {
-          transform: translate(calc(-20% + 315px), -50%) rotate(0);
-        }
-      }
-    }
+    height: var(--stack-h);
+    overflow: hidden;
   }
 
   .moneyart-fintech-card {
     position: absolute;
     top: 50%;
     left: 50%;
+    z-index: 1;
     display: flex;
-    width: 404px;
-    height: 628px;
+    width: var(--card-w);
+    height: var(--card-h);
     flex-direction: column;
     align-items: center;
-    padding: 52px 30px 50px;
+    padding: clamp(28px, 3.4vw, 52px) clamp(18px, 2vw, 30px) clamp(26px, 3.25vw, 50px);
     overflow: hidden;
     border: 0.88px solid;
-
-border-image-source: linear-gradient(188.26deg, rgba(25, 20, 65, 0.55) 21.76%, rgba(255, 255, 255, 0.55) 78.24%);
-
+    border-image-source: linear-gradient(188.26deg, rgba(25, 20, 65, 0.55) 21.76%, rgba(255, 255, 255, 0.55) 78.24%);
     border-radius: 19px;
     background: linear-gradient(150deg, rgba(255, 255, 255, 0.66), rgba(185, 178, 255, 0.47));
-    box-shadow:
-      0 18px 48px rgba(91, 79, 181, 0.19),
-      inset 0 1px 0 rgba(255, 255, 255, 0.75);
+    box-shadow: 0 18px 48px rgba(91, 79, 181, 0.19), inset 0 1px 0 rgba(255, 255, 255, 0.75);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     color: #272342;
@@ -208,10 +196,7 @@ border-image-source: linear-gradient(188.26deg, rgba(25, 20, 65, 0.55) 21.76%, r
       pointer-events: none;
     }
 
-    > * {
-      position: relative;
-      z-index: 1;
-    }
+    > * { position: relative; z-index: 1; }
   }
 
   .moneyart-fintech-card-retail {
@@ -222,114 +207,72 @@ border-image-source: linear-gradient(188.26deg, rgba(25, 20, 65, 0.55) 21.76%, r
 
   .moneyart-fintech-card-merchants {
     z-index: 2;
-    transform: translate(calc(-50% - 63px), calc(-50% + 23px)) rotate(-13deg);
+    transform: translate(calc(-50% - var(--fan-x)), calc(-50% + var(--fan-y))) rotate(-13deg);
   }
 
   .moneyart-fintech-card-enterprise {
     z-index: 1;
-    transform: translate(calc(-50% + 63px), calc(-50% + 23px)) rotate(13deg);
+    transform: translate(calc(-50% + var(--fan-x)), calc(-50% + var(--fan-y))) rotate(13deg);
   }
 
-  .moneyart-fintech-card-kicker {
-    margin-bottom: 7px;
-    color: #8278ce;
-    font-size: 9px;
+  .moneyart-fintech-card h3 {
+    margin: 0;
+    background: linear-gradient(115.5deg, #8080FF 12.59%, #20203A 87.41%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-size: clamp(17px, 1.45vw, 22px);
     font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    letter-spacing: -0.035em;
   }
-
-.moneyart-fintech-card h3 {
-  margin: 0;
-  background: linear-gradient(115.5deg, #8080FF 12.59%, #20203A 87.41%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-
-  font-size: 22px;
-  font-weight: 600;
-  letter-spacing: -0.035em;
-}
 
   .moneyart-fintech-card p {
-    margin: 20px 0 0;
+    margin: clamp(10px, 1.3vw, 20px) 0 0;
     color: #20203A;
-    font-size: 12px;
+    font-size: clamp(10.5px, 0.8vw, 12px);
   }
 
   .moneyart-fintech-illustration {
     position: relative;
     display: grid;
-    margin-top: 12px;
+    width: 100%;
+    margin-top: clamp(8px, 0.8vw, 12px);
     place-items: center;
-  }
-
-  .moneyart-fintech-illustration-orbit {
-    position: absolute;
-    width: 110px;
-    height: 110px;
-    border: 1px solid rgba(131, 118, 255, 0.22);
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(255, 255, 255, 0.58), rgba(132, 118, 255, 0.12) 65%, transparent 66%);
-    box-shadow: 0 0 28px rgba(129, 111, 250, 0.2);
   }
 
   .moneyart-fintech-illustration-main {
-    width: 322px;
-    height: 279px;
+    width: 94%;
+    max-width: 322px;
+    height: auto;
+    aspect-ratio: 322 / 279;
   }
 
-  .moneyart-fintech-illustration-gif {
-    object-fit: contain;
-  }
-
-  .moneyart-fintech-illustration-detail {
-    position: absolute;
-    right: 12px;
-    bottom: 13px;
-    display: grid;
-    width: 30px;
-    height: 30px;
-    place-items: center;
-    border: 1px solid rgba(255, 255, 255, 0.88);
-    border-radius: 50%;
-    background: #8273f3;
-    box-shadow: 0 5px 12px rgba(81, 67, 191, 0.25);
-    color: #fff;
-    font-size: 12px;
-  }
+  .moneyart-fintech-illustration-gif { object-fit: contain; }
 
   .moneyart-fintech-check {
     display: inline-flex;
-
     align-items: center;
     justify-content: center;
     gap: 8px;
     margin-top: auto;
-    padding: 12px 13px;
+    padding: clamp(9px, 0.8vw, 12px) clamp(10px, 0.85vw, 13px);
     border: 1px solid rgba(255, 255, 255, 0.55);
     border-radius: 999px;
     background: #FFFFFF40;
     color: #20203A;
-    font-size: 14px;
+    font-size: clamp(12px, 0.92vw, 14px);
     font-weight: 600;
     text-decoration: none;
     transition: transform 180ms ease, box-shadow 180ms ease;
-backdrop-filter: blur(10.5625px);
+    backdrop-filter: blur(10.5625px);
 
-box-shadow: 0px 0.88px 7.04px 0px #0000001A;
-
-box-shadow: 0px 0px 1.76px 0px #0000001A;
-
-box-shadow: 0px 0px 7.04px 0px #F2F2F2 inset;
-
-box-shadow: 0px 0px 0px 0.88px #A6A6A6 inset;
-
-box-shadow: -1.76px -1.76px 0.44px -1.76px #262626 inset;
-
-box-shadow: 1.76px 1.76px 0.44px -1.76px #262626 inset;
-
-box-shadow: 2.64px 2.64px 0.44px -3.08px #FFFFFF inset;
+    box-shadow: 0px 0.88px 7.04px 0px #0000001A;
+    box-shadow: 0px 0px 1.76px 0px #0000001A;
+    box-shadow: 0px 0px 7.04px 0px #F2F2F2 inset;
+    box-shadow: 0px 0px 0px 0.88px #A6A6A6 inset;
+    box-shadow: -1.76px -1.76px 0.44px -1.76px #262626 inset;
+    box-shadow: 1.76px 1.76px 0.44px -1.76px #262626 inset;
+    box-shadow: 2.64px 2.64px 0.44px -3.08px #FFFFFF inset;
 
     &:hover,
     &:focus-visible {
@@ -339,98 +282,37 @@ box-shadow: 2.64px 2.64px 0.44px -3.08px #FFFFFF inset;
     }
   }
 
-  .moneyart-fintech-stack-expanded {
-    .moneyart-fintech-card-merchants {
-      transform: translate(calc(-50% - 315px), -50%) rotate(0);
-    }
-
-    .moneyart-fintech-card-retail {
-      transform: translate(-50%, -50%) rotate(0);
-    }
-
-    .moneyart-fintech-card-enterprise {
-      transform: translate(calc(-50% + 315px), -50%) rotate(0);
-    }
-  }
-
-  @media (max-width: 1050px) and (min-width: 768px) {
-    .moneyart-fintech-card {
-      width: 260px;
-    }
-
-    .moneyart-fintech-card-stack {
-      @media (hover: hover) and (pointer: fine) {
-        &:hover,
-        &:focus-within {
-          .moneyart-fintech-card-merchants {
-            transform: translate(calc(-50% - clamp(215px, 28vw, 275px)), -50%) rotate(0);
-          }
-
-          .moneyart-fintech-card-enterprise {
-            transform: translate(calc(-50% + clamp(215px, 28vw, 275px)), -50%) rotate(0);
-          }
-        }
+  /* ======================================================================
+     LAPTOP + TABLET (768px and up): cards spread horizontally
+     ====================================================================== */
+  @media (min-width: 768px) {
+    /* mouse hover */
+    @media (hover: hover) and (pointer: fine) {
+      .moneyart-fintech-card-stack:hover,
+      .moneyart-fintech-card-stack:focus-within {
+        .moneyart-fintech-card-merchants { transform: translate(calc(-50% - var(--spread)), -50%) rotate(0); }
+        .moneyart-fintech-card-enterprise { transform: translate(calc(-50% + var(--spread)), -50%) rotate(0); }
       }
     }
 
+    /* toggle button state (used on touch tablets) */
     .moneyart-fintech-stack-expanded {
-      .moneyart-fintech-card-merchants {
-        transform: translate(calc(-50% - clamp(215px, 28vw, 275px)), -50%) rotate(0);
-      }
-
-      .moneyart-fintech-card-enterprise {
-        transform: translate(calc(-50% + clamp(215px, 28vw, 275px)), -50%) rotate(0);
-      }
+      .moneyart-fintech-card-merchants { transform: translate(calc(-50% - var(--spread)), -50%) rotate(0); }
+      .moneyart-fintech-card-retail { transform: translate(-50%, -50%) rotate(0); }
+      .moneyart-fintech-card-enterprise { transform: translate(calc(-50% + var(--spread)), -50%) rotate(0); }
     }
   }
 
-  @media (max-width: 767.98px) {
-    padding: 48px 20px 56px;
-
-    .moneyart-fintech-eyebrow {
-      margin-bottom: 20px;
-      font-size: 13px;
-    }
-
-    .moneyart-fintech-heading h2 {
-      font-size: clamp(26px, 5vw, 36px);
-    }
-
-    .moneyart-fintech-description {
-      font-size: 14px;
-    }
-
-    .moneyart-fintech-features {
-      gap: 10px;
-      margin-top: 30px;
-    }
-
-    .moneyart-fintech-feature {
-      min-height: 44px;
-      gap: 8px;
-      padding: 7px 9px;
-      font-size: 11px;
-    }
-
-    .moneyart-fintech-feature-icon {
-      width: 24px;
-      height: 24px;
-      flex-basis: 24px;
-      font-size: 10px;
-    }
-
-    .moneyart-fintech-card-area {
-      margin-top: 30px;
-    }
-
+  /* ── Toggle button: touch tablets only (phones show all cards already) ── */
+  @media (min-width: 768px) and (hover: none) {
     .moneyart-fintech-stack-toggle {
       position: relative;
       z-index: 5;
-      display: inline-flex;
+      display: flex;
       min-height: 38px;
       align-items: center;
       gap: 9px;
-      margin-bottom: 14px;
+      margin: 0 auto 14px;
       padding: 0 15px;
       border: 1px solid rgba(132, 117, 231, 0.24);
       border-radius: 999px;
@@ -441,112 +323,64 @@ box-shadow: 2.64px 2.64px 0.44px -3.08px #FFFFFF inset;
       font-weight: 600;
       cursor: pointer;
     }
-
-    .moneyart-fintech-card-stack {
-      height: 360px;
-      transition: height 600ms cubic-bezier(0.2, 0.75, 0.25, 1);
-    }
-
-    .moneyart-fintech-card {
-      width: min(275px, calc(100vw - 72px));
-      height: 260px;
-      padding: 18px 17px 15px;
-      transition:
-        transform 600ms cubic-bezier(0.2, 0.75, 0.25, 1),
-        box-shadow 600ms ease;
-    }
-
-    .moneyart-fintech-card-retail {
-      transform: translate(-50%, -50%);
-    }
-
-    .moneyart-fintech-card-merchants {
-      transform: translate(calc(-50% - 30px), calc(-50% + 16px)) rotate(-12deg);
-    }
-
-    .moneyart-fintech-card-enterprise {
-      transform: translate(calc(-50% + 30px), calc(-50% + 16px)) rotate(12deg);
-    }
-
-    .moneyart-fintech-card h3 {
-      font-size: 17px;
-    }
-
-    .moneyart-fintech-card p {
-      margin-top: 7px;
-      font-size: 9px;
-    }
-
-    .moneyart-fintech-illustration {
-      width: 96px;
-      height: 78px;
-      flex-basis: 78px;
-      margin-top: 6px;
-    }
-
-    .moneyart-fintech-illustration-orbit {
-      width: 76px;
-      height: 76px;
-    }
-
-    .moneyart-fintech-illustration-main {
-      width: 56px;
-      height: 56px;
-      border-radius: 17px;
-      font-size: 28px;
-    }
-
-    .moneyart-fintech-illustration-detail {
-      right: 8px;
-      bottom: 5px;
-      width: 24px;
-      height: 24px;
-      font-size: 10px;
-    }
-
-    .moneyart-fintech-stack-expanded {
-      height: 812px;
-
-      .moneyart-fintech-card-retail {
-        transform: translate(-50%, 0) rotate(0);
-      }
-
-      .moneyart-fintech-card-merchants {
-        transform: translate(-50%, 276px) rotate(0);
-      }
-
-      .moneyart-fintech-card-enterprise {
-        transform: translate(-50%, 552px) rotate(0);
-      }
-    }
   }
 
-  @media (max-width: 480px) {
-    padding-right: 16px;
-    padding-left: 16px;
+  /* ======================================================================
+     PHONES (below 768px): all 3 cards always visible, stacked vertically
+     ====================================================================== */
+  @media (max-width: 767.98px) {
+    --card-w: min(320px, calc(100vw - 48px));
+    --mask-w: 150vw;
 
-    .moneyart-fintech-features {
-      grid-template-columns: 1fr;
-      gap: 8px;
-      margin-top: 24px;
+    padding-inline: 8px;
+
+    &::before {
+      left: 50%;
+      transform: translateX(-50%);
     }
 
     .moneyart-fintech-feature {
-      min-height: 42px;
-      font-size: 12px;
+      box-shadow: -10px 14px 40px 0 #3C3A8E30;
+      min-height: 44px;
     }
 
-    .moneyart-fintech-card-area {
-      margin-top: 25px;
-    }
+    .moneyart-fintech-stack-toggle { display: none; }
 
+    /* stack becomes a normal vertical list */
     .moneyart-fintech-card-stack {
-      height: 340px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      height: auto;
+      overflow: visible;
     }
 
-    .moneyart-fintech-stack-expanded {
-      height: 812px;
+    .moneyart-fintech-card-stack .moneyart-fintech-card {
+      position: relative;
+      top: auto;
+      left: auto;
+      z-index: 1;
+      width: var(--card-w);
+      height: auto;                 /* grows with the text */
+      padding: 24px 18px 20px;
+      transform: none;              /* no fan / rotation */
     }
+
+    .moneyart-fintech-card h3 { font-size: 18px; }
+    .moneyart-fintech-card p { margin-top: 8px; font-size: 12px; line-height: 1.5; }
+    .moneyart-fintech-illustration { margin: 10px 0 18px; }
+    .moneyart-fintech-illustration-main { width: 80%; }
+    .moneyart-fintech-check { margin-top: 0; font-size: 12px; padding: 9px 14px; }
+  }
+
+  /* feature pills stack in one column on small phones */
+  @media (max-width: 575.98px) {
+    .moneyart-fintech-features {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    .moneyart-fintech-feature { font-size: 13px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -557,41 +391,17 @@ box-shadow: 2.64px 2.64px 0.44px -3.08px #FFFFFF inset;
     }
   }
 }
-.moneyart-fintech-card-stack {
-  position: relative;
-  overflow: hidden;
-}
 
-.moneyart-fintech-showcase::before {
-  content: "";
-  position: absolute;
-top: 47%;
-    left: 18%;
-    width: 1100px;
-    height: 1061px;
+/* ── "Why Choose Moneyart?" title ── */
+.moneyart-wc-header {
+  padding-top: clamp(50px, 6.5vw, 100px);
 
-  background-image: url('../../../../../../src/assets/Images/Mask\ group.png');
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
-  background-position: center;
+  .moneyart-wc-main-title {
+    font-weight: 500;
+    font-size: clamp(24px, 2.3vw, 35.21px);
+    text-align: center;
+    color: #9595DB;
 
-  z-index: 0;
-  pointer-events: none;
-}
-
-.moneyart-fintech-card-stack > * {
-  position: relative;
-  z-index: 1;
-}
-.moneyart-wc-header{
-  padding-top: 100px;
-  .moneyart-wc-main-title{
-font-weight: 500;
-font-size: 35.21px;
-text-align: center;
-color: #9595DB;
-span{
-  color: #20203A !important;
-}
+    span { color: #20203A !important; }
   }
 }
