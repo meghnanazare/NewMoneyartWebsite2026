@@ -36,48 +36,44 @@
         </div>
       }
 
-<div
-  class="moneyart-hero-art"
-  data-aos="zoom-in"
-  data-aos-delay="250"
-  aria-label="MoneyArt banking app preview"
->
-  <video
-    class="moneyart-hero-video"
-    autoplay
-    muted
-    loop
-    playsinline
-    preload="auto"
-  >
-    <source src="/src/assets/Images/Webm.mp4" type="video/webm">
-    <source src="/src/assets/Images/Webm.mp4" type="video/mp4">
-    Your browser does not support HTML video.
-  </video>
-</div>
     </div>
-      @if (config.supportingContent; as supporting) {
-    <section class="moneyart-banner-content" aria-labelledby="moneyart-banner-content-title">
-      @if (supporting.eyebrow) {
-        <p class="moneyart-banner-eyebrow">{{ supporting.eyebrow }}</p>
-      }
-      <h2 id="moneyart-banner-content-title">
-        {{ supporting.title }}
-        @if (supporting.highlight) {
-          <span>{{ supporting.highlight }}</span>
+
+    <div
+      class="moneyart-hero-art"
+      data-aos="zoom-in"
+      data-aos-delay="250"
+      aria-label="MoneyArt banking app preview"
+    >
+<video  #heroVideo
+  class="moneyart-hero-video"
+  appAutoplayVideo
+  autoplay muted loop playsinline preload="auto"
+  disablepictureinpicture>
+  <source src="/src/assets/Images/hero-phone.webm" type="video/webm">
+  <source src="/src/assets/Images/Webm.mp4" type="video/mp4">
+</video>
+    </div>
+
+    @if (config.supportingContent; as supporting) {
+      <section class="moneyart-banner-content" aria-labelledby="moneyart-banner-content-title">
+        @if (supporting.eyebrow) {
+          <p class="moneyart-banner-eyebrow">{{ supporting.eyebrow }}</p>
         }
-      </h2>
-      @if (supporting.description) {
-        <p class="moneyart-banner-description">{{ supporting.description }}</p>
-      }
-      @if (supporting.action) {
-        <a class="moneyart-banner-action" [href]="supporting.action.href">
-          {{ supporting.action.label }}
-        </a>
-      }
-    </section>
-  }
+        <h2 id="moneyart-banner-content-title">
+          {{ supporting.title }}
+          @if (supporting.highlight) {
+            <span>{{ supporting.highlight }}</span>
+          }
+        </h2>
+        @if (supporting.description) {
+          <p class="moneyart-banner-description">{{ supporting.description }}</p>
+        }
+        @if (supporting.action) {
+          <a class="moneyart-banner-action" [href]="supporting.action.href">
+            {{ supporting.action.label }}
+          </a>
+        }
+      </section>
+    }
   </section>
-
-
 }

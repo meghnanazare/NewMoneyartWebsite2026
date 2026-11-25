@@ -1,109 +1,89 @@
 <main class="home-page">
   <app-hero-banner [config]="heroConfig"></app-hero-banner>
-<section class="laptop-section">
-  <div class="container-fluid p-0">
-    <div class="row g-0">
-      <div class="col-md-12">
+  <section class="laptop-section">
+    <div class="container-fluid p-0">
+      <div class="row g-0">
+        <div class="col-md-12">
 
-        <div class="laptop-wrap">
-          <div class="laptop-frame">
+          <div class="laptop-wrap">
+            <div class="laptop-frame">
 
-            <!-- laptop image (pedestal + bottom gradient are part of this image) -->
-            <img class="laptop-img" src="/src/assets/Images/lap-image.png" alt="Moneyart dashboard on laptop" />
+              <!-- laptop image (pedestal + bottom gradient are part of this image) -->
+              <img class="laptop-img" src="/src/assets/Images/lap-image.png" alt="Moneyart dashboard on laptop" />
 
-            <!-- GIFs / images placed on top of the laptop screen -->
-            <div class="slots">
-<!-- purple success badge in the wallet card -->
-<div class="slot success-badge">
-  <img src="/src/assets/Images/Successfully Done copy.gif" alt="Success" />
-</div>
-              <!-- half circle chart GIF -->
-              <div class="slot half-chart">
-                <img src="/src/assets/Images/Speedometer (1).gif" alt="Half circle chart" />
+              <!-- GIFs / images placed on top of the laptop screen -->
+              <div class="slots">
+                <!-- purple success badge in the wallet card -->
+                <div class="slot success-badge">
+                  <img src="/src/assets/Images/Successfully Done copy.gif" alt="Success" />
+                </div>
+                <!-- half circle chart GIF -->
+                <div class="slot half-chart">
+                  <img src="/src/assets/Images/Speedometer (1).gif" alt="Half circle chart" />
+                </div>
+
+                <!-- lavender capsule behind the store icons -->
+                <div class="slot store-capsule"></div>
+
+                <!-- Google Play icon -->
+                <div class="slot store-play">
+                  <img src="/src/assets/Images/Play Store Button.gif" alt="Google Play" />
+                </div>
+
+                <!-- App Store icon -->
+                <div class="slot store-app">
+                  <img src="/src/assets/Images/App Store Button.gif" alt="App Store" />
+                </div>
+
               </div>
-
-              <!-- lavender capsule behind the store icons -->
-              <div class="slot store-capsule"></div>
-
-              <!-- Google Play icon -->
-              <div class="slot store-play">
-                <img src="/src/assets/Images/Play Store Button.gif" alt="Google Play" />
-              </div>
-
-              <!-- App Store icon -->
-              <div class="slot store-app">
-                <img src="/src/assets/Images/App Store Button.gif" alt="App Store" />
-              </div>
-
             </div>
           </div>
-        </div>
 
+        </div>
       </div>
     </div>
-  </div>
-</section>
-   <app-business-model-section></app-business-model-section>
-<section class="moneyart-business-model">
+  </section>
+  <app-business-model-section></app-business-model-section>
+  <section class="moneyart-business-model">
 
-  <div class="container-fluid">
+    <div class="container-fluid">
 
-    <div class="moneyart-business-model-card">
+      <div class="moneyart-business-model-card">
 
-      <!-- ================= BACKGROUND (blue U-shape + finger) ================= -->
-      <div class="moneyart-bm-bg" aria-hidden="true">
-        <span class="moneyart-bm-bg-fill"></span>
-      </div>
-
-
-      <!-- ================= BUSINESS MODEL TITLE ================= -->
-      <div class="moneyart-business-title">
-        <h6>Business <span>Model</span></h6>
-
-        <p>
-          A Scalable Fintech Ecosystem Serving
-          <br>
-          Diverse <span>Business Needs</span>
-        </p>
-      </div>
+        <!-- ================= BACKGROUND (blue U-shape + finger) ================= -->
+        <div class="moneyart-bm-bg" aria-hidden="true">
+          <span class="moneyart-bm-bg-fill"></span>
+        </div>
 
 
-      <!-- ================= SERVICES CAROUSEL (one service at a time) ================= -->
-      <div
-        class="moneyart-carousel"
-        role="region"
-        aria-roledescription="carousel"
-        aria-label="Our services"
-        tabindex="0"
-        (keydown.arrowLeft)="prev()"
-        (keydown.arrowRight)="next()"
-        (touchstart)="onTouchStart($event)"
-        (touchend)="onTouchEnd($event)"
-        data-aos="fade-up"
-        data-aos-duration="900">
+        <!-- ================= BUSINESS MODEL TITLE ================= -->
+        <div class="moneyart-business-title">
+          <h6>Business <span>Model</span></h6>
 
-        <div class="moneyart-carousel-viewport">
-          <div
-            class="moneyart-carousel-track"
-            [style.transform]="'translateX(' + (-active * 100) + '%)'">
+          <p>
+            A Scalable Fintech Ecosystem Serving
+            <br>
+            Diverse <span>Business Needs</span>
+          </p>
+        </div>
 
-            @for (slide of slides; track slide.title; let i = $index) {
-              <article
-                class="moneyart-slide"
-                [class.is-active]="i === active"
-                [attr.aria-hidden]="i !== active"
-                [attr.inert]="i !== active ? '' : null"
-                role="group"
-                aria-roledescription="slide"
+
+        <!-- ================= SERVICES CAROUSEL (one service at a time) ================= -->
+        <div class="moneyart-carousel" role="region" aria-roledescription="carousel" aria-label="Our services"
+          tabindex="0" (keydown.arrowLeft)="prev()" (keydown.arrowRight)="next()" (touchstart)="onTouchStart($event)"
+          (touchend)="onTouchEnd($event)" data-aos="fade-up" data-aos-duration="900">
+
+          <div class="moneyart-carousel-viewport">
+            <div class="moneyart-carousel-track" [style.transform]="'translateX(' + (-active * 100) + '%)'">
+
+              @for (slide of slides; track slide.title; let i = $index) {
+              <article class="moneyart-slide" [class.is-active]="i === active" [attr.aria-hidden]="i !== active"
+                [attr.inert]="i !== active ? '' : null" role="group" aria-roledescription="slide"
                 [attr.aria-label]="(i + 1) + ' of ' + slides.length">
 
                 <!-- lion image + Check Now button on top of it -->
                 <div class="moneyart-lion-visual">
-                  <img
-                    [src]="slide.image"
-                    [alt]="slide.title"
-                    class="moneyart-lion-image"
-                    draggable="false">
+                  <img [src]="slide.image" [alt]="slide.title" class="moneyart-lion-image" draggable="false">
 
                   <a [href]="slide.link" class="moneyart-business-btn">
                     Check Now!
@@ -115,447 +95,455 @@
                   <h3><span>{{ slide.title }}</span></h3>
                   <p>
                     @for (line of slide.lines; track line) {
-                      <span class="moneyart-desc-line">{{ line }}</span>
+                    <span class="moneyart-desc-line">{{ line }}</span>
                     }
                   </p>
                 </div>
               </article>
-            }
+              }
 
+            </div>
           </div>
+
+          <!-- left / right buttons -->
+          <button type="button" class="moneyart-carousel-arrow is-prev" (click)="prev()" aria-label="Previous service">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19 12H5M11 6l-6 6 6 6" />
+            </svg>
+          </button>
+
+          <button type="button" class="moneyart-carousel-arrow is-next" (click)="next()" aria-label="Next service">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </button>
         </div>
 
-        <!-- left / right buttons -->
-        <button
-          type="button"
-          class="moneyart-carousel-arrow is-prev"
-          (click)="prev()"
-          aria-label="Previous service">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
-        </button>
 
-        <button
-          type="button"
-          class="moneyart-carousel-arrow is-next"
-          (click)="next()"
-          aria-label="Next service">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </button>
-      </div>
+        <!-- ================= DESCRIPTION ================= -->
+        <div class="moneyart-business-description" data-aos="fade-up" data-aos-duration="800">
 
-
-      <!-- ================= DESCRIPTION ================= -->
-      <div
-        class="moneyart-business-description"
-        data-aos="fade-up"
-        data-aos-duration="800">
-
-        <h3>
-          <span>Connecting is The First Step</span>
-          <br>
-          Towards Solution!
-        </h3>
-      </div>
-
-
-      <!-- ================= STATISTICS ================= -->
-      <div
-        class="moneyart-business-stats"
-        data-aos="fade-up"
-        data-aos-duration="900">
-
-        <div class="moneyart-business-stat">
-          <strong>8+</strong>
-          <span>Years of Expertise</span>
+          <h3>
+            <span>Connecting is The First Step</span>
+            <br>
+            Towards Solution!
+          </h3>
         </div>
 
-        <div class="moneyart-business-stat">
-          <strong>4K+</strong>
-          <span>Projects Delivered</span>
+
+        <!-- ================= STATISTICS ================= -->
+        <div class="moneyart-business-stats" data-aos="fade-up" data-aos-duration="900">
+
+          <div class="moneyart-business-stat">
+            <strong>8+</strong>
+            <span>Years of Expertise</span>
+          </div>
+
+          <div class="moneyart-business-stat">
+            <strong>4K+</strong>
+            <span>Projects Delivered</span>
+          </div>
+
+          <div class="moneyart-business-stat">
+            <strong>24×7</strong>
+            <span>Expert Support</span>
+          </div>
+
+          <div class="moneyart-business-stat">
+            <strong>55K+</strong>
+            <span>Happy Customers</span>
+          </div>
+
         </div>
 
-        <div class="moneyart-business-stat">
-          <strong>24×7</strong>
-          <span>Expert Support</span>
-        </div>
 
-        <div class="moneyart-business-stat">
-          <strong>55K+</strong>
-          <span>Happy Customers</span>
-        </div>
+        <!-- ================= FLOATING ICONS (sit around the finger in the bg) ================= -->
+        <div class="moneyart-hand-section" data-aos="fade-up" data-aos-duration="1000">
 
-      </div>
+          <div class="moneyart-floating-icon moneyart-icon-1">
+            <i class="fa-solid fa-rocket"></i>
+          </div>
 
+          <div class="moneyart-floating-icon moneyart-icon-2">
+            <i class="fa-solid fa-chart-line"></i>
+          </div>
 
-      <!-- ================= FLOATING ICONS (sit around the finger in the bg) ================= -->
-      <div
-        class="moneyart-hand-section"
-        data-aos="fade-up"
-        data-aos-duration="1000">
+          <div class="moneyart-floating-icon moneyart-icon-3">
+            <i class="fa-solid fa-file-invoice-dollar"></i>
+          </div>
 
-        <div class="moneyart-floating-icon moneyart-icon-1">
-          <i class="fa-solid fa-rocket"></i>
-        </div>
+          <div class="moneyart-floating-icon moneyart-icon-4">
+            <i class="fa-solid fa-circle-check"></i>
+          </div>
 
-        <div class="moneyart-floating-icon moneyart-icon-2">
-          <i class="fa-solid fa-chart-line"></i>
-        </div>
-
-        <div class="moneyart-floating-icon moneyart-icon-3">
-          <i class="fa-solid fa-file-invoice-dollar"></i>
-        </div>
-
-        <div class="moneyart-floating-icon moneyart-icon-4">
-          <i class="fa-solid fa-circle-check"></i>
         </div>
 
       </div>
 
     </div>
 
-  </div>
+  </section>
 
-</section>
-  
   <app-fintech-showcase></app-fintech-showcase>
-<section>
-  <div class="container-fluid">
-    <div class="bg-blue-arc">
+  <section>
+    <div class="container-fluid">
+      <div class="bg-blue-arc">
 
-      <!-- ================= WHY CHOOSE ================= -->
-      <section class="moneyart-why-choose-section" id="why-choose-moneyart">
-        <div class="container-fluid">
+        <!-- ================= WHY CHOOSE ================= -->
+        <section class="moneyart-why-choose-section" id="why-choose-moneyart">
+          <div class="container-fluid">
 
-          <div class="moneyart-wc-capsule" data-aos="fade-up" data-aos-duration="1000">
+            <div class="moneyart-wc-capsule" data-aos="fade-up" data-aos-duration="1000">
 
-            <div class="moneyart-wc-content-flow">
+              <div class="moneyart-wc-content-flow">
 
-              <!-- Dashed roadmap (percent based) -->
-              <div class="moneyart-wc-roadmap-container" aria-hidden="true">
-                <svg class="moneyart-wc-roadmap-svg" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none">
-                  <path d="M 30 24 L 72 24 L 72 40 L 28 40 L 28 58 L 72 58 L 72 70 L 50 70 L 50 74"
-                        stroke="rgba(129,140,248,.55)" stroke-width="1.5" stroke-dasharray="6 6"
-                        stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
-                </svg>
-              </div>
-
-              <!-- 1. TOP -->
-              <div class="moneyart-wc-node moneyart-wc-node-top text-center" data-aos="fade-up" data-aos-duration="800">
-                <div class="moneyart-wc-badge mb-3">
-                  <i class="fa-solid fa-bookmark" aria-hidden="true"></i>
+                <!-- Dashed roadmap (percent based) -->
+                <div class="moneyart-wc-roadmap-container" aria-hidden="true">
+                  <svg class="moneyart-wc-roadmap-svg" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none">
+                    <path d="M 30 24 L 72 24 L 72 40 L 28 40 L 28 58 L 72 58 L 72 70 L 50 70 L 50 74"
+                      stroke="rgba(129,140,248,.55)" stroke-width="1.5" stroke-dasharray="6 6" stroke-linejoin="round"
+                      vector-effect="non-scaling-stroke" />
+                  </svg>
                 </div>
-                <h3 class="moneyart-wc-lead-title">
-                  Everything Your <span class="wc-glow-text">Fintech Business</span><br>
-                  Needs, <span class="wc-glow-text">All in One Place</span>
-                </h3>
-                <p class="moneyart-wc-lead-desc mx-auto">
-                  From ready-to-use platforms to advanced APIs, Moneyart provides end-to-end technology solutions to help your business launch, operate, and scale seamlessly.
-                </p>
-              </div>
 
-              <!-- 2. GRID -->
-              <div class="moneyart-wc-journey-grid">
-
-                <div class="moneyart-wc-step moneyart-wc-step-left moneyart-wc-step-rocket" data-aos="fade-right" data-aos-duration="800">
-                  <div class="moneyart-wc-step-card">
-                    <div class="moneyart-wc-step-text">
-                      <h4 class="moneyart-wc-step-title">
-                        Launch <span class="wc-text-light-blue">Faster,</span> Grow <span class="wc-text-light-blue">Sooner.</span>
-                      </h4>
-                      <p class="moneyart-wc-step-desc">
-                        With quick-to-deploy platforms and intuitive setups, Moneyart reduces go-to-market time so you can start serving customers without delay.
-                      </p>
-                    </div>
-                    <div class="moneyart-wc-step-visual">
-                      <img src="/src/assets/Images/why-choose/rocket-launch.svg" alt="Launch Faster, Grow Sooner" class="moneyart-wc-img">
-                    </div>
+                <!-- 1. TOP -->
+                <div class="moneyart-wc-node moneyart-wc-node-top text-center" data-aos="fade-up"
+                  data-aos-duration="800">
+                  <div class="moneyart-wc-badge mb-3">
+                    <img src="/src/assets/Images/fintech-icon.svg">
                   </div>
-                </div>
-
-                <div class="moneyart-wc-step moneyart-wc-step-right moneyart-wc-step-growth" data-aos="fade-left" data-aos-duration="800">
-                  <div class="moneyart-wc-step-card">
-                    <div class="moneyart-wc-step-text">
-                      <h4 class="moneyart-wc-step-title">
-                        <span class="wc-text-light-blue">Built</span> to Keep Your Business Moving
-                      </h4>
-                      <p class="moneyart-wc-step-desc">
-                        Experience robust performance, minimal downtime, and high transaction success rates engineered for high-volume transactions.
-                      </p>
-                    </div>
-                    <div class="moneyart-wc-step-visual">
-                      <img src="/src/assets/Images/why-choose/business-growth.svg" alt="Built to Keep Your Business Moving" class="moneyart-wc-img">
-                    </div>
-                  </div>
-                </div>
-
-                <div class="moneyart-wc-step moneyart-wc-step-right moneyart-wc-step-rupee" data-aos="fade-left" data-aos-duration="800">
-                  <div class="moneyart-wc-step-card">
-                    <div class="moneyart-wc-step-text">
-                      <h4 class="moneyart-wc-step-title">
-                        Make Every<br><span class="wc-text-light-blue">Transaction Count</span>
-                      </h4>
-                      <p class="moneyart-wc-step-desc">
-                        Competitive margins, optimized processing, and smart financial tools ensure your business extracts maximum value from every single operation.
-                      </p>
-                    </div>
-                    <div class="moneyart-wc-step-visual">
-                      <img src="/src/assets/Images/why-choose/transaction-rupee.svg" alt="Make Every Transaction Count" class="moneyart-wc-img">
-                    </div>
-                  </div>
-                </div>
-
-                <div class="moneyart-wc-step moneyart-wc-step-left moneyart-wc-step-brand" data-aos="fade-right" data-aos-duration="800">
-                  <div class="moneyart-wc-step-card">
-                    <div class="moneyart-wc-step-text">
-                      <h4 class="moneyart-wc-step-title">
-                        Your <span class="wc-text-light-blue">Brand,</span> Your <span class="wc-text-light-blue">Platform,</span><br>
-                        Your <span class="wc-text-light-blue">Possibilities.</span>
-                      </h4>
-                      <p class="moneyart-wc-step-desc">
-                        Complete white-label solutions let you build, run, and scale under your own identity while our technology powers everything behind the scenes.
-                      </p>
-                    </div>
-                    <div class="moneyart-wc-step-visual">
-                      <img src="/src/assets/Images/why-choose/brand-platform.svg" alt="Your Brand, Your Platform" class="moneyart-wc-img">
-                    </div>
-                  </div>
-                </div>
-
-                <div class="moneyart-wc-step moneyart-wc-step-left moneyart-wc-step-tech" data-aos="fade-right" data-aos-duration="800">
-                  <div class="moneyart-wc-step-card">
-                    <div class="moneyart-wc-step-text">
-                      <h4 class="moneyart-wc-step-title">
-                        Technology <span class="wc-text-light-blue">That Works</span><br>
-                        With Your <span class="wc-text-light-blue">Business</span>
-                      </h4>
-                      <p class="moneyart-wc-step-desc">
-                        Effortless integration across websites, applications, and core systems with flexible APIs and modular architecture.
-                      </p>
-                    </div>
-                    <div class="moneyart-wc-step-visual">
-                      <img src="/src/assets/Images/why-choose/tech-star.svg" alt="Technology That Works With Your Business" class="moneyart-wc-img">
-                    </div>
-                  </div>
-                </div>
-
-                <div class="moneyart-wc-step moneyart-wc-step-right moneyart-wc-step-security" data-aos="fade-left" data-aos-duration="800">
-                  <div class="moneyart-wc-step-card">
-                    <div class="moneyart-wc-step-text">
-                      <h4 class="moneyart-wc-step-title">
-                        <span class="wc-highlight-lime">Security</span> That Builds Confidence
-                      </h4>
-                      <p class="moneyart-wc-step-desc">
-                        Enterprise-grade protection with multi-factor authentication, end-to-end encryption, and real-time fraud monitoring to keep your ecosystem safe.
-                      </p>
-                    </div>
-                    <div class="moneyart-wc-step-visual">
-                      <img src="/src/assets/Images/why-choose/security-shield.svg" alt="Security That Builds Confidence" class="moneyart-wc-img">
-                    </div>
-                  </div>
-                </div>
-
-              </div>
-
-              <!-- 3. INSIGHTS -->
-              <div class="moneyart-wc-node moneyart-wc-node-insights text-center" data-aos="fade-up" data-aos-duration="800">
-                <div class="moneyart-wc-insights-card mx-auto">
-                  <div class="moneyart-wc-step-text">
-                    <h4 class="moneyart-wc-step-title">
-                      Real-Time <span class="wc-text-light-blue">Insights,</span><br>
-                      Smarter <span class="wc-text-light-blue">Decisions</span>
-                    </h4>
-                    <p class="moneyart-wc-step-desc mx-auto">
-                      Comprehensive analytics, tracking, and reporting tools give you complete visibility into operations, helping you make informed business choices.
-                    </p>
-                  </div>
-                  <div class="moneyart-wc-insights-visual">
-                    <img src="/src/assets/Images/why-choose/realtime-insights.svg" alt="Real-Time Insights, Smarter Decisions" class="moneyart-wc-img moneyart-wc-img-large">
-                  </div>
-                </div>
-              </div>
-
-              <!-- 4. BOTTOM -->
-              <div class="moneyart-wc-node moneyart-wc-node-bottom text-center" data-aos="fade-up" data-aos-duration="800">
-                <h3 class="moneyart-wc-lead-title">
-                  Turn Every <span class="wc-glow-text">Connection</span><br>
-                  Into an <span class="wc-glow-text">Opportunity</span>
-                </h3>
-                <p class="moneyart-wc-lead-desc mx-auto">
-                  Built to scale with your ambitions, Moneyart enables continuous business expansion through reliable, future-ready fintech solutions.
-                </p>
-                <div class="moneyart-wc-badge-bottom mt-3">
-                  <i class="fa-solid fa-award" aria-hidden="true"></i>
-                </div>
-              </div>
-
-            </div>
-            <!-- radar rings and neon arcs removed: they are drawn by arc-blue-bg.svg -->
-
-          </div>
-        </div>
-      </section>
-
-      <!-- ================= TRUSTED (content unchanged) ================= -->
-      <section class="moneyart-trusted-section">
-        <div class="">
-
-          <div class="moneyart-trusted-card">
-
-            <div class="row align-items-center h-100 position-relative">
-
-              <!-- LEFT CONTENT -->
-              <div class="col-lg-6 col-md-5">
-                <div class="moneyart-trusted-content" data-aos="fade-right" data-aos-duration="900">
-                  <h2>
-                    Trusted <span>by Leading</span><br>
-                    <span>Businesses and </span>
-                    Industry Innovators
-                  </h2>
-                  <p>
-                    Trusted technology that enables businesses to move <br> money faster, smarter, and more securely.
+                  <h3 class="moneyart-wc-lead-title">
+                    Everything Your <span class="wc-glow-text">Fintech Business</span><br>
+                    Needs, <span class="wc-glow-text">All in One Place</span>
+                  </h3>
+                  <p class="moneyart-wc-lead-desc mx-auto">
+                    Access banking, payments, payouts, collections, and KYC solutions on one platform to simplify
+                    operations and serve customers better.
                   </p>
-                  <div class="moneyart-trusted-stat">
-                    <strong>10M+</strong>
-                    <span>Transactions Processed</span>
-                  </div>
                 </div>
-              </div>
 
-              <!-- LOGO ANIMATION -->
-              <div class="col-lg-6 col-md-7">
-                <div class="moneyart-logo-area" data-aos="fade-left" data-aos-duration="900">
+                <!-- 2. GRID -->
+                <div class="moneyart-wc-journey-grid">
 
-                  <div class="moneyart-trusted-bg"></div>
-
-                  <div class="moneyart-logo-animation">
-
-                    <!-- LEFT COLUMN : BOTTOM → TOP -->
-                    <div class="moneyart-logo-track-wrapper">
-                      <div class="moneyart-logo-track moneyart-logo-track-up">
-                        <div class="moneyart-logo-item"><img src="/src/assets/Images/kotak-logo.svg" alt="Kotak"></div>
-                        <div class="moneyart-logo-item"><img src="/src/assets/Images/hdfc-logo.svg" alt="HDFC Bank"></div>
-                        <div class="moneyart-logo-item"><img src="/src/assets/Images/axis-logo.svg" alt="Axis Bank"></div>
-                        <div class="moneyart-logo-item"><img src="/src/assets/Images/easebuzz-logo.svg" alt="Easebuzz"></div>
-                        <!-- Duplicate -->
-                        <div class="moneyart-logo-item"><img src="/src/assets/Images/kotak-logo.svg" alt="Kotak"></div>
-                        <div class="moneyart-logo-item"><img src="/src/assets/Images/hdfc-logo.svg" alt="HDFC Bank"></div>
-                        <div class="moneyart-logo-item"><img src="/src/assets/Images/axis-logo.svg" alt="Axis Bank"></div>
-                        <div class="moneyart-logo-item"><img src="/src/assets/Images/easebuzz-logo.svg" alt="Easebuzz"></div>
+                  <div class="moneyart-wc-step moneyart-wc-step-left moneyart-wc-step-rocket" data-aos="fade-right"
+                    data-aos-duration="800">
+                    <div class="moneyart-wc-step-card">
+                      <div class="moneyart-wc-step-text">
+                        <h4 class="moneyart-wc-step-title">
+                          Launch <span class="wc-text-light-blue">Faster,</span> Grow <span
+                            class="wc-text-light-blue">Sooner.</span>
+                        </h4>
+                        <p class="moneyart-wc-step-desc">
+                          With quick-to-deploy platforms and intuitive setups, Moneyart reduces go-to-market time so you
+                          can start serving customers without delay.
+                        </p>
+                      </div>
+                      <div class="moneyart-wc-step-visual">
+                        <img src="/src/assets/Images/why-choose/rocket-launch.svg" alt="Launch Faster, Grow Sooner"
+                          class="moneyart-wc-img">
                       </div>
                     </div>
+                  </div>
 
-                    <!-- RIGHT COLUMN : TOP → BOTTOM -->
-                    <div class="moneyart-logo-track-wrapper">
-                      <div class="moneyart-logo-track moneyart-logo-track-down">
-                        <div class="moneyart-logo-item"><img src="/src/assets/Images/fino-logo.svg" alt="Fino"></div>
-                        <div class="moneyart-logo-item"><img src="/src/assets/Images/icici-logo.svg" alt="ICICI Bank"></div>
-                        <div class="moneyart-logo-item"><img src="/src/assets/Images/razorpay-logo.svg" alt="Razorpay"></div>
-                        <div class="moneyart-logo-item"><img src="/src/assets/Images/fino-logo.svg" alt="Fino"></div>
-                        <!-- Duplicate -->
-                        <div class="moneyart-logo-item"><img src="/src/assets/Images/razorpay-logo.svg" alt="Razorpay"></div>
-                        <div class="moneyart-logo-item"><img src="/src/assets/Images/icici-logo.svg" alt="ICICI Bank"></div>
-                        <div class="moneyart-logo-item"><img src="/src/assets/Images/razorpay-logo.svg" alt="Razorpay"></div>
-                        <div class="moneyart-logo-item"><img src="/src/assets/Images/fino-logo.svg" alt="Fino"></div>
+                  <div class="moneyart-wc-step moneyart-wc-step-right moneyart-wc-step-growth" data-aos="fade-left"
+                    data-aos-duration="800">
+                    <div class="moneyart-wc-step-card">
+                      <div class="moneyart-wc-step-text">
+                        <h4 class="moneyart-wc-step-title">
+                          <span class="wc-text-light-blue">Built</span> to Keep Your Business Moving
+                        </h4>
+                        <p class="moneyart-wc-step-desc">
+                          Experience robust performance, minimal downtime, and high transaction success rates engineered
+                          for high-volume transactions.
+                        </p>
+                      </div>
+                      <div class="moneyart-wc-step-visual">
+                        <img src="/src/assets/Images/why-choose/business-growth.svg"
+                          alt="Built to Keep Your Business Moving" class="moneyart-wc-img">
                       </div>
                     </div>
+                  </div>
 
+                  <div class="moneyart-wc-step moneyart-wc-step-right moneyart-wc-step-rupee" data-aos="fade-left"
+                    data-aos-duration="800">
+                    <div class="moneyart-wc-step-card">
+                      <div class="moneyart-wc-step-text">
+                        <h4 class="moneyart-wc-step-title">
+                          Make Every<br><span class="wc-text-light-blue">Transaction Count</span>
+                        </h4>
+                        <p class="moneyart-wc-step-desc">
+                          Competitive margins, optimized processing, and smart financial tools ensure your business
+                          extracts maximum value from every single operation.
+                        </p>
+                      </div>
+                      <div class="moneyart-wc-step-visual">
+                        <img src="/src/assets/Images/why-choose/transaction-rupee.svg"
+                          alt="Make Every Transaction Count" class="moneyart-wc-img">
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="moneyart-wc-step moneyart-wc-step-left moneyart-wc-step-brand" data-aos="fade-right"
+                    data-aos-duration="800">
+                    <div class="moneyart-wc-step-card">
+                      <div class="moneyart-wc-step-text">
+                        <h4 class="moneyart-wc-step-title">
+                          Your <span class="wc-text-light-blue">Brand,</span> Your <span
+                            class="wc-text-light-blue">Platform,</span><br>
+                          Your <span class="wc-text-light-blue">Possibilities.</span>
+                        </h4>
+                        <p class="moneyart-wc-step-desc">
+                          Complete white-label solutions let you build, run, and scale under your own identity while our
+                          technology powers everything behind the scenes.
+                        </p>
+                      </div>
+                      <div class="moneyart-wc-step-visual">
+                        <img src="/src/assets/Images/why-choose/brand-platform.svg" alt="Your Brand, Your Platform"
+                          class="moneyart-wc-img">
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="moneyart-wc-step moneyart-wc-step-left moneyart-wc-step-tech" data-aos="fade-right"
+                    data-aos-duration="800">
+                    <div class="moneyart-wc-step-card">
+                      <div class="moneyart-wc-step-text">
+                        <h4 class="moneyart-wc-step-title">
+                          Technology <span class="wc-text-light-blue">That Works</span><br>
+                          With Your <span class="wc-text-light-blue">Business</span>
+                        </h4>
+                        <p class="moneyart-wc-step-desc">
+                          Effortless integration across websites, applications, and core systems with flexible APIs and
+                          modular architecture.
+                        </p>
+                      </div>
+                      <div class="moneyart-wc-step-visual">
+                        <img src="/src/assets/Images/why-choose/tech-star.svg"
+                          alt="Technology That Works With Your Business" class="moneyart-wc-img">
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="moneyart-wc-step moneyart-wc-step-right moneyart-wc-step-security" data-aos="fade-left"
+                    data-aos-duration="800">
+                    <div class="moneyart-wc-step-card">
+                      <div class="moneyart-wc-step-text">
+                        <h4 class="moneyart-wc-step-title">
+                          <span class="wc-highlight-lime">Security</span> That Builds Confidence
+                        </h4>
+                        <p class="moneyart-wc-step-desc">
+                          Enterprise-grade protection with multi-factor authentication, end-to-end encryption, and
+                          real-time fraud monitoring to keep your ecosystem safe.
+                        </p>
+                      </div>
+                      <div class="moneyart-wc-step-visual">
+                        <img src="/src/assets/Images/why-choose/security-shield.svg"
+                          alt="Security That Builds Confidence" class="moneyart-wc-img">
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+
+                <!-- 3. INSIGHTS -->
+                <div class="moneyart-wc-node moneyart-wc-node-insights text-center" data-aos="fade-up"
+                  data-aos-duration="800">
+                  <div class="moneyart-wc-insights-card mx-auto">
+                    <div class="moneyart-wc-step-text">
+                      <h4 class="moneyart-wc-step-title">
+                        Real-Time <span class="wc-text-light-blue">Insights,</span><br>
+                        Smarter <span class="wc-text-light-blue">Decisions</span>
+                      </h4>
+                      <p class="moneyart-wc-step-desc mx-auto">
+                        Comprehensive analytics, tracking, and reporting tools give you complete visibility into
+                        operations, helping you make informed business choices.
+                      </p>
+                    </div>
+                    <div class="moneyart-wc-insights-visual">
+                      <img src="/src/assets/Images/why-choose/realtime-insights.svg"
+                        alt="Real-Time Insights, Smarter Decisions" class="moneyart-wc-img moneyart-wc-img-large">
+                    </div>
                   </div>
                 </div>
+
+                <!-- 4. BOTTOM -->
+                <div class="moneyart-wc-node moneyart-wc-node-bottom text-center" data-aos="fade-up"
+                  data-aos-duration="800">
+                  <h3 class="moneyart-wc-lead-title">
+                    Turn Every <span class="wc-glow-text">Connection</span><br>
+                    Into an <span class="wc-glow-text">Opportunity</span>
+                  </h3>
+                  <p class="moneyart-wc-lead-desc mx-auto">
+                    Built to scale with your ambitions, Moneyart enables continuous business expansion through reliable,
+                    future-ready fintech solutions.
+                  </p>
+                  <div class="moneyart-wc-badge-bottom mt-3">
+                    <img src="/src/assets/Images/fintech-icon.svg">
+                  </div>
+                </div>
+
               </div>
+              <!-- radar rings and neon arcs removed: they are drawn by arc-blue-bg.svg -->
 
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
+        <!-- ================= TRUSTED (content unchanged) ================= -->
+        <section class="moneyart-trusted-section">
+          <div class="">
+
+            <div class="moneyart-trusted-card">
+
+              <div class="row align-items-center h-100 position-relative">
+
+                <!-- LEFT CONTENT -->
+                <div class="col-lg-6 col-md-5">
+                  <div class="moneyart-trusted-content" data-aos="fade-right" data-aos-duration="900">
+                    <h2>
+                      Trusted <span>by Leading</span><br>
+                      <span>Businesses and </span>
+                      Industry Innovators
+                    </h2>
+                    <p>
+                      Trusted technology that enables businesses to move <br> money faster, smarter, and more securely.
+                    </p>
+                    <div class="moneyart-trusted-stat">
+                      <strong>10M+</strong>
+                      <span>Transactions Processed</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- LOGO ANIMATION -->
+                <div class="col-lg-6 col-md-7">
+                  <div class="moneyart-logo-area" data-aos="fade-left" data-aos-duration="900">
+
+                    <div class="moneyart-trusted-bg"></div>
+
+                    <div class="moneyart-logo-animation">
+
+                      <!-- LEFT COLUMN : BOTTOM → TOP -->
+                      <div class="moneyart-logo-track-wrapper">
+                        <div class="moneyart-logo-track moneyart-logo-track-up">
+                          <div class="moneyart-logo-item"><img src="/src/assets/Images/kotak-logo.svg" alt="Kotak">
+                          </div>
+                          <div class="moneyart-logo-item"><img src="/src/assets/Images/hdfc-logo.svg" alt="HDFC Bank">
+                          </div>
+                          <div class="moneyart-logo-item"><img src="/src/assets/Images/axis-logo.svg" alt="Axis Bank">
+                          </div>
+                          <div class="moneyart-logo-item"><img src="/src/assets/Images/easebuzz-logo.svg"
+                              alt="Easebuzz"></div>
+                          <!-- Duplicate -->
+                          <div class="moneyart-logo-item"><img src="/src/assets/Images/kotak-logo.svg" alt="Kotak">
+                          </div>
+                          <div class="moneyart-logo-item"><img src="/src/assets/Images/hdfc-logo.svg" alt="HDFC Bank">
+                          </div>
+                          <div class="moneyart-logo-item"><img src="/src/assets/Images/axis-logo.svg" alt="Axis Bank">
+                          </div>
+                          <div class="moneyart-logo-item"><img src="/src/assets/Images/easebuzz-logo.svg"
+                              alt="Easebuzz"></div>
+                        </div>
+                      </div>
+
+                      <!-- RIGHT COLUMN : TOP → BOTTOM -->
+                      <div class="moneyart-logo-track-wrapper">
+                        <div class="moneyart-logo-track moneyart-logo-track-down">
+                          <div class="moneyart-logo-item"><img src="/src/assets/Images/fino-logo.svg" alt="Fino"></div>
+                          <div class="moneyart-logo-item"><img src="/src/assets/Images/icici-logo.svg" alt="ICICI Bank">
+                          </div>
+                          <div class="moneyart-logo-item"><img src="/src/assets/Images/razorpay-logo.svg"
+                              alt="Razorpay"></div>
+                          <div class="moneyart-logo-item"><img src="/src/assets/Images/fino-logo.svg" alt="Fino"></div>
+                          <!-- Duplicate -->
+                          <div class="moneyart-logo-item"><img src="/src/assets/Images/razorpay-logo.svg"
+                              alt="Razorpay"></div>
+                          <div class="moneyart-logo-item"><img src="/src/assets/Images/icici-logo.svg" alt="ICICI Bank">
+                          </div>
+                          <div class="moneyart-logo-item"><img src="/src/assets/Images/razorpay-logo.svg"
+                              alt="Razorpay"></div>
+                          <div class="moneyart-logo-item"><img src="/src/assets/Images/fino-logo.svg" alt="Fino"></div>
+                        </div>
+                      </div>
+
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
     </div>
-  </div>
-</section>
+  </section>
   <!-- ================= WHY CHOOSE MONEYART SECTION ================= -->
 
-<section class="moneyart-ready-section" id="ready-to-start">
+  <section class="moneyart-ready-section" id="ready-to-start">
 
-  <!-- Background Effects -->
-  <!-- <div class="moneyart-ready-bg"></div> -->
+    <!-- Background Effects -->
+    <!-- <div class="moneyart-ready-bg"></div> -->
 
-  <div class="container moneyart-ready-container">
+    <div class="container moneyart-ready-container">
 
-    <!-- Small Badge -->
-    <div
-      class="moneyart-ready-badge"
-      data-aos="fade-down"
-      data-aos-duration="800">
-      <span>Power Your Business. Expand Your Services. Grow Without Limits.</span>
-      <span class="moneyart-ready-badge-dot"></span>
+      <!-- Small Badge -->
+      <div class="moneyart-ready-badge" data-aos="fade-down" data-aos-duration="800">
+        <span>Power Your Business. Expand Your Services. Grow Without Limits.</span>
+        <span class="moneyart-ready-badge-dot"></span>
+      </div>
+
+      <!-- Heading -->
+      <div class="moneyart-ready-content" data-aos="fade-up" data-aos-duration="900">
+
+        <h2>
+          <span>Ready to Start</span> Your Payment
+          <br class="d-none d-md-block">
+          Journey?
+        </h2>
+
+        <p>
+          Connect with <span class="fw-600">Moneyart</span> today and unlock the technology, solutions,
+          and support<br class="d-none d-md-block">
+          you need to build a <span class="fw-600">smarter payment and verification future.</span>
+        </p>
+
+      </div>
+      <div class="row">
+        <div class="col-md-2">
+
+        </div>
+        <div class="col-md-8 text-center">
+          <!-- UPI Visual -->
+          <div class="moneyart-upi-visual" data-aos="zoom-in" data-aos-duration="1000">
+
+            <!-- UPI Image -->
+            <img src="src/assets/Images/upi-img.svg" alt="MoneyArt UPI Payment" class="moneyart-upi-image">
+
+            <!-- Animated Rupee -->
+            <img src="src/assets/Images/rupees-gif.gif" alt="Rupee Animation" class="moneyart-rupee-gif">
+
+          </div>
+
+          <!-- CTA -->
+          <div class="moneyart-ready-action" data-aos="fade-up" data-aos-delay="150" data-aos-duration="800">
+
+            <a href="#contact" class="moneyart-ready-btn">
+              <span>Get Started Today</span>
+              <span class="moneyart-ready-btn-icon">
+                <img src="../../../../src/assets/Images/btn-arrow.svg">
+              </span>
+            </a>
+
+          </div>
+        </div>
+        <div class="col-md-2">
+
+        </div>
+      </div>
+
+
     </div>
 
-    <!-- Heading -->
-    <div
-      class="moneyart-ready-content"
-      data-aos="fade-up"
-      data-aos-duration="900">
-
-      <h2>
-        <span>Ready to Start</span> Your Payment
-        <br class="d-none d-md-block">
-        Journey?
-      </h2>
-
-      <p>
-        Connect with <span class="fw-600">Moneyart</span> today and unlock the technology, solutions,
-        and support<br class="d-none d-md-block">
-        you need to build a <span class="fw-600">smarter payment and verification future.</span>
-      </p>
-
-    </div>
-<div class="row">
-<div class="col-md-2">
-
-</div>
-<div class="col-md-8 text-center">
-    <!-- UPI Visual -->
-    <div
-      class="moneyart-upi-visual"
-      data-aos="zoom-in"
-      data-aos-duration="1000">
-
-      <!-- UPI Image -->
-      <img
-        src="src/assets/Images/upi-img.svg"
-        alt="MoneyArt UPI Payment"
-        class="moneyart-upi-image">
-
-      <!-- Animated Rupee -->
-      <img
-        src="src/assets/Images/rupees-gif.gif"
-        alt="Rupee Animation"
-        class="moneyart-rupee-gif">
-
-    </div>
-
-    <!-- CTA -->
-    <div
-      class="moneyart-ready-action"
-      data-aos="fade-up"
-      data-aos-delay="150"
-      data-aos-duration="800">
-
-      <a href="#contact" class="moneyart-ready-btn">
-        <span>Get Started Today</span>
-        <span class="moneyart-ready-btn-icon">
-         <img src="../../../../src/assets/Images/btn-arrow.svg">
-        </span>
-      </a>
-
-    </div>
-</div>
-<div class="col-md-2">
-
-</div>
-</div>
-
-
-  </div>
-
-</section>
+  </section>
 </main>
