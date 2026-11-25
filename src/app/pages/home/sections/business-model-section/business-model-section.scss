@@ -24,7 +24,7 @@
     margin-bottom: 28px;
     text-align: left;
 
-    h6 {
+    h2 {
       margin: 0 0 8px;
       color: #20203a;
       font-size: clamp(26px, 7vw, 40px);
@@ -40,7 +40,7 @@
       margin: 0;
       color: #20203a;
       font-size: clamp(14px, 2.2vw, 17px);
-
+      font-family: "Zalando Sans SemiExpanded", sans-serif !important;
       span {
         color: #20203a;
         background-color: #bdff3e;
@@ -300,7 +300,7 @@
     .moneyart-business-heading {
       margin-bottom: 4.5em;
 
-      h6 {
+      h2 {
         margin: 0 0 0.2em;
         font-size: 4em;
       }
