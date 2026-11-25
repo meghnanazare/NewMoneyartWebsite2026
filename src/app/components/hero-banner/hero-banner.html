@@ -36,9 +36,25 @@
         </div>
       }
 
-      <div class="moneyart-hero-art" data-aos="zoom-in" data-aos-delay="250" aria-label="MoneyArt banking app preview">
-
-      </div>
+<div
+  class="moneyart-hero-art"
+  data-aos="zoom-in"
+  data-aos-delay="250"
+  aria-label="MoneyArt banking app preview"
+>
+  <video
+    class="moneyart-hero-video"
+    autoplay
+    muted
+    loop
+    playsinline
+    preload="auto"
+  >
+    <source src="/src/assets/Images/Webm.mp4" type="video/webm">
+    <source src="/src/assets/Images/Webm.mp4" type="video/mp4">
+    Your browser does not support HTML video.
+  </video>
+</div>
     </div>
       @if (config.supportingContent; as supporting) {
     <section class="moneyart-banner-content" aria-labelledby="moneyart-banner-content-title">

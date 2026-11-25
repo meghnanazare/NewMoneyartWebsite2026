@@ -1,10 +1,25 @@
 import { CommonModule, isPlatformBrowser } from '@angular/common';
-import { Component, Inject, PLATFORM_ID, afterNextRender } from '@angular/core';
+import {
+  AfterViewInit,
+  Component,
+  ElementRef,
+  Inject,
+  NgZone,
+  OnDestroy,
+  PLATFORM_ID,
+  afterNextRender,
+  inject,
+} from '@angular/core';
 import AOS from 'aos';
 import { HeroBannerComponent, HeroBannerConfig } from '../../components/hero-banner/hero-banner';
 import { BusinessModelSectionComponent } from './sections/business-model-section/business-model-section';
 import { FintechShowcaseComponent } from './sections/fintech-showcase/fintech-showcase';
-
+interface ServiceSlide {
+  title: string;     // cursive heading
+  lines: string[];   // text lines under the heading
+  image: string;     // lion / service image
+  link: string;      // "Check Now!" target
+}
 @Component({
   selector: 'app-home',
   standalone: true,
@@ -12,7 +27,7 @@ import { FintechShowcaseComponent } from './sections/fintech-showcase/fintech-sh
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })
-export class HomePage {
+export class HomePage implements AfterViewInit, OnDestroy {
   heroConfig: HeroBannerConfig = {
     showBanner: true,
     backgroundImage: '/src/assets/Images/home-header-bg.svg',
@@ -88,6 +103,92 @@ export class HomePage {
     { label: 'Customer satisfaction', value: '4.9/5' },
     { label: 'Faster onboarding', value: '2.1x' },
   ];
+  /* Add / replace services here. Change `image` to each service's own image. */
+  slides: ServiceSlide[] = [
+    {
+      title: 'White Label Solutions',
+      lines: [
+        'Ready-to-use fintech platforms with your own brand.',
+        'Quick setup with full customization.',
+        'Perfect for startups and big businesses.'
+      ],
+      image: '/src/assets/Images/white-label-img.png',
+      link: '#contact'
+    },
+    {
+      title: 'Payment Gateway',
+      lines: [
+        'Accept cards, UPI and wallets with a single integration.',
+        'Smart routing with high success rates.',
+        'Built for scale, secured end to end.'
+      ],
+      image: '/src/assets/Images/white-label-img.png',
+      link: '#contact'
+    },
+    {
+      title: 'Banking as a Service',
+      lines: [
+        'Launch accounts, cards and payouts on your own app.',
+        'Licensed banking partners behind the scenes.',
+        'Go live in weeks, not months.'
+      ],
+      image: '/src/assets/Images/white-label-img.png',
+      link: '#contact'
+    },
+    {
+      title: 'Bill Payments & Recharge',
+      lines: [
+        'Utilities, DTH, mobile and more in one place.',
+        'Instant confirmation and commission payouts.',
+        'Ready APIs for every operator.'
+      ],
+      image: '/src/assets/Images/white-label-img.png',
+      link: '#contact'
+    }
+  ];
+
+  active = 0;
+
+  private touchStartX = 0;
+  private touchStartY = 0;
+
+  prev(): void {
+    this.active = (this.active - 1 + this.slides.length) % this.slides.length;
+  }
+
+  next(): void {
+    this.active = (this.active + 1) % this.slides.length;
+  }
+
+  /* swipe left / right on touch screens */
+  onTouchStart(e: TouchEvent): void {
+    this.touchStartX = e.changedTouches[0].clientX;
+    this.touchStartY = e.changedTouches[0].clientY;
+  }
+
+  onTouchEnd(e: TouchEvent): void {
+    const dx = e.changedTouches[0].clientX - this.touchStartX;
+    const dy = e.changedTouches[0].clientY - this.touchStartY;
+
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+      dx < 0 ? this.next() : this.prev();
+    }
+  }
+  /* ───────────── Laptop scroll-zoom ───────────── */
+  private host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private zone = inject(NgZone);
+
+  private readonly MIN_SCALE = 1;
+  private readonly MAX_SCALE = 1.10;
+  private readonly START_VIEWPORT_RATIO = 1;
+  private readonly END_VIEWPORT_RATIO = 0.15;
+
+  private section: HTMLElement | null = null;
+  private frame: HTMLElement | null = null;
+  private current = 1;
+  private target = 1;
+  private raf = 0;
+  private findTries = 0;
 
   constructor(@Inject(PLATFORM_ID) private platformId: object) {
     afterNextRender(() => {
@@ -95,5 +196,72 @@ export class HomePage {
         AOS.init({ duration: 800, once: true, offset: 20, easing: 'ease-out-cubic' });
       }
     });
+  }
+
+  ngAfterViewInit(): void {
+    if (!isPlatformBrowser(this.platformId)) return;
+    this.findLaptop();
+  }
+
+  /** Looks for the laptop markup; retries for a few frames in case it renders late (child component / @defer). */
+  private findLaptop(): void {
+    const root: ParentNode = this.host.nativeElement;
+    this.section =
+      (root.querySelector('.laptop-section') as HTMLElement | null) ??
+      (document.querySelector('.laptop-section') as HTMLElement | null);
+    this.frame = (this.section?.querySelector('.laptop-frame') as HTMLElement | null) ?? null;
+
+    if (!this.section || !this.frame) {
+      if (this.findTries++ < 120) {
+        requestAnimationFrame(() => this.findLaptop());
+      } else {
+        console.warn('[laptop zoom] .laptop-section / .laptop-frame not found');
+      }
+      return;
+    }
+
+    this.zone.runOutsideAngular(() => {
+      window.addEventListener('scroll', this.onScroll, { passive: true, capture: true });
+      window.addEventListener('resize', this.onScroll, { passive: true });
+    });
+
+    this.updateTarget();
+    this.current = this.target;
+    this.apply();
+  }
+
+  private onScroll = (): void => {
+    this.updateTarget();
+    if (!this.raf) this.raf = requestAnimationFrame(this.tick);
+  };
+
+  private updateTarget(): void {
+    if (!this.section) return;
+    const rect = this.section.getBoundingClientRect(); // not affected by the transform
+    const vh = window.innerHeight;
+    const start = vh * this.START_VIEWPORT_RATIO;
+    const end = vh * this.END_VIEWPORT_RATIO;
+    const p = Math.min(1, Math.max(0, (start - rect.top) / (start - end)));
+    this.target = this.MIN_SCALE + (this.MAX_SCALE - this.MIN_SCALE) * p;
+  }
+
+  /** Eases toward the scroll target: zooms in on scroll down, back out on scroll up. */
+  private tick = (): void => {
+    this.current += (this.target - this.current) * 0.12;
+    if (Math.abs(this.target - this.current) < 0.0005) this.current = this.target;
+    this.apply();
+    this.raf = this.current === this.target ? 0 : requestAnimationFrame(this.tick);
+  };
+
+  private apply(): void {
+    if (!this.frame) return;
+    this.frame.style.setProperty('--laptop-scale', this.current.toFixed(4));
+  }
+
+  ngOnDestroy(): void {
+    if (!isPlatformBrowser(this.platformId)) return;
+    window.removeEventListener('scroll', this.onScroll, true);
+    window.removeEventListener('resize', this.onScroll);
+    cancelAnimationFrame(this.raf);
   }
 }
