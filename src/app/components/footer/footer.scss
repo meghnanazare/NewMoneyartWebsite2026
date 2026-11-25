@@ -1,10 +1,25 @@
 
+:host {
+  display: block;
+}
+
 .moneyart-footer {
-position: relative;
-    overflow: hidden;
-    padding: 65px 85px 19px;
-    color: #fff;
-    margin-bottom: 20px;
+  position: relative;
+  overflow: hidden;
+  padding: 65px 85px 19px;
+  margin-bottom: 20px;
+  color: #fff;
+  border-radius: 52px;
+  background-image: url('../../../../src/assets/Images/footer-update-bg.svg');
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: 100% auto;
+}
+
+:host-context(.moneyart-home-bottom) .moneyart-footer {
+  margin-bottom: 0;
+  border-radius: 0;
+  background-image: none;
 }
 
 
@@ -313,6 +328,7 @@ position: relative;
 @media (max-width: 575.98px) {
   .moneyart-footer {
     padding: 65px 30px 25px;
+    background-size: auto 100%;
   }
 
   .moneyart-footer-brand {
@@ -349,12 +365,4 @@ position: relative;
     padding-top: 15px;
     border-top: 1px solid rgba(255, 255, 255, 0.18);
   }
-}
-
-.moneyart-footer{
-  border-radius: 52px;
-  background-image: url('../../../../src/assets/Images/footer-bg.svg');
-  background-repeat: no-repeat;
-  background-position: bottom;
-  background-size: cover;
 }

@@ -1,6 +1,7 @@
 import { isPlatformBrowser } from '@angular/common';
 import { Component, Inject, PLATFORM_ID, afterNextRender } from '@angular/core';
 import AOS from 'aos';
+import { FooterComponent } from '../../components/footer/footer';
 import { HeroBannerComponent, HeroBannerConfig } from '../../components/hero-banner/hero-banner';
 import { BgBlueArcSectionComponent } from './sections/bg-blue-arc-section/bg-blue-arc-section';
 import { LaptopSectionComponent } from './sections/laptop-section/laptop-section';
@@ -14,6 +15,7 @@ import { FintechShowcaseComponent } from './sections/fintech-showcase/fintech-sh
   standalone: true,
   imports: [
     HeroBannerComponent,
+    FooterComponent,
     LaptopSectionComponent,
     BusinessModelSectionComponent,
     MoneyartBusinessModelComponent,

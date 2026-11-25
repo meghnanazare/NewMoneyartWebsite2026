@@ -53,26 +53,6 @@ left: -183px;
     pointer-events: none;
   }
 
-  /* Footer SVG */
-  .moneyart-ready-bg {
-    position: absolute;
-    left: 0;
-    bottom: -170px;
-    width: 100%;
-    height: 570px;
-
-    background-image: url('../../../../../assets/Images/footer-bg.svg');
-    background-repeat: no-repeat;
-    background-position: center bottom;
-    background-size: cover;
-
-    transform: rotate(180deg);
-    transform-origin: center;
-
-    opacity: 0.95;
-    z-index: -3;
-    pointer-events: none;
-  }
 }
 
 
@@ -315,11 +295,6 @@ width: 200px;
   .moneyart-ready-section {
     min-height: 650px;
     padding: 65px 20px 100px;
-
-    .moneyart-ready-bg {
-      bottom: -120px;
-      height: 500px;
-    }
   }
 
   .moneyart-ready-content {
@@ -355,12 +330,6 @@ width: 200px;
       height: 400px;
     }
 
-    .moneyart-ready-bg {
-      bottom: -90px;
-      width: 150%;
-      left: -25%;
-      height: 390px;
-    }
   }
 
   .moneyart-ready-badge {
@@ -407,8 +376,4 @@ width: 200px;
   .moneyart-ready-action {
     margin-top: 20px;
   }
-}
-.moneyart-ready-bg {
-  bottom: -170px;
-  height: 570px;
 }
