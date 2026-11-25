@@ -1,11 +1,11 @@
 import { isPlatformBrowser } from '@angular/common';
 import { Component, Inject, PLATFORM_ID, afterNextRender } from '@angular/core';
 import AOS from 'aos';
-import { BgBlueArcSectionComponent } from '../../components/bg-blue-arc-section/bg-blue-arc-section';
 import { HeroBannerComponent, HeroBannerConfig } from '../../components/hero-banner/hero-banner';
-import { LaptopSectionComponent } from '../../components/laptop-section/laptop-section';
-import { MoneyartBusinessModelComponent } from '../../components/moneyart-business-model/moneyart-business-model';
-import { MoneyartReadySectionComponent } from '../../components/moneyart-ready-section/moneyart-ready-section';
+import { BgBlueArcSectionComponent } from './sections/bg-blue-arc-section/bg-blue-arc-section';
+import { LaptopSectionComponent } from './sections/laptop-section/laptop-section';
+import { MoneyartBusinessModelComponent } from './sections/moneyart-business-model/moneyart-business-model';
+import { MoneyartReadySectionComponent } from './sections/moneyart-ready-section/moneyart-ready-section';
 import { BusinessModelSectionComponent } from './sections/business-model-section/business-model-section';
 import { FintechShowcaseComponent } from './sections/fintech-showcase/fintech-showcase';
 
