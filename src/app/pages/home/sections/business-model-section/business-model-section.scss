@@ -511,3 +511,170 @@
     }
   }
 }
+ .moneyart-visual-stage {
+    position: relative;
+    display: block;
+    flex: 0 1 var(--stage-w, 100%);      /* mobile / tablet: never wider than the image's max-width */
+    max-width: 100%;
+  }
+
+  /* = the image max-widths you already use for mobile / tablet */
+  .moneyart-banking-visual     { --stage-w: 440px; }
+  .moneyart-payment-visual     { --stage-w: 340px; }
+  .moneyart-payout-visual      { --stage-w: 170px; }
+  .moneyart-utility-visual     { --stage-w: 300px; }
+  .moneyart-kyc-visual         { --stage-w: 300px; }
+  .moneyart-unified-visual     { --stage-w: 820px; }
+  .moneyart-collections-visual { --stage-w: 240px; }
+  .moneyart-cpaas-visual       { --stage-w: 789px; }
+
+  /* ── every floating gif ── */
+  .moneyart-business-visual .moneyart-float {
+    position: absolute;
+    z-index: 4;
+    left: var(--fx, 50%);
+    top: var(--fy, 50%);
+    width: var(--fw, 10%) !important;
+    height: auto;
+    max-width: none;
+    aspect-ratio: auto;
+    object-fit: contain !important;
+    transform: translate(-50%, -50%) rotate(var(--fr, 0deg));
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     GIF PANEL  (one class per gif - edit freely)
+     positions are my estimates from your screenshot
+     ══════════════════════════════════════════════════════════════ */
+
+  /* banking: "Money Received" check, right of the phone */
+  .moneyart-gif-banking-received { --fx: 86%;
+    --fy: 59%;
+    --fw: 18%; }
+
+  /* payment: incoming arrow next to "Amount Received" */
+  .moneyart-gif-payment-arrow    {     --fx: 32%;
+    --fy: 46%;
+    --fw: 14%; }
+  .moneyart-gif-payment-arrow-down    {      --fx: 22%;
+    --fy: 24%;
+    --fw: 13%;
+    --fr: 180deg; }
+  /* payout: the round button in the middle of the pill */
+  .moneyart-gif-payout           {     --fx: 50%;
+    --fy: 49%;
+    --fw: 72%; }
+  .moneyart-utility-banking-received { --fx: 74%;
+    --fy: 69%;
+    --fw: 27%; }
+  /* kyc: woman in the circle + eye / fingerprint / verified chips around her */
+  .moneyart-gif-kyc-woman        { --fx: 50%; --fy: 47%; --fw: 72%; border-radius: 50%; object-fit: cover; aspect-ratio: 1; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.6), 0 10px 26px rgba(40, 30, 90, 0.25); }
+  .moneyart-gif-kyc-eye          { --fx: 17%; --fy: 70%; --fw: 16%; }
+  .moneyart-gif-kyc-fingerprint  { --fx: 80%; --fy: 72%; --fw: 16%; }
+  .moneyart-gif-kyc-verified     { --fx: 84%; --fy: 28%; --fw: 12%; }
+
+  /* cpaas: six icons around the big M logo (left to right) */
+  .moneyart-gif-cpaas-bell       { --fx: 8%;  --fy: 52%; --fw: 9%; }
+  .moneyart-gif-cpaas-flickr     { --fx: 20%; --fy: 40%; --fw: 9%; }
+  .moneyart-gif-cpaas-gmail      { --fx: 40%; --fy: 56%; --fw: 11%; }
+  .moneyart-gif-cpaas-whatsapp   { --fx: 64%; --fy: 56%; --fw: 11%; }
+  .moneyart-gif-cpaas-voice      { --fx: 76%; --fy: 40%; --fw: 9%; }
+  .moneyart-gif-cpaas-feedback   { --fx: 88%; --fy: 52%; --fw: 9%; }
+
+
+  /* ══════════════════════════════════════════════════════════════
+     CORNER BADGE  (dark glass block, top-right of every card)
+     ══════════════════════════════════════════════════════════════ */
+  .moneyart-corner-badge {
+    position: absolute;
+    z-index: 5;
+    top: 12px;
+    right: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 42px;
+    padding: 7px;
+    border-radius: 13px;
+    pointer-events: none;
+
+    background:
+      linear-gradient(160deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 40%),
+      linear-gradient(160deg, #23233f 0%, #090912 100%);
+    border: 1px solid rgba(255, 255, 255, 0.26);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.3),
+      0 8px 20px rgba(20, 16, 60, 0.35),
+      0 0 14px rgba(121, 118, 255, 0.25);
+
+    .moneyart-gif-shield {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+  }
+
+  /* keep the title away from the badge on mobile / tablet (copy is full width there) */
+  .moneyart-business-card-copy h3 {
+    padding-right: 46px;
+  }
+
+  @media (min-width: 768px) {
+    .moneyart-corner-badge {
+      top: 16px;
+      right: 16px;
+      width: 40px;
+      height: 50px;
+      padding: 8px;
+      border-radius: 15px;
+    }
+
+    .moneyart-business-card-copy h3 {
+      padding-right: 56px;
+    }
+  }
+
+
+  /* ══════════════════════════════════════════════════════════════
+     DESKTOP  >= 1280px   (same em scale as the rest of the section)
+     ══════════════════════════════════════════════════════════════ */
+  @media (min-width: 1280px) {
+
+    .moneyart-corner-badge {
+      top: 1.6em;
+      right: 1.6em;
+      width: 4.4em;
+      height: 5.4em;
+      padding: 0.9em;
+      border-radius: 1.6em;
+    }
+
+    /* the copy already has max-width %, so no extra padding is needed here */
+    .moneyart-business-card-copy h3 {
+      padding-right: 0;
+    }
+    .moneyart-card-payout .moneyart-business-card-copy h3,
+    .moneyart-card-utility .moneyart-business-card-copy h3,
+    .moneyart-card-kyc .moneyart-business-card-copy h3,
+    .moneyart-card-cpaas .moneyart-business-card-copy h3 {
+      padding-right: 2.6em;
+    }
+
+    /* the image keeps its fixed em size - the stage just wraps it */
+    .moneyart-visual-stage {
+      flex: none;
+      width: auto;
+      max-width: none;
+    }
+
+    /* cpaas visual is a column that stretches: keep the stage as wide as the image */
+    .moneyart-cpaas-visual .moneyart-visual-stage {
+      align-self: flex-start;
+    }
+  }
+
+  
