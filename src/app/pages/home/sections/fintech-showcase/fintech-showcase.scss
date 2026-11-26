@@ -42,12 +42,12 @@
     display: flex;
     align-items: center;
     gap: clamp(10px, 1vw, 16px);
-    padding-bottom: clamp(32px, 6.1vw, 94px);
+    padding-bottom: clamp(32px, 5.1vw, 94px);
     margin: 0;
     color: #8f8fe0;
-    font-size: clamp(16px, 2.6vw, 40px);
+    font-size: clamp(16px, 2.3vw, 40px);
     font-weight: 300;
-    line-height: 1.15;
+    line-height: normal;
     letter-spacing: 0.2px;
 
     .hr-right {
@@ -67,7 +67,7 @@
   }
 
   /* ── Heading ── */
-  .moneyart-fintech-heading h2 {
+  .moneyart-fintech-heading h6 {
     margin: 0;
     color: #20203A;
     font-size: clamp(22px, 3.32vw, 51px);

@@ -10,7 +10,7 @@
   margin-bottom: 20px;
   color: #fff;
   border-radius: 52px;
-  background-image: url('../../../../src/assets/Images/footer-update-bg.svg');
+  background-image: url('../../../../src/assets/Images/footer-updated-bg.png');
   background-repeat: no-repeat;
   background-position: center bottom;
   background-size: 100% auto;
@@ -365,4 +365,9 @@
     padding-top: 15px;
     border-top: 1px solid rgba(255, 255, 255, 0.18);
   }
+}
+@media (max-width: 767.98px) {
+ .moneyart-footer {
+  background-size: cover !important;
+}
 }

@@ -11,8 +11,8 @@ import { Component, HostListener, Inject, PLATFORM_ID } from '@angular/core';
 export class HeaderComponent {
   navItems = [
     { label: 'Home', href: '#top' },
-    { label: 'Services', href: '#services' },
-    { label: 'Products', href: '#products' },
+     { label: 'Products', href: '#products' },
+    { label: 'Solutions', href: '#solutions' },
     { label: 'About Us', href: '#about' },
   ];
 
