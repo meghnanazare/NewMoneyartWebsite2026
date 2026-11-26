@@ -557,18 +557,96 @@ background: linear-gradient(
     height: 220px;
   }
 }
-
 /* ==========================================================================
-   WHY CHOOSE MONEYART SECTION
-   (updated)
+   WHY CHOOSE MONEYART SECTION  (v4 - svg glass shapes)
 
-   >= 1400px : exact copy of the design. Every text block, image and the
-               dashed line sit on the same 1690 x 3371 grid as arc-blue-bg.svg,
-               so they scale together with the background.
-               1 unit = 1/1690 of the section width  ->  var(--u)
-   <  1400px : the dark pill is drawn in CSS and the steps flow in a zig-zag
-               (tablet) or one column (mobile) joined by a dashed line.
+   REPLACE everything in your component scss from the
+   "WHY CHOOSE MONEYART SECTION" comment to the END of the file with this.
+   (The old shape snippets you pasted after .bg-blue-arc are included below
+   in cleaned form, so delete them too.)
+
+   Breakpoints
+     >= 1400px   desktop : exact design, everything positioned on the 1690 x 3371 grid
+     768-1399px  tablet  : two-column zig-zag + dotted centre line
+     < 768px     mobile  : single column + dotted line on the left
+
+   ---- CLEAN-UP NOTES (things removed from your last file) ------------------
+   1. --glass-ix / --glass-iy / --glass-r / --glass-rot / --glass-skew /
+      --glass-ar / --glass-m  : no longer used (shapes are svg masks now).
+   2. Both commented-out ::after blocks (rocket ellipse, "soft diagonal shine").
+   3. ".moneyart-wc-visual-insights::after" crown rule (z-index:-1) : the crown
+      is part of the insights svg now, so it would draw a second crown.
+   4. Hover rule that changed ::before border / box-shadow : a masked layer
+      clips borders and shadows, so it did nothing. Hover now brightens instead.
+   5. "--rocket-pill-text" + commented "content" : the label is inside the GIF.
+   6. Old clip-path polygons (growth, brand, rupee, security, insights) and the
+      tech ::before block that sat OUTSIDE .moneyart-why-choose-section : these
+      are replaced by the svg masks and now live inside the section.
+   7. The "CAPSULE" comment was stuck above the rocket code : moved back to
+      the .moneyart-wc-capsule rule.
    ========================================================================== */
+
+/* ── glass shape outlines (your Figma svgs: outline only, no shadow/fill) ──
+      *-fill   = solid shape  -> used as the mask of the glass body (::before)
+      *-rim    = outline only -> used as the mask of the bright edge (::after) */
+$wc-growth-fill:   url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%2237.41%2022.44%20136.12%2077.22%22%3E%3Cpath%20d=%22M107.607%2033.646C107.607%2026.088%20115.876%2021.4398%20122.333%2025.3687L167.375%2052.7769C173.578%2056.5516%20173.578%2065.556%20167.375%2069.3306L122.333%2096.7378C115.876%20100.667%20107.608%2096.0193%20107.607%2088.4614V84.5962H47.9482C42.9541%2084.596%2038.9053%2080.5474%2038.9053%2075.5532V46.9585C38.9054%2041.9645%2042.9542%2037.9157%2047.9482%2037.9155H107.607V33.646Z%22%20fill=%22%23000%22/%3E%3C/svg%3E");
+$wc-growth-rim:    url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%2237.41%2022.44%20136.12%2077.22%22%3E%3Cpath%20d=%22M107.607%2033.646C107.607%2026.088%20115.876%2021.4398%20122.333%2025.3687L167.375%2052.7769C173.578%2056.5516%20173.578%2065.556%20167.375%2069.3306L122.333%2096.7378C115.876%20100.667%20107.608%2096.0193%20107.607%2088.4614V84.5962H47.9482C42.9541%2084.596%2038.9053%2080.5474%2038.9053%2075.5532V46.9585C38.9054%2041.9645%2042.9542%2037.9157%2047.9482%2037.9155H107.607V33.646Z%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%222%22/%3E%3C/svg%3E");
+$wc-brand-fill:    url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%2237.41%2022.44%20183.87%20157.07%22%3E%3Cpath%20d=%22M66.3474%2044.7193L175.002%2024.0778C176.205%2023.8491%20177.444%2023.9095%20178.62%2024.2537C179.797%2024.5978%20180.875%2025.2163%20181.768%2026.0584L218.549%2060.7348C219.203%2061.3518%20219.623%2062.177%20219.74%2063.0698C219.856%2063.9626%20219.661%2064.8677%20219.187%2065.6313L150.509%20176.187C150.226%20176.642%20149.852%20177.033%20149.411%20177.336C148.969%20177.639%20148.47%20177.846%20147.945%20177.946C147.42%20178.046%20146.879%20178.036%20146.357%20177.916C145.836%20177.796%20145.344%20177.569%20144.914%20177.25L40.4806%2099.5887C39.7575%2099.0521%2039.2421%2098.2803%2039.0226%2097.4054C38.8031%2096.5305%2038.893%2095.6067%2039.277%2094.7917L60.7794%2049.043C61.3012%2047.9321%2062.0777%2046.9613%2063.0454%2046.2099C64.0131%2045.4584%2065.1446%2044.9477%2066.3474%2044.7193Z%22%20fill=%22%23000%22/%3E%3C/svg%3E");
+$wc-brand-rim:     url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%2237.41%2022.44%20183.87%20157.07%22%3E%3Cpath%20d=%22M66.3474%2044.7193L175.002%2024.0778C176.205%2023.8491%20177.444%2023.9095%20178.62%2024.2537C179.797%2024.5978%20180.875%2025.2163%20181.768%2026.0584L218.549%2060.7348C219.203%2061.3518%20219.623%2062.177%20219.74%2063.0698C219.856%2063.9626%20219.661%2064.8677%20219.187%2065.6313L150.509%20176.187C150.226%20176.642%20149.852%20177.033%20149.411%20177.336C148.969%20177.639%20148.47%20177.846%20147.945%20177.946C147.42%20178.046%20146.879%20178.036%20146.357%20177.916C145.836%20177.796%20145.344%20177.569%20144.914%20177.25L40.4806%2099.5887C39.7575%2099.0521%2039.2421%2098.2803%2039.0226%2097.4054C38.8031%2096.5305%2038.893%2095.6067%2039.277%2094.7917L60.7794%2049.043C61.3012%2047.9321%2062.0777%2046.9613%2063.0454%2046.2099C64.0131%2045.4584%2065.1446%2044.9477%2066.3474%2044.7193Z%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%222%22/%3E%3C/svg%3E");
+$wc-rupee-fill:    url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%2237.41%2022.44%20140.30%20187.17%22%3E%3Cpath%20d=%22M171.737%2023.9419C174.221%2023.9419%20176.201%2026.0593%20176.201%2028.6304V46.5522C176.201%2049.1612%20174.185%2051.2407%20171.737%2051.2407H142.504C145.131%2055.7398%20147.13%2060.6188%20148.449%2065.7603H171.704L171.668%2065.7222C174.152%2065.7222%20176.132%2067.8397%20176.132%2070.4106V88.3335C176.132%2090.9422%20174.116%2093.0219%20171.668%2093.022H148.521C142.581%20117.599%20121.486%20134.764%2097.3672%20134.764H88.9072L139.053%20187.434C140.781%20189.287%20140.781%20192.237%20139.053%20194.089L126.994%20206.755C125.266%20208.57%20122.422%20208.57%20120.694%20206.755L41.8574%20123.951C40.1295%20122.136%2039.1572%20119.678%2039.1572%20117.107C39.1572%20111.814%2043.261%20107.541%2048.3008%20107.541H96.3594C106.367%20107.578%20115.618%20102.058%20120.658%2093.022H43.3691C40.8853%2093.022%2038.9054%2090.9423%2038.9053%2088.3335V70.4106C38.9055%2067.8397%2040.8854%2065.76%2043.3691%2065.7222H120.838C116.086%2056.7992%20107.159%2051.2416%2097.4033%2051.2036H43.3691C40.8854%2051.2036%2038.9055%2049.0861%2038.9053%2046.5151V28.5923C38.9414%2026.0213%2040.9213%2023.9419%2043.3691%2023.9419H171.737Z%22%20fill=%22%23000%22/%3E%3C/svg%3E");
+$wc-rupee-rim:     url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%2237.41%2022.44%20140.30%20187.17%22%3E%3Cpath%20d=%22M171.737%2023.9419C174.221%2023.9419%20176.201%2026.0593%20176.201%2028.6304V46.5522C176.201%2049.1612%20174.185%2051.2407%20171.737%2051.2407H142.504C145.131%2055.7398%20147.13%2060.6188%20148.449%2065.7603H171.704L171.668%2065.7222C174.152%2065.7222%20176.132%2067.8397%20176.132%2070.4106V88.3335C176.132%2090.9422%20174.116%2093.0219%20171.668%2093.022H148.521C142.581%20117.599%20121.486%20134.764%2097.3672%20134.764H88.9072L139.053%20187.434C140.781%20189.287%20140.781%20192.237%20139.053%20194.089L126.994%20206.755C125.266%20208.57%20122.422%20208.57%20120.694%20206.755L41.8574%20123.951C40.1295%20122.136%2039.1572%20119.678%2039.1572%20117.107C39.1572%20111.814%2043.261%20107.541%2048.3008%20107.541H96.3594C106.367%20107.578%20115.618%20102.058%20120.658%2093.022H43.3691C40.8853%2093.022%2038.9054%2090.9423%2038.9053%2088.3335V70.4106C38.9055%2067.8397%2040.8854%2065.76%2043.3691%2065.7222H120.838C116.086%2056.7992%20107.159%2051.2416%2097.4033%2051.2036H43.3691C40.8854%2051.2036%2038.9055%2049.0861%2038.9053%2046.5151V28.5923C38.9414%2026.0213%2040.9213%2023.9419%2043.3691%2023.9419H171.737Z%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%222%22/%3E%3C/svg%3E");
+$wc-tech-fill:     url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%2230.64%2018.09%20183.16%20186.84%22%3E%3Cpath%20d=%22M52.6012%2054.1845C58.784%2022.3772%2097.0807%209.19074%20121.535%2030.4488L197.312%2096.321C221.767%20117.579%20214.038%20157.338%20183.401%20167.887L88.4654%20200.576C57.8281%20211.125%2027.2599%20184.552%2033.4427%20152.745L52.6012%2054.1845Z%22%20fill=%22%23000%22/%3E%3C/svg%3E");
+$wc-tech-rim:      url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%2230.64%2018.09%20183.16%20186.84%22%3E%3Cpath%20d=%22M52.6012%2054.1845C58.784%2022.3772%2097.0807%209.19074%20121.535%2030.4488L197.312%2096.321C221.767%20117.579%20214.038%20157.338%20183.401%20167.887L88.4654%20200.576C57.8281%20211.125%2027.2599%20184.552%2033.4427%20152.745L52.6012%2054.1845Z%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%222.4%22/%3E%3C/svg%3E");
+$wc-security-fill: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%2237.41%2022.44%20165.84%20183.44%22%3E%3Cpath%20d=%22M199.531%2049.1958C199.204%2046.8693%20197.512%2044.9555%20195.224%2044.3266L121.922%2024.1577C120.877%2023.87%20119.773%2023.87%20118.727%2024.1577L45.4246%2044.3266C43.1375%2044.9555%2041.4456%2046.8685%2041.1181%2049.1958C40.693%2052.2205%2030.9937%20123.687%2055.8716%20159.24C80.7202%20194.75%20117.377%20203.85%20118.925%20204.22C119.385%20204.33%20119.854%20204.385%20120.325%20204.385C120.795%20204.385%20121.264%20204.33%20121.724%20204.22C123.273%20203.85%20159.93%20194.75%20184.777%20159.24C209.655%20123.688%20199.956%2052.2213%20199.531%2049.1958Z%22%20fill=%22%23000%22/%3E%3C/svg%3E");
+$wc-security-rim:  url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%2237.41%2022.44%20165.84%20183.44%22%3E%3Cpath%20d=%22M199.531%2049.1958C199.204%2046.8693%20197.512%2044.9555%20195.224%2044.3266L121.922%2024.1577C120.877%2023.87%20119.773%2023.87%20118.727%2024.1577L45.4246%2044.3266C43.1375%2044.9555%2041.4456%2046.8685%2041.1181%2049.1958C40.693%2052.2205%2030.9937%20123.687%2055.8716%20159.24C80.7202%20194.75%20117.377%20203.85%20118.925%20204.22C119.385%20204.33%20119.854%20204.385%20120.325%20204.385C120.795%20204.385%20121.264%20204.33%20121.724%20204.22C123.273%20203.85%20159.93%20194.75%20184.777%20159.24C209.655%20123.688%20199.956%2052.2213%20199.531%2049.1958Z%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%222%22/%3E%3C/svg%3E");
+$wc-insights-fill: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%2237.41%2022.44%20270.58%20309.31%22%3E%3Cpath%20d=%22M275.831%20110.973L296.384%2090.3989C301.366%2085.4214%20301.366%2077.3424%20296.384%2072.352C291.402%2067.3617%20283.349%2067.3617%20278.367%2072.352L257.814%2092.926C237.758%2076.3213%20212.771%2065.4728%20185.439%2062.8819V49.4679H210.923C217.969%2049.4679%20223.665%2043.7501%20223.665%2036.7049C223.665%2029.6597%20217.969%2023.9419%20210.923%2023.9419H134.471C127.424%2023.9419%20121.729%2029.6597%20121.729%2036.7049C121.729%2043.7501%20127.424%2049.4679%20134.471%2049.4679H159.955V62.8819C92.1416%2069.3272%2038.9053%20126.659%2038.9053%20196.243C38.9053%20270.141%2098.9204%20330.254%20172.697%20330.254C246.473%20330.254%20306.489%20270.141%20306.489%20196.243C306.489%20163.876%20294.97%20134.163%20275.831%20110.973Z%22%20fill=%22%23000%22/%3E%3C/svg%3E");
+$wc-insights-rim:  url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%2237.41%2022.44%20270.58%20309.31%22%3E%3Cpath%20d=%22M275.831%20110.973L296.384%2090.3989C301.366%2085.4214%20301.366%2077.3424%20296.384%2072.352C291.402%2067.3617%20283.349%2067.3617%20278.367%2072.352L257.814%2092.926C237.758%2076.3213%20212.771%2065.4728%20185.439%2062.8819V49.4679H210.923C217.969%2049.4679%20223.665%2043.7501%20223.665%2036.7049C223.665%2029.6597%20217.969%2023.9419%20210.923%2023.9419H134.471C127.424%2023.9419%20121.729%2029.6597%20121.729%2036.7049C121.729%2043.7501%20127.424%2049.4679%20134.471%2049.4679H159.955V62.8819C92.1416%2069.3272%2038.9053%20126.659%2038.9053%20196.243C38.9053%20270.141%2098.9204%20330.254%20172.697%20330.254C246.473%20330.254%20306.489%20270.141%20306.489%20196.243C306.489%20163.876%20294.97%20134.163%20275.831%20110.973Z%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%222%22/%3E%3C/svg%3E");
+
+/* one mixin = one glass shape. $ratio = svg width / height */
+@mixin wc-glass-shape($fill, $rim, $ratio) {
+
+  /* glass body: tint + frosted blur, cut to the svg outline.
+     It sits ABOVE the GIF (z-index 3), so the GIF shows blurred behind it. */
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: 3;
+    inset: var(--gy) auto auto var(--gx);
+    width: var(--gw);
+    height: auto;
+    aspect-ratio: #{$ratio};
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+
+    -webkit-mask: #{$fill} center / 100% 100% no-repeat;
+            mask: #{$fill} center / 100% 100% no-repeat;
+
+    background:
+      linear-gradient(135deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.07) 45%, rgba(255, 255, 255, 0) 72%),
+      linear-gradient(86deg, rgba(189, 255, 62, 0.14) 0%, rgba(121, 118, 255, 0.2) 63%, rgba(76, 69, 148, 0.24) 100%);
+    -webkit-backdrop-filter: blur(10px) saturate(1.6);
+            backdrop-filter: blur(10px) saturate(1.6);
+  }
+
+  /* glass rim: thin bright edge, same outline */
+  &::after {
+    content: "";
+    position: absolute;
+    z-index: 3;
+    inset: var(--gy) auto auto var(--gx);
+    width: var(--gw);
+    height: auto;
+    aspect-ratio: #{$ratio};
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+
+    -webkit-mask: #{$rim} center / 100% 100% no-repeat;
+            mask: #{$rim} center / 100% 100% no-repeat;
+
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.12) 48%, rgba(255, 255, 255, 0.4) 100%);
+  }
+}
+
 
 .moneyart-why-choose-section {
   --u: 0.059172cqw;               /* 1 svg unit (100 / 1690) */
@@ -594,10 +672,40 @@ background: linear-gradient(
     background: radial-gradient(60% 100% at 50% 35%, rgba(121, 118, 255, 0.85), transparent 70%);
   }
 
-  /* ──────────────────────────────────────────────────────────────
+  /* ══════════════════════════════════════════════════════════════
+     GIF CONTROL PANEL  (one block per GIF)
+       --gif-w     width on tablet / mobile (px)
+       --gif-u     width on desktop (svg units, scales with the page)
+       --gif-rot   rotation (positive = clockwise)
+       --nx / --ny nudge the GIF on desktop (px)
+     ══════════════════════════════════════════════════════════════ */
+  .moneyart-wc-gif-rocket   { --gif-w: 150px; --gif-u: 200; --gif-rot: 27deg; --nx: 7px;  --ny: -61px; }
+  .moneyart-wc-gif-growth   { --gif-w: 205px; --gif-u: 205; --gif-rot: 0deg;  --nx: 18px; --ny: -44px; }
+  .moneyart-wc-gif-rupee    { --gif-w: 305px; --gif-u: 305; --gif-rot: 0deg;  --nx: 19px; --ny: -39px; }
+  .moneyart-wc-gif-brand    {     --gif-w: 275px;
+    --gif-u: 265;
+    --gif-rot: 0deg;
+    --nx: 25px;
+    --ny: -58px; }
+  .moneyart-wc-gif-tech     { --gif-w: 200px;
+    --gif-u: 200;
+    --gif-rot: 0deg;
+    --nx: 21px;
+    --ny: -28px;}
+  .moneyart-wc-gif-security {     --gif-w: 200px;
+    --gif-u: 200;
+    --gif-rot: 0deg;
+    --nx: -36px;
+    --ny: -22px; }
+  .moneyart-wc-gif-insights {     --gif-w: 200px;
+    --gif-u: 200;
+    --gif-rot: 0deg;
+    --nx: -55px;
+    --ny: 87px;}
+
+  /* ══════════════════════════════════════════════════════════════
      CAPSULE  (tablet / mobile: drawn in CSS)
-     ring radii = 43.7 / 32 / 21.7 / 12.4 % of the width (same as the svg)
-     ────────────────────────────────────────────────────────────── */
+     ══════════════════════════════════════════════════════════════ */
   .moneyart-wc-capsule {
     position: relative;
     overflow: hidden;
@@ -630,16 +738,11 @@ background: linear-gradient(
     filter: drop-shadow(0 0 8px rgba(121, 118, 255, 0.55));
     pointer-events: none;
 
-    &.is-top {
-      top: clamp(16px, 2.6cqw, 44px);
-    }
-
-    &.is-bottom {
-      bottom: clamp(16px, 2.6cqw, 44px);
-    }
+    &.is-top    { top: clamp(16px, 2.6cqw, 44px); }
+    &.is-bottom { bottom: clamp(16px, 2.6cqw, 44px); }
   }
 
-  /* dashed line (desktop only) */
+  /* dotted line (desktop only) */
   .moneyart-wc-path {
     display: none;
   }
@@ -654,7 +757,7 @@ background: linear-gradient(
     padding: clamp(84px, 13cqw, 200px) 0 clamp(96px, 15cqw, 220px);
   }
 
-  /* ── badges (glowing round icon) ── */
+  /* ── badges ── */
   .moneyart-wc-badge {
     display: inline-flex;
     align-items: center;
@@ -677,13 +780,8 @@ background: linear-gradient(
   }
 
   /* ── top / bottom nodes ── */
-  .moneyart-wc-node-top {
-    margin-bottom: clamp(36px, 6cqw, 60px);
-  }
-
-  .moneyart-wc-node-bottom {
-    margin-top: clamp(44px, 7cqw, 70px);
-  }
+  .moneyart-wc-node-top    { margin-bottom: clamp(36px, 6cqw, 60px); }
+  .moneyart-wc-node-bottom { margin-top: clamp(44px, 7cqw, 70px); }
 
   .moneyart-wc-node-top,
   .moneyart-wc-node-bottom {
@@ -721,7 +819,7 @@ background: linear-gradient(
     margin-top: 26px;
   }
 
-  /* ── steps: zig-zag grid ── */
+  /* ── steps: zig-zag grid (tablet) ── */
   .moneyart-wc-journey-grid {
     --gap: clamp(28px, 7cqw, 100px);
 
@@ -732,20 +830,20 @@ background: linear-gradient(
     column-gap: var(--gap);
     align-items: start;
 
-    /* dashed line down the middle that joins every step */
+    /* dotted line down the middle that joins every step */
     &::before {
       content: "";
       position: absolute;
       top: 8px;
       bottom: 40px;
       left: 50%;
-      border-left: 1.5px dashed rgba(167, 170, 255, 0.5);
+      border-left: 2px dotted rgba(167, 170, 255, 0.6);
     }
   }
 
   .moneyart-wc-step {
     position: relative;
-    padding: 0 0 clamp(30px, 5cqw, 56px);
+    padding: 0 0 clamp(36px, 6cqw, 64px);
 
     /* glowing dot where the step meets the line */
     &::before {
@@ -759,19 +857,14 @@ background: linear-gradient(
       box-shadow: 0 0 0 4px rgba(128, 125, 255, 0.22), 0 0 14px #8080FF;
     }
 
-    &.moneyart-wc-step-left::before {
-      right: calc(var(--gap) / -2 - 5.5px);
-    }
-
-    &.moneyart-wc-step-right::before {
-      left: calc(var(--gap) / -2 - 5.5px);
-    }
+    &.moneyart-wc-step-left::before  { right: calc(var(--gap) / -2 - 5.5px); }
+    &.moneyart-wc-step-right::before { left: calc(var(--gap) / -2 - 5.5px); }
 
     .moneyart-wc-step-card {
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 16px;
+      gap: 8px;
       max-width: 340px;
       text-align: left;
     }
@@ -793,13 +886,11 @@ background: linear-gradient(
     margin: 0 0 8px;
     color: #fff;
     font-family: "Zalando Sans SemiExpanded", sans-serif;
-    font-size: clamp(16px, 3.2cqw, 20px);
+    font-size: 22px;
     font-weight: 600;
     line-height: 1.3;
 
-    .wc-text-light-blue {
-      color: #8080FF;
-    }
+    .wc-text-light-blue { color: #8080FF; }
 
     .wc-highlight-lime {
       color: #bef264;
@@ -812,35 +903,87 @@ background: linear-gradient(
     margin: 0;
     color: rgba(224, 231, 255, 0.68);
     font-family: "Zalando Sans SemiExpanded", sans-serif;
-    font-size: clamp(12px, 2cqw, 13px);
+    font-size: 12px;
     line-height: 1.6;
   }
 
-  /* ── images / gifs (put your gif in the same <img>) ── */
+  /* ══════════════════════════════════════════════════════════════
+     GIF WRAPPER
+     stacking inside it:  GIF (z 1)  <  glass body + rim (z 3)
+     ══════════════════════════════════════════════════════════════ */
   .moneyart-wc-step-visual,
   .moneyart-wc-insights-visual {
+    position: relative;
+    isolation: isolate;
     display: flex;
     align-items: center;
-    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
+    justify-content: center;
+    /* room for the glass, which is bigger than the GIF box (tablet / mobile) */
+    margin: clamp(18px, 5cqw, 34px);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 
     &:hover {
       transform: translateY(-6px) scale(1.04);
-      filter: drop-shadow(0 14px 28px rgba(129, 140, 248, 0.4));
     }
   }
 
+  /* the GIF itself - width / rotation come from its own class (GIF PANEL) */
   .moneyart-wc-img {
+    position: relative;
+    z-index: 1;
     display: block;
-    width: clamp(120px, 24cqw, 190px);
+    width: var(--gif-w, 140px);
     max-width: 100%;
     height: auto;
     object-fit: contain;
+    rotate: var(--gif-rot, 0deg);
     filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.38));
   }
 
-  .moneyart-wc-img-large {
-    width: clamp(190px, 42cqw, 300px);
+  /* ══════════════════════════════════════════════════════════════
+     GLASS SHAPES  (must stay AFTER the wrapper block above)
+       --gx / --gy  centre of the glass   (% of the GIF box, from top-left)
+       --gw         width of the glass    (% of the GIF box; height follows
+                                           the svg ratio automatically)
+     ══════════════════════════════════════════════════════════════ */
+
+  /* rocket: wide glass pill over the rocket (no svg) */
+  .moneyart-wc-visual-rocket {
+    &::before {
+      content: "";
+      position: absolute;
+      z-index: 3;
+      inset: 13% auto auto 0;
+      width: 100%;
+      height: 47px;
+      border-radius: 999px;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.04) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      -webkit-backdrop-filter: blur(8px) saturate(1.5);
+      backdrop-filter: blur(8px) saturate(1.5);
+      box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 0.2),
+        0 6px 14px rgba(20, 20, 60, 0.18);
+    }
   }
+
+  .moneyart-wc-visual-growth   { --gx: 77%; --gy: 39%; --gw: 48%;  @include wc-glass-shape($wc-growth-fill,   $wc-growth-rim,   1.763); }
+  .moneyart-wc-visual-brand    {     --gx: 47%;
+    --gy: 47%;
+    --gw: 74%; @include wc-glass-shape($wc-brand-fill,    $wc-brand-rim,    1.171); }
+  .moneyart-wc-visual-rupee    {       --gx: 54%;
+    --gy: 46%;
+    --gw: 56%; @include wc-glass-shape($wc-rupee-fill,    $wc-rupee-rim,    0.75); }
+  .moneyart-wc-visual-tech     {    --gx: 33%;
+    --gy: 56%;
+    --gw: 88%; @include wc-glass-shape($wc-tech-fill,     $wc-tech-rim,     0.98); }
+  .moneyart-wc-visual-security {     --gx: 71%;
+    --gy: 22%;
+    --gw: 84%; @include wc-glass-shape($wc-security-fill, $wc-security-rim, 0.904); }
+  .moneyart-wc-visual-insights {    --gx: 64%;
+    --gy: 56%;
+    --gw: 116%; @include wc-glass-shape($wc-insights-fill, $wc-insights-rim, 0.875); }
 
   /* ── insights ── */
   .moneyart-wc-node-insights {
@@ -852,13 +995,11 @@ background: linear-gradient(
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 18px;
+      gap: 8px;
       max-width: 400px;
       margin: 0 auto;
 
-      .moneyart-wc-step-title {
-        text-align: center;
-      }
+      .moneyart-wc-step-title { text-align: center; }
 
       .moneyart-wc-step-desc {
         max-width: 340px;
@@ -866,17 +1007,17 @@ background: linear-gradient(
         text-align: center;
       }
     }
-
-    .moneyart-wc-insights-visual {
-      justify-content: center;
-    }
   }
 
 
   /* ──────────────────────────────────────────────────────────────
-     MOBILE  (< 768px): one column, dashed line on the left
+     MOBILE  (< 768px): one column, dotted line on the left
      ────────────────────────────────────────────────────────────── */
   @media (max-width: 767.98px) {
+
+    .moneyart-wc-img { width: calc(var(--gif-w, 140px) * 0.85); }
+
+    .moneyart-wc-step-title { font-size: 20px; }
 
     .moneyart-wc-journey-grid {
       display: block;
@@ -893,7 +1034,7 @@ background: linear-gradient(
       grid-column: auto !important;
       grid-row: auto !important;
       margin-top: 0 !important;
-      padding-bottom: 34px;
+      padding-bottom: 40px;
 
       &.moneyart-wc-step-left::before,
       &.moneyart-wc-step-right::before {
@@ -908,22 +1049,19 @@ background: linear-gradient(
       }
     }
 
-    .moneyart-wc-step-desc {
-      max-width: 100%;
-    }
+    .moneyart-wc-step-desc { max-width: 100%; }
   }
 
 
   /* ══════════════════════════════════════════════════════════════
      DESKTOP  (>= 1400px)  -  exact design
+     everything below is measured in svg units (var(--u))
      ══════════════════════════════════════════════════════════════ */
   @media (min-width: 1400px) {
     padding: 0;
-    aspect-ratio: 1690 / 3371;          /* = the pill's height inside the svg */
+    aspect-ratio: 1690 / 3371;
 
-    &::after {
-      display: none;
-    }
+    &::after { display: none; }
 
     > .container-fluid {
       position: absolute;
@@ -939,28 +1077,34 @@ background: linear-gradient(
       border-radius: 0;
     }
 
-    .moneyart-wc-arc {
-      display: none;
-    }
+    .moneyart-wc-arc { display: none; }
 
-    /* dashed line - same coordinate system as the svg */
-    .moneyart-wc-path {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      display: block;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
+    /* dotted line - same coordinate system as the svg */
+.moneyart-wc-path {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 
-      path {
-        fill: none;
-        stroke: rgba(167, 170, 255, 0.5);
-        stroke-width: 1.6;
-        stroke-dasharray: 7 7;
-        vector-effect: non-scaling-stroke;
-      }
-    }
+  path {
+    fill: none;
+
+    stroke: url("#moneyart-dotted-gradient");
+    stroke-width: 2.3;
+    stroke-linecap: butt;
+
+    /* dashed pattern */
+    stroke-dasharray: 8 8;
+
+    /* glass-like glow */
+    filter: url("#moneyart-dotted-glow");
+
+    vector-effect: non-scaling-stroke;
+  }
+}
 
     .moneyart-wc-content-flow {
       position: absolute;
@@ -981,37 +1125,34 @@ background: linear-gradient(
 
       .moneyart-wc-lead-title {
         margin: 0;
-        font-size: 22px;
+        font-size: max(18px, calc(26 * var(--u)));
         line-height: 1.27;
+        white-space: nowrap;
       }
 
       .moneyart-wc-lead-desc {
-        max-width: calc(474 * var(--u));
+        max-width: calc(500 * var(--u));
         margin-top: calc(10 * var(--u));
-        font-size: max(12px, calc(11.5 * var(--u)));
+        font-size: max(11px, calc(12 * var(--u)));
         line-height: 1.55;
       }
     }
 
     .moneyart-wc-node-top {
       top: calc(116 * var(--u));
-
-      .moneyart-wc-lead-title {
-        margin-top: calc(21 * var(--u));
-      }
+      .moneyart-wc-lead-title { margin-top: calc(21 * var(--u)); }
     }
 
     .moneyart-wc-node-bottom {
       top: calc(2976 * var(--u));
-
-      .moneyart-wc-badge {
-        margin-top: calc(28 * var(--u));
-      }
+      .moneyart-wc-badge { margin-top: calc(28 * var(--u)); }
     }
 
     .moneyart-wc-badge {
-      width: 78px;
-      height: 78px;
+      width: calc(78 * var(--u));
+      min-width: 56px;
+      height: calc(78 * var(--u));
+      min-height: 56px;
     }
 
     /* ── steps: free positioning ── */
@@ -1019,9 +1160,7 @@ background: linear-gradient(
       position: static;
       display: block;
 
-      &::before {
-        display: none;
-      }
+      &::before { display: none; }
     }
 
     .moneyart-wc-step {
@@ -1032,9 +1171,7 @@ background: linear-gradient(
       margin: 0 !important;
       padding: 0;
 
-      &::before {
-        display: none;
-      }
+      &::before { display: none; }
 
       .moneyart-wc-step-card {
         display: block;
@@ -1043,52 +1180,54 @@ background: linear-gradient(
       }
     }
 
+    /* titles: the <br> in the html decides the lines, never the width */
     .moneyart-wc-step-title {
       margin: 0;
-      font-size: max(15px, calc(22 * var(--u)));
+      font-size: 22px;
       line-height: 1.3;
+      white-space: nowrap;
     }
 
     .moneyart-wc-step-desc {
       max-width: none;
       margin-top: calc(10 * var(--u));
-      font-size: max(10px, calc(11.5 * var(--u)));
+      font-size: 12px;
       line-height: 1.55;
     }
 
-    /* image centre = (--cx, --cy) from the top-left corner of its text block */
+    /* GIF centre = (--cx, --cy) from the top-left corner of its text block */
     .moneyart-wc-step-visual,
     .moneyart-wc-insights-visual {
       position: absolute;
       left: calc(var(--cx) * var(--u));
       top: calc(var(--cy) * var(--u));
+      margin: 0;
       translate: -50% -50%;
     }
 
-    .moneyart-wc-img,
-    .moneyart-wc-img-large {
-      width: calc(var(--iw) * var(--u));
+    .moneyart-wc-img {
+      width: calc(var(--gif-u, 205) * var(--u));
       max-width: none;
+      translate: var(--nx, 0px) var(--ny, 0px);
     }
 
-    /* x / y = text block, w = text width, cx / cy = image centre, iw = image width  (all in svg units) */
-    .moneyart-wc-step-rocket   { --x: 375;  --y: 475;  --w: 262; --cx: 218;  --cy: 194; --iw: 242; }
-    .moneyart-wc-step-growth   { --x: 1070; --y: 584;  --w: 205; --cx: 20;   --cy: 221; --iw: 165; }
-    .moneyart-wc-step-rupee    { --x: 1070; --y: 1000; --w: 245; --cx: 201;  --cy: 215; --iw: 140; }
-    .moneyart-wc-step-brand    { --x: 566;  --y: 1074; --w: 300; --cx: -39;  --cy: 221; --iw: 165; }
-    .moneyart-wc-step-tech     { --x: 566;  --y: 1541; --w: 282; --cx: -9;   --cy: 251; --iw: 200; }
-    .moneyart-wc-step-security { --x: 1081; --y: 1653; --w: 240; --cx: 148;  --cy: 254; --iw: 212; }
+    /* x / y = text block, w = text width, cx / cy = GIF centre  (svg units) */
+    .moneyart-wc-step-rocket   { --x: 375;  --y: 475;  --w: 300; --cx: 218; --cy: 305; }
+    .moneyart-wc-step-growth   { --x: 1070; --y: 584;  --w: 260; --cx: 20;  --cy: 290; }
+    .moneyart-wc-step-rupee    { --x: 1070; --y: 1000; --w: 290; --cx: 201; --cy: 285; }
+    .moneyart-wc-step-brand    { --x: 532;  --y: 1074; --w: 360; --cx: -39; --cy: 285; }
+    .moneyart-wc-step-tech     { --x: 566;  --y: 1541; --w: 330; --cx: -9;  --cy: 285; }
+    .moneyart-wc-step-security { --x: 1081; --y: 1653; --w: 290; --cx: 148; --cy: 305; }
 
     /* ── insights ── */
     .moneyart-wc-node-insights {
       --cx: -102;
       --cy: 302;
-      --iw: 309;
 
       position: absolute;
       left: calc(927 * var(--u));
       top: calc(2186 * var(--u));
-      width: calc(220 * var(--u));
+      width: calc(240 * var(--u));
       margin: 0;
 
       .moneyart-wc-insights-card {
@@ -1097,9 +1236,7 @@ background: linear-gradient(
         margin: 0;
 
         .moneyart-wc-step-title,
-        .moneyart-wc-step-desc {
-          text-align: left;
-        }
+        .moneyart-wc-step-desc { text-align: left; }
 
         .moneyart-wc-step-desc {
           max-width: none;
@@ -1129,3 +1266,4 @@ background: linear-gradient(
     background: #fff url('../../../../../../src/assets/Images/arc-blue-bg.svg') center top / 100% auto no-repeat;
   }
 }
+

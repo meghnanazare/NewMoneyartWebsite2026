@@ -1,0 +1,23 @@
+<svg width="205" height="252" viewBox="0 0 205 252" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g filter="url(#filter0_d_2077_2796)">
+<path d="M171.737 23.9419C174.221 23.9419 176.201 26.0593 176.201 28.6304V46.5522C176.201 49.1612 174.185 51.2407 171.737 51.2407H142.504C145.131 55.7398 147.13 60.6188 148.449 65.7603H171.704L171.668 65.7222C174.152 65.7222 176.132 67.8397 176.132 70.4106V88.3335C176.132 90.9422 174.116 93.0219 171.668 93.022H148.521C142.581 117.599 121.486 134.764 97.3672 134.764H88.9072L139.053 187.434C140.781 189.287 140.781 192.237 139.053 194.089L126.994 206.755C125.266 208.57 122.422 208.57 120.694 206.755L41.8574 123.951C40.1295 122.136 39.1572 119.678 39.1572 117.107C39.1572 111.814 43.261 107.541 48.3008 107.541H96.3594C106.367 107.578 115.618 102.058 120.658 93.022H43.3691C40.8853 93.022 38.9054 90.9423 38.9053 88.3335V70.4106C38.9055 67.8397 40.8854 65.76 43.3691 65.7222H120.838C116.086 56.7992 107.159 51.2416 97.4033 51.2036H43.3691C40.8854 51.2036 38.9055 49.0861 38.9053 46.5151V28.5923C38.9414 26.0213 40.9213 23.9419 43.3691 23.9419H171.737Z" fill="url(#paint0_linear_2077_2796)" fill-opacity="0.1"/>
+</g>
+<defs>
+<filter id="filter0_d_2077_2796" x="6.48499e-05" y="0.000226974" width="204.544" height="251.423" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dx="-5.28125" dy="9.68229"/>
+<feGaussianBlur stdDeviation="16.812"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_2077_2796"/>
+<feBlend mode="normal" in="BackgroundImageFix" in2="effect1_dropShadow_2077_2796" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+</filter>
+<linearGradient id="paint0_linear_2077_2796" x1="38.9053" y1="262.93" x2="180.073" y2="256.323" gradientUnits="userSpaceOnUse">
+<stop stop-color="#BDFF3E"/>
+<stop offset="0.630624" stop-color="#7976FF"/>
+<stop offset="1" stop-color="#4C4594"/>
+</linearGradient>
+</defs>
+</svg>

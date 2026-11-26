@@ -3,6 +3,7 @@
     <div class="bg-blue-arc">
 
       <!-- ================= WHY CHOOSE ================= -->
+<!-- ================= WHY CHOOSE ================= -->
 <section class="moneyart-why-choose-section" id="why-choose-moneyart">
   <div class="container-fluid">
 
@@ -16,11 +17,71 @@
         <path d="M1245.24 3190.66C1246.66 3192.98 1245.92 3196 1243.6 3197.4C1123.07 3269.92 985.029 3308.23 844.307 3308.16C703.585 3308.09 565.579 3269.64 445.129 3196.99C442.804 3195.59 442.075 3192.56 443.491 3190.25C444.908 3187.93 447.935 3187.2 450.26 3188.61C569.167 3260.31 705.399 3298.26 844.312 3298.33C983.225 3298.4 1119.5 3260.59 1238.48 3189.01C1240.8 3187.61 1243.83 3188.34 1245.24 3190.66Z"/>
       </svg>
 
-      <!-- dashed line that connects every step (desktop) -->
-      <svg class="moneyart-wc-path" viewBox="0 0 1690 3371" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-        <path d="M508 740 V815 Q508 844 537 844 H1290 Q1338 844 1338 892 V1130" />
-        <path d="M1301 1314 H520 Q484 1314 484 1350 V1815 Q484 1852 520 1852 H1370 Q1398 1852 1398 1880 V2470 Q1398 2500 1368 2500 H980" />
-      </svg>
+      <!-- dotted line that connects every step (desktop) -->
+<svg
+  class="moneyart-wc-path"
+  viewBox="0 0 1690 3371"
+  preserveAspectRatio="none"
+  aria-hidden="true"
+  focusable="false"
+>
+  <defs>
+    <linearGradient
+      id="moneyart-dotted-gradient"
+      x1="0%"
+      y1="0%"
+      x2="100%"
+      y2="100%"
+    >
+      <stop offset="4.08%" stop-color="#E2E2FF" />
+      <stop offset="68.21%" stop-color="#A0A0FF" />
+    </linearGradient>
+
+    <!-- subtle glow similar to the glass effect -->
+    <filter
+      id="moneyart-dotted-glow"
+      x="-50%"
+      y="-50%"
+      width="200%"
+      height="200%"
+    >
+      <feGaussianBlur
+        in="SourceGraphic"
+        stdDeviation="1.5"
+        result="blur"
+      />
+
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- First connector -->
+  <path
+    d="M508 740
+       V815
+       Q508 844 537 844
+       H1290
+       Q1338 844 1338 892
+       V1130"
+  />
+
+  <!-- Second connector -->
+  <path
+    d="M1301 1314
+       H520
+       Q484 1314 484 1350
+       V1815
+       Q484 1852 520 1852
+       H1370
+       Q1398 1852 1398 1880
+       V2470
+       Q1398 2500 1368 2500
+       H980"
+  />
+</svg>
 
       <div class="moneyart-wc-content-flow">
 
@@ -34,7 +95,7 @@
             Needs, <span class="wc-glow-text">All in One</span> Place
           </h3>
           <p class="moneyart-wc-lead-desc">
-           Access banking, payments, payouts, collections, and KYC solutions on one platform to simplify operations and serve customers better.
+            Access banking, payments, payouts, collections, and KYC solutions on one platform to simplify operations and serve customers better.
           </p>
         </div>
 
@@ -49,11 +110,11 @@
                   <span class="wc-text-light-blue">Launch</span> Faster, <span class="wc-text-light-blue">Grow</span><br>Sooner.
                 </h4>
                 <p class="moneyart-wc-step-desc">
-                  Get started quickly with ready-to-use white-label platforms and easy-to-integrate APIs tailored to your business needs. 
+                  Get started quickly with ready-to-use white-label platforms and easy-to-integrate APIs tailored to your business needs.
                 </p>
               </div>
-              <div class="moneyart-wc-step-visual">
-                <img src="/src/assets/Images/Rocket.gif" alt="Launch Faster, Grow Sooner" class="moneyart-wc-img">
+              <div class="moneyart-wc-step-visual moneyart-wc-visual-rocket">
+                <img src="/src/assets/Images/Rocket.gif" alt="Launch Faster, Grow Sooner" class="moneyart-wc-img moneyart-wc-gif-rocket">
               </div>
             </div>
           </div>
@@ -66,11 +127,11 @@
                   Built <span class="wc-text-light-blue">to Keep Your</span><br>Business Moving
                 </h4>
                 <p class="moneyart-wc-step-desc">
-                Scale confidently with technology designed to handle growing transaction volumes and evolving business demands. 
+                  Scale confidently with technology designed to handle growing transaction volumes and evolving business demands.
                 </p>
               </div>
-              <div class="moneyart-wc-step-visual">
-                <img src="/src/assets/Images/Business Goal.gif" alt="Built to Keep Your Business Moving" class="moneyart-wc-img">
+              <div class="moneyart-wc-step-visual moneyart-wc-visual-growth">
+                <img src="/src/assets/Images/Business Goal.gif" alt="Built to Keep Your Business Moving" class="moneyart-wc-img moneyart-wc-gif-growth">
               </div>
             </div>
           </div>
@@ -83,11 +144,11 @@
                   <span class="wc-text-light-blue">Make Every</span><br>Transaction Count
                 </h4>
                 <p class="moneyart-wc-step-desc">
-                 Simplify collections, payouts, and settlements with streamlined processes that save time and improve operational efficiency. 
+                  Simplify collections, payouts, and settlements with streamlined processes that save time and improve operational efficiency.
                 </p>
               </div>
-              <div class="moneyart-wc-step-visual">
-                <img src="/src/assets/Images/CountDown Circles.gif" alt="Make Every Transaction Count" class="moneyart-wc-img">
+              <div class="moneyart-wc-step-visual moneyart-wc-visual-rupee">
+                <img src="/src/assets/Images/CountDown Circles.gif" alt="Make Every Transaction Count" class="moneyart-wc-img moneyart-wc-gif-rupee">
               </div>
             </div>
           </div>
@@ -101,11 +162,11 @@
                   <span class="wc-text-light-blue">Your</span> Possibilities.
                 </h4>
                 <p class="moneyart-wc-step-desc">
-                Launch fintech services under your own brand with customizable solutions that help you expand your offerings and reach more customers.
+                  Launch fintech services under your own brand with customizable solutions that help you expand your offerings and reach more customers.
                 </p>
               </div>
-              <div class="moneyart-wc-step-visual">
-                <img src="/src/assets/Images/brand.gif" alt="Your Brand, Your Platform" class="moneyart-wc-img">
+              <div class="moneyart-wc-step-visual moneyart-wc-visual-brand">
+                <img src="/src/assets/Images/brand.gif" alt="Your Brand, Your Platform" class="moneyart-wc-img moneyart-wc-gif-brand">
               </div>
             </div>
           </div>
@@ -119,11 +180,11 @@
                   <span class="wc-text-light-blue">With Your</span> Business
                 </h4>
                 <p class="moneyart-wc-step-desc">
-                Integrate financial services effortlessly with flexible APIs designed for retailers, developers, startups, and growing enterprises.
+                  Integrate financial services effortlessly with flexible APIs designed for retailers, developers, startups, and growing enterprises.
                 </p>
               </div>
-              <div class="moneyart-wc-step-visual">
-                <img src="/src/assets/Images/Gemini Looping.gif" alt="Technology That Works With Your Business" class="moneyart-wc-img">
+              <div class="moneyart-wc-step-visual moneyart-wc-visual-tech">
+                <img src="/src/assets/Images/Gemini Looping.gif" alt="Technology That Works With Your Business" class="moneyart-wc-img moneyart-wc-gif-tech">
               </div>
             </div>
           </div>
@@ -136,11 +197,11 @@
                   <span class="wc-highlight-lime">Security</span> That Builds<br>Confidence
                 </h4>
                 <p class="moneyart-wc-step-desc">
-                 Strengthen customer trust with secure transaction processes and streamlined identity verification designed to support compliance needs.
+                  Strengthen customer trust with secure transaction processes and streamlined identity verification designed to support compliance needs.
                 </p>
               </div>
-              <div class="moneyart-wc-step-visual">
-                <img src="/src/assets/Images/Cloud Security.gif" alt="Security That Builds Confidence" class="moneyart-wc-img">
+              <div class="moneyart-wc-step-visual moneyart-wc-visual-security">
+                <img src="/src/assets/Images/Cloud Security.gif" alt="Security That Builds Confidence" class="moneyart-wc-img moneyart-wc-gif-security">
               </div>
             </div>
           </div>
@@ -156,11 +217,11 @@
                 <span class="wc-text-light-blue">Smarter</span> Decisions
               </h4>
               <p class="moneyart-wc-step-desc">
-              Monitor transactions, track performance, and manage financial operations with greater visibility through a unified dashboard. 
+                Monitor transactions, track performance, and manage financial operations with greater visibility through a unified dashboard.
               </p>
             </div>
-            <div class="moneyart-wc-insights-visual">
-              <img src="/src/assets/Images/Monitoring Eye.gif" alt="Real-Time Insights, Smarter Decisions" class="moneyart-wc-img moneyart-wc-img-large">
+            <div class="moneyart-wc-insights-visual moneyart-wc-visual-insights">
+              <img src="/src/assets/Images/Monitoring Eye.gif" alt="Real-Time Insights, Smarter Decisions" class="moneyart-wc-img moneyart-wc-gif-insights">
             </div>
           </div>
         </div>
@@ -172,7 +233,7 @@
             <span class="wc-glow-text">Into an</span> Opportunity
           </h3>
           <p class="moneyart-wc-lead-desc">
-          Build a stronger fintech network through flexible B2B partnerships, commission-based models, and technology that helps your business ecosystem grow together. 
+            Build a stronger fintech network through flexible B2B partnerships, commission-based models, and technology that helps your business ecosystem grow together.
           </p>
           <div class="moneyart-wc-badge moneyart-wc-badge-bottom">
             <img src="/src/assets/Images/fintech-icon.svg" alt="">
@@ -183,6 +244,8 @@
     </div>
   </div>
 </section>
+<!-- ================= /WHY CHOOSE ================= -->
+
       <!-- ================= WHY CHOOSE MONEYART SECTION ================= -->
 
       <!-- ================= TRUSTED (content unchanged) ================= -->
