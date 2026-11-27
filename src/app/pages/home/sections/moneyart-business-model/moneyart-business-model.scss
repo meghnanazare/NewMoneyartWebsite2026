@@ -311,7 +311,7 @@ font-family: "Zalando Sans SemiExpanded", sans-serif !important;
       margin: 0;
       color: #ffffff;
       font-size: clamp(20px, 5.8cqw, 30px);
-      line-height: 1.15;
+      line-height: normal;
       font-weight: 500;
 
       span {
@@ -483,7 +483,7 @@ font-family: "Zalando Sans SemiExpanded", sans-serif !important;
 
       h3 {
         font-size: max(22px, 2.12cqw);
-        line-height: 1.1;
+        line-height: normal;
       }
     }
 

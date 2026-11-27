@@ -491,8 +491,8 @@
     }
 
     .moneyart-cpaas-visual {
-      right: 12%;
-      bottom: 5%;
+      // right: 12%;
+      bottom: 18%;
       left: 0;
       flex-direction: column;
       justify-content: flex-end;
@@ -576,12 +576,24 @@
   .moneyart-gif-kyc-verified     { --fx: 84%; --fy: 28%; --fw: 12%; }
 
   /* cpaas: six icons around the big M logo (left to right) */
-  .moneyart-gif-cpaas-bell       { --fx: 8%;  --fy: 52%; --fw: 9%; }
-  .moneyart-gif-cpaas-flickr     { --fx: 20%; --fy: 40%; --fw: 9%; }
-  .moneyart-gif-cpaas-gmail      { --fx: 40%; --fy: 56%; --fw: 11%; }
-  .moneyart-gif-cpaas-whatsapp   { --fx: 64%; --fy: 56%; --fw: 11%; }
-  .moneyart-gif-cpaas-voice      { --fx: 76%; --fy: 40%; --fw: 9%; }
-  .moneyart-gif-cpaas-feedback   { --fx: 88%; --fy: 52%; --fw: 9%; }
+  .moneyart-gif-cpaas-bell       { --fx: 4%;
+    --fy: 36%;
+    --fw: 6%; }
+  .moneyart-gif-cpaas-flickr     { --fx: 15.5%;
+    --fy: 37%;
+    --fw: 7%; }
+  .moneyart-gif-cpaas-gmail      { --fx: 29.5%;
+    --fy: 36%;
+    --fw: 10%; }
+  .moneyart-gif-cpaas-whatsapp   {     --fx: 70%;
+    --fy: 36%;
+    --fw: 11%; }
+  .moneyart-gif-cpaas-voice      { --fx: 84%;
+    --fy: 36%;
+    --fw: 8%; }
+  .moneyart-gif-cpaas-feedback   {     --fx: 95.5%;
+    --fy: 35%;
+    --fw: 7%; }
 
 
   /* ══════════════════════════════════════════════════════════════
@@ -590,8 +602,8 @@
   .moneyart-corner-badge {
     position: absolute;
     z-index: 5;
-    top: 12px;
-    right: 12px;
+    top: 30px;
+    right: 14px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -601,20 +613,29 @@
     border-radius: 13px;
     pointer-events: none;
 
-    background:
-      linear-gradient(160deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 40%),
-      linear-gradient(160deg, #23233f 0%, #090912 100%);
+    background:#20203A;
     border: 1px solid rgba(255, 255, 255, 0.26);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.3),
-      0 8px 20px rgba(20, 16, 60, 0.35),
-      0 0 14px rgba(121, 118, 255, 0.25);
+
 
     .moneyart-gif-shield {
       display: block;
       width: 100%;
       height: auto;
       object-fit: contain;
+    }
+
+    /* silver tick seal that sits on the top edge of the black block
+       (change width / top to move or resize it) */
+    .moneyart-badge-tick {
+      position: absolute;
+      z-index: 2;
+      top: -20px;
+      left: 50%;
+      width: 36px;
+      height: auto;
+      transform: translateX(-50%);
+      filter: drop-shadow(0 3px 6px rgba(20, 16, 60, 0.28));
+      pointer-events: none;
     }
   }
 
@@ -625,12 +646,17 @@
 
   @media (min-width: 768px) {
     .moneyart-corner-badge {
-      top: 16px;
-      right: 16px;
+      top: 34px;
+      right: 18px;
       width: 40px;
       height: 50px;
       padding: 8px;
       border-radius: 15px;
+
+      .moneyart-badge-tick {
+        top: -24px;
+        width: 42px;
+      }
     }
 
     .moneyart-business-card-copy h3 {
@@ -645,12 +671,17 @@
   @media (min-width: 1280px) {
 
     .moneyart-corner-badge {
-      top: 1.6em;
-      right: 1.6em;
-      width: 4.4em;
-      height: 5.4em;
-      padding: 0.9em;
-      border-radius: 1.6em;
+top: 3.6em;
+        right: 2.4em;
+        width: 3.5em;
+        height: 5.4em;
+        padding:3px;
+        border-radius: 15px;
+
+      .moneyart-badge-tick {
+        top: -1.9em;
+        width: 4.6em;
+      }
     }
 
     /* the copy already has max-width %, so no extra padding is needed here */
@@ -661,7 +692,7 @@
     .moneyart-card-utility .moneyart-business-card-copy h3,
     .moneyart-card-kyc .moneyart-business-card-copy h3,
     .moneyart-card-cpaas .moneyart-business-card-copy h3 {
-      padding-right: 2.6em;
+      padding-right: 4.6em;
     }
 
     /* the image keeps its fixed em size - the stage just wraps it */
@@ -673,8 +704,336 @@
 
     /* cpaas visual is a column that stretches: keep the stage as wide as the image */
     .moneyart-cpaas-visual .moneyart-visual-stage {
-      align-self: flex-start;
+      align-self: center;
     }
   }
 
   
+.moneyart-business-modelsection {
+
+  .moneyart-card-payout {
+
+    .moneyart-visual-stage {
+      position: relative;
+      overflow: visible;
+
+      .moneyart-tracking-badge {
+    position: absolute;
+    z-index: 6;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 112px !important;
+    height: 34px !important;
+    padding: 6px 12px !important;
+    border-radius: 50px;
+    background: rgba(51, 51, 51, 0.06);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    border: 1px solid rgba(147, 133, 255, 0.18);
+    // box-shadow: 5.06px 6.08px 31.3px 0px rgba(121, 118, 255, 0.3803921569);
+    color: #20203A;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    pointer-events: none;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+        .tracking-icon {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+
+          font-size: 13px;
+          color: #29243f;
+        }
+
+        // Subtle glass reflection
+        &::before {
+          content: "";
+          position: absolute;
+          inset: 1px;
+          border-radius: inherit;
+
+          background: linear-gradient(
+            110deg,
+            rgba(255, 255, 255, 0.4),
+            transparent 55%
+          );
+
+          pointer-events: none;
+        }
+      }
+
+      // Left side badge
+      .tracking-left {
+        left: -50%;
+        top: 39%;
+        transform: translateY(-50%);
+
+      }
+
+      // Right side badge
+      .tracking-right {
+        right: -55%;
+        top: 55%;
+        transform: translateY(-50%);
+      }
+    }
+  }
+
+  // Tablet
+  @media (min-width: 768px) and (max-width: 1279.98px) {
+    .moneyart-card-payout {
+      .moneyart-visual-stage {
+
+        .tracking-left {
+          left: -45%;
+        }
+
+        .tracking-right {
+          right: -45%;
+        }
+      }
+    }
+  }
+
+  // Desktop
+  @media (min-width: 1280px) {
+    .moneyart-card-payout {
+      .moneyart-visual-stage {
+
+        .moneyart-tracking-badge {
+          width: 11.2em;
+          height: 3.4em;
+          gap: 0.8em;
+          font-size: 1.2em;
+          padding: 0.6em 1.2em;
+        }
+
+        .tracking-icon {
+          font-size: 1.3em;
+        }
+
+        .tracking-left {
+          left: -50%;
+          top: 39%;
+        }
+
+        .tracking-right {
+          right: -55%;
+          top: 55%;
+        }
+      }
+    }
+  }
+}
+
+.moneyart-business-modelsection {
+
+  /* ══════════════════════════════════════════════════════════════
+     KYC CARD
+     The stage is a fixed-ratio box (338 x 381, same as your design
+     image). Everything inside it is positioned in % of that box, so the
+     woman and the three glass badges scale together on every screen.
+
+     tune later:  --kw  woman width      --kx / --ky  position (centre)
+                  --bw  badge width      (all in % of the stage)
+     ══════════════════════════════════════════════════════════════ */
+  .moneyart-card-kyc {
+
+    .moneyart-kyc-visual {
+      overflow: visible;
+    }
+
+    /* stage: explicit size, so it can never collapse */
+    .moneyart-kyc-visual .moneyart-visual-stage {
+      flex: none;
+      width: min(100%, 300px);
+      max-width: 100%;
+      aspect-ratio: 338 / 381;
+      container-type: inline-size;       /* lets the text use cqw */
+    }
+
+    /* ── woman (big rounded photo in the middle) ── */
+    .moneyart-visual-stage > .moneyart-gif-kyc-woman {
+    --kw: 63%;
+    --kx: 71%;
+    --ky: 74%;
+
+      position: absolute;
+      z-index: 3;
+      left: var(--kx);
+      top: var(--ky);
+      width: var(--kw);
+      height: auto;
+      max-width: none;
+      aspect-ratio: 0.84;
+      object-fit: cover;
+      transform: translate(-50%, -50%);
+      border-radius: 50% 50% 46% 46% / 40% 40% 34% 34%;
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      background: #fff;
+      box-shadow:
+        0 0 0 1px rgba(137, 125, 255, 0.25),
+        0 12px 30px rgba(107, 96, 220, 0.16);
+      pointer-events: none;
+    }
+
+    /* ── glass badges: common design ── */
+    .moneyart-kyc-glass-badge {
+      --bx: 50%;
+      --by: 50%;
+      --bw: 16%;
+
+      position: absolute;
+      z-index: 7;
+      left: var(--bx);
+      top: var(--by);
+      width: var(--bw);
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-radius: 28%;
+      border: 1px solid rgba(147, 133, 255, 0.18);
+      background: rgba(51, 51, 51, 0.06);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      backdrop-filter: blur(2px);
+      box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 0.95),
+        inset 0 -2px 5px rgba(145, 132, 255, 0.12),
+        0 8px 22px rgba(102, 91, 205, 0.17),
+        0 0 16px rgba(255, 255, 255, 0.45);
+      pointer-events: none;
+
+      /* glossy reflection */
+      &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.45), transparent 65%);
+        pointer-events: none;
+      }
+
+      img {
+        position: relative;
+        z-index: 1;
+        display: block;
+        width: 62%;
+        height: auto;
+        aspect-ratio: 1;
+        object-fit: contain;
+      }
+    }
+
+    /* top right: KYC completed */
+    .moneyart-kyc-verified {
+--bx: 92.5%;
+    --by: 35%;
+    --bw: 27.6%;
+    gap: 2%;
+
+      img { width: 46%; }
+
+      span {
+        position: relative;
+        z-index: 2;
+        color: #25213f;
+        font-size: 2.5cqw;
+        line-height: 1.15;
+        font-weight: 500;
+        text-align: center;
+      }
+    }
+
+    /* bottom left: eye scanner */
+    .moneyart-kyc-eye {
+    --bx: 36%;
+    --by: 97%;
+    --bw: 21.4%;
+    }
+
+    /* bottom right: fingerprint */
+    .moneyart-kyc-fingerprint {
+    --bx: 98.6%;
+    --by: 97%;
+    --bw: 21.4%;
+    }
+
+    /* desktop: stage = 33.8em x 38.1em, centred in the card like your design */
+    @media (min-width: 1280px) {
+      .moneyart-kyc-visual {
+        right: 6.5em;
+        bottom: 7.2em;
+        width: 33.8em;
+        height: 38.1em;
+        align-items: stretch;
+      }
+
+      .moneyart-kyc-visual .moneyart-visual-stage {
+        width: 100%;
+        height: 100%;
+        aspect-ratio: auto;
+      }
+    }
+  }
+}
+
+
+.moneyart-business-modelsection {
+
+  /* ── gifs on the dashboard image ── */
+
+  /* half circle chart, top right  (the speedometer's arc fills ~68% of the gif, so the gif is bigger than the gauge) */
+  .moneyart-gif-unified-speedometer { --fx: 89.1%;
+    --fy: 34.9%;
+    --fw: 14.3%; }
+
+  /* verified seal in the left glass pill */
+  .moneyart-gif-unified-received    { --fx: 69.6%;
+    --fy: 32.4%;
+    --fw: 7%; }
+
+  /* play store + app store in the search bar (enable the <img> tags in the html first) */
+  .moneyart-gif-unified-playstore   { --fx: 81.5%; --fy: 56.1%; --fw: 4%; }
+  .moneyart-gif-unified-appstore    { --fx: 84.1%; --fy: 56.1%; --fw: 4%; }
+
+
+  /* ── corner badge: bottom-left version (only this card uses the modifier) ──
+     the extra class in the selector makes it win over the top-right rules
+     at every breakpoint, so the order of the blocks does not matter */
+  .moneyart-corner-badge.moneyart-corner-badge--bottom-left {
+    top: auto;
+    right: auto;
+    left: 14px;
+    bottom: 14px;
+  }
+
+  /* this card has no badge on the right, so the title needs no extra padding */
+  .moneyart-card-unified .moneyart-business-card-copy h3 {
+    padding-right: 0;
+  }
+
+  @media (min-width: 768px) {
+    .moneyart-corner-badge.moneyart-corner-badge--bottom-left {
+      left: 18px;
+      bottom: 18px;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .moneyart-corner-badge.moneyart-corner-badge--bottom-left {
+      left: 5.6em;
+      bottom: 4.9em;
+    }
+
+    .moneyart-card-unified .moneyart-business-card-copy h3 {
+      padding-right: 0;
+    }
+  }
+}

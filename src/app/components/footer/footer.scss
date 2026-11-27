@@ -97,11 +97,8 @@
 
 .moneyart-footer-actions {
   display: flex;
-  justify-content: flex-end;
   align-items: flex-end;
-  gap: 58px;
-  margin-top: -35px;
-  padding-right: 10px;
+
 }
 
 .moneyart-footer-action-block {
@@ -291,7 +288,7 @@
 /* Copyright */
 
 .moneyart-footer-bottom {
-  margin-top: 22px;
+  margin-top: 12px;
 
   p {
     color: rgba(255, 255, 255, 0.8);
@@ -314,12 +311,11 @@
 
   .moneyart-footer-actions {
     margin-top: 35px;
-    justify-content: flex-start;
     padding-right: 0;
   }
 
   .moneyart-footer-bottom {
-    margin-top: 35px;
+    margin-top: 25px;
   }
 }
 
@@ -355,13 +351,12 @@
   }
 
   .moneyart-footer-actions {
-    gap: 35px;
     margin-top: 35px;
     flex-wrap: wrap;
   }
 
   .moneyart-footer-bottom {
-    margin-top: 30px;
+    margin-top: 20px;
     padding-top: 15px;
     border-top: 1px solid rgba(255, 255, 255, 0.18);
   }

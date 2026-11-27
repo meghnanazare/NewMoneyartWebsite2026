@@ -29,6 +29,7 @@
             <!-- NEW: corner shield badge (same markup in every card) -->
             <span class="moneyart-corner-badge" aria-hidden="true">
               <img src="../../../../../../src/assets/Images/moneyart-gifs-renamed/security-shield.gif" alt="" class="moneyart-gif-shield">
+              <img src="../../../../../../src/assets/Images/tick-corner.png" alt="" class="moneyart-badge-tick">
             </span>
 
             <div class="moneyart-business-card-copy">
@@ -53,6 +54,7 @@
           <article class="moneyart-business-card moneyart-card-payment" data-aos="fade-up" data-aos-delay="80">
             <span class="moneyart-corner-badge" aria-hidden="true">
               <img src="../../../../../../src/assets/Images/moneyart-gifs-renamed/security-shield.gif" alt="" class="moneyart-gif-shield">
+              <img src="../../../../../../src/assets/Images/tick-corner.png" alt="" class="moneyart-badge-tick">
             </span>
 
             <div class="moneyart-business-card-copy">
@@ -76,21 +78,46 @@
         <!-- ============ PAYOUT ============ -->
         <div class="col-12 col-md-4">
           <article class="moneyart-business-card moneyart-card-payout moneyart-card-large" data-aos="fade-up">
-            <span class="moneyart-corner-badge" aria-hidden="true">
-              <img src="../../../../../../src/assets/Images/moneyart-gifs-renamed/security-shield.gif" alt="" class="moneyart-gif-shield">
-            </span>
+          
 
             <div class="moneyart-business-card-copy">
               <h3>Smarter Payouts &amp; <br> Seamless Settlements</h3>
               <p>Automate disbursements, streamline reconciliation, track transactions in real time, and manage fund movements with greater accuracy and transparency.</p>
               <a class="moneyart-business-link" href="#products">Know More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
             </div>
-            <div class="moneyart-business-visual moneyart-payout-visual" role="img" aria-label="Payout activity and settlement chart">
-              <div class="moneyart-visual-stage">
-                <img src="../../../../../../src/assets/Images/smart-payout-img.png" class="payout-main-img img-fluid" alt="">
-                <img src="../../../../../../src/assets/Images/moneyart-gifs-renamed/payout-received.gif" class="moneyart-float moneyart-gif-payout" alt="" loading="lazy">
-              </div>
-            </div>
+<div class="moneyart-business-visual moneyart-payout-visual"
+     role="img"
+     aria-label="Payout activity and settlement chart">
+
+  <div class="moneyart-visual-stage">
+
+    <img src="../../../../../../src/assets/Images/smart-payout-img.png"
+         class="payout-main-img img-fluid"
+         alt="">
+
+    <img src="../../../../../../src/assets/Images/moneyart-gifs-renamed/payout-received.gif"
+         class="moneyart-float moneyart-gif-payout"
+         alt=""
+         loading="lazy">
+
+    <!-- Left Tracking Badge -->
+    <div class="moneyart-tracking-badge tracking-left">
+      <span class="tracking-icon">
+        <img src="/src/assets/Images/rupees-glass.svg">
+      </span>
+      <span>tracking</span>
+    </div>
+
+    <!-- Right Tracking Badge -->
+    <div class="moneyart-tracking-badge tracking-right">
+      <span class="tracking-icon">
+       <img src="/src/assets/Images/rupees-glass.svg">
+      </span>
+      <span>tracking</span>
+    </div>
+
+  </div>
+</div>
           </article>
         </div>
 
@@ -99,6 +126,7 @@
           <article class="moneyart-business-card moneyart-card-utility moneyart-card-large" data-aos="fade-up" data-aos-delay="70">
             <span class="moneyart-corner-badge" aria-hidden="true">
               <img src="../../../../../../src/assets/Images/moneyart-gifs-renamed/security-shield.gif" alt="" class="moneyart-gif-shield">
+              <img src="../../../../../../src/assets/Images/tick-corner.png" alt="" class="moneyart-badge-tick">
             </span>
 
             <div class="moneyart-business-card-copy">
@@ -118,25 +146,55 @@
         <!-- ============ KYC ============ -->
         <div class="col-12 col-md-4">
           <article class="moneyart-business-card moneyart-card-kyc moneyart-card-large" data-aos="fade-up" data-aos-delay="140">
-            <span class="moneyart-corner-badge" aria-hidden="true">
-              <img src="../../../../../../src/assets/Images/moneyart-gifs-renamed/security-shield.gif" alt="" class="moneyart-gif-shield">
-            </span>
+          
 
             <div class="moneyart-business-card-copy">
               <h3>Seamless KYC, Smarter Onboarding</h3>
               <p>Streamline identity checks, reduce manual effort, and accelerate onboarding with secure, efficient, and hassle-free verification processes that help businesses build trust and stay compliant.</p>
               <a class="moneyart-business-link" href="#products">Know More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
             </div>
-            <div class="moneyart-business-visual moneyart-kyc-visual" role="img" aria-label="Identity verification preview">
-              <div class="moneyart-visual-stage">
-                <!-- CHECK: this src was utility-img.png in your file (same as the utility card). Point it at the KYC image. -->
-                <!-- <img src="../../../../../../src/assets/Images/utility-img.png" class="kyc-main-img img-fluid" alt=""> -->
-                <img src="../../../../../../src/assets/Images/moneyart-gifs-renamed/kyc-woman.gif"   class="moneyart-float moneyart-gif-kyc-woman"       alt="" loading="lazy">
-                <img src="../../../../../../src/assets/Images/moneyart-gifs-renamed/eye-scanner.gif" class="moneyart-float moneyart-gif-kyc-eye"         alt="" loading="lazy">
-                <img src="../../../../../../src/assets/Images/moneyart-gifs-renamed/fingerprint.gif" class="moneyart-float moneyart-gif-kyc-fingerprint" alt="" loading="lazy">
-                <img src="../../../../../../src/assets/Images/moneyart-gifs-renamed/money-received.gif" class="moneyart-float moneyart-gif-kyc-verified" alt="" loading="lazy">
-              </div>
-            </div>
+
+<div class="moneyart-business-visual moneyart-kyc-visual position-relative"
+     role="img"
+     aria-label="Identity verification preview">
+
+  <div class="moneyart-visual-stage">
+
+    <!-- Main KYC Woman GIF -->
+    <img
+      src="../../../../../../src/assets/Images/moneyart-gifs-renamed/kyc-woman.gif"
+      class=" moneyart-gif-kyc-woman"
+      alt=""
+      loading="lazy">
+
+    <!-- KYC Verified Glass Badge -->
+    <div class="moneyart-kyc-glass-badge moneyart-kyc-verified">
+      <img
+        src="../../../../../../src/assets/Images/moneyart-gifs-renamed/money-received.gif"
+        alt=""
+        loading="lazy">
+      <span>KYC<br>Completed</span>
+    </div>
+
+    <!-- Eye Scanner Glass Badge -->
+    <div class="moneyart-kyc-glass-badge moneyart-kyc-eye">
+      <img
+        src="../../../../../../src/assets/Images/moneyart-gifs-renamed/eye-scanner.gif"
+        alt=""
+        loading="lazy">
+    </div>
+
+    <!-- Fingerprint Glass Badge -->
+    <div class="moneyart-kyc-glass-badge moneyart-kyc-fingerprint">
+      <img
+        src="../../../../../../src/assets/Images/moneyart-gifs-renamed/fingerprint.gif"
+        alt=""
+        loading="lazy">
+    </div>
+
+  </div>
+</div>
+
           </article>
         </div>
       </div>
@@ -144,9 +202,15 @@
       <div class="row g-2">
 
         <!-- ============ UNIFIED DASHBOARD ============ -->
-        <div class="col-12 col-lg-12">
+<div class="col-12 col-lg-12">
           <article class="moneyart-business-card moneyart-card-unified moneyart-card-small" data-aos="fade-up">
-          
+
+            <!-- corner badge: bottom-LEFT for this card only (modifier class) -->
+            <span class="moneyart-corner-badge moneyart-corner-badge--bottom-left" aria-hidden="true">
+              <!-- use the same silver tick image you used in the other cards' badge -->
+              <img src="../../../../../../src/assets/Images/tick-corner.png" alt="" class="moneyart-badge-tick">
+              <img src="../../../../../../src/assets/Images/moneyart-gifs-renamed/security-shield.gif" alt="" class="moneyart-gif-shield">
+            </span>
 
             <div class="moneyart-business-card-copy">
               <h3>Unified Dashboard</h3>
@@ -156,6 +220,17 @@
             <div class="moneyart-business-visual moneyart-unified-visual" role="img" aria-label="Unified dashboard mobile preview">
               <div class="moneyart-visual-stage">
                 <img src="../../../../../../src/assets/Images/unified-dashboard.png" class="unified-main-img img-fluid" alt="">
+
+                <!-- half circle chart (top right of the dashboard) -->
+                <img src="../../../../../../src/assets/Images/Speedometer (1).gif"     class="moneyart-float moneyart-gif-unified-speedometer" alt="" loading="lazy">
+
+                <!-- verified seal in the glass pill on the left of the dashboard -->
+                <img src="../../../../../../src/assets/Images/Successfully Done copy.gif"  class="moneyart-float moneyart-gif-unified-received"     alt="" loading="lazy">
+
+                
+                <img src="../../../../../../src/assets/Images/Play Store Button.gif" class="moneyart-float moneyart-gif-unified-playstore" alt="" loading="lazy">
+                <img src="../../../../../../src/assets/Images/App Store Button.gif"   class="moneyart-float moneyart-gif-unified-appstore"  alt="" loading="lazy">
+               
               </div>
             </div>
           </article>
@@ -167,9 +242,7 @@
         <!-- ============ COLLECTIONS ============ -->
         <div class="col-12 col-lg-4">
           <article class="moneyart-business-card moneyart-card-collections moneyart-card-large" data-aos="fade-up">
-            <span class="moneyart-corner-badge" aria-hidden="true">
-              <img src="../../../../../../src/assets/Images/moneyart-moneyart-gifs-renamed-renamed/security-shield.gif" alt="" class="moneyart-gif-shield">
-            </span>
+         
 
             <div class="moneyart-business-card-copy">
               <h3>Smart Collections</h3>
@@ -189,6 +262,7 @@
           <article class="moneyart-business-card moneyart-card-cpaas moneyart-card-large" data-aos="fade-up" data-aos-delay="80">
             <span class="moneyart-corner-badge" aria-hidden="true">
               <img src="../../../../../../src/assets/Images/moneyart-gifs-renamed/security-shield.gif" alt="" class="moneyart-gif-shield">
+              <img src="../../../../../../src/assets/Images/tick-corner.png" alt="" class="moneyart-badge-tick">
             </span>
 
             <div class="moneyart-business-card-copy">
