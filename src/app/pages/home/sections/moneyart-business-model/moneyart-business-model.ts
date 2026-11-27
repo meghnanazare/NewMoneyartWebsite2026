@@ -19,42 +19,23 @@ export class MoneyartBusinessModelComponent {
       title: 'White Label Solutions',
       lines: [
         'Ready-to-use fintech platforms with your own brand.',
-        'Quick setup with full customization.',
+        'Quick setup with full customization and SDKs access.',
         'Perfect for startups and big businesses.'
       ],
       image: '/src/assets/Images/white-label-img.png',
       link: '#contact'
     },
     {
-      title: 'Payment Gateway',
+      title: 'Api Services',
       lines: [
-        'Accept cards, UPI and wallets with a single integration.',
-        'Smart routing with high success rates.',
-        'Built for scale, secured end to end.'
+        'Easy-to-integrate APIs for AEPS, Recharge, PAN & more.',
+        'Add services to your website or app.',
+        'Simple guides and 24x7 tech support.'
       ],
       image: '/src/assets/Images/white-label-img.png',
       link: '#contact'
     },
-    {
-      title: 'Banking as a Service',
-      lines: [
-        'Launch accounts, cards and payouts on your own app.',
-        'Licensed banking partners behind the scenes.',
-        'Go live in weeks, not months.'
-      ],
-      image: '/src/assets/Images/white-label-img.png',
-      link: '#contact'
-    },
-    {
-      title: 'Bill Payments & Recharge',
-      lines: [
-        'Utilities, DTH, mobile and more in one place.',
-        'Instant confirmation and commission payouts.',
-        'Ready APIs for every operator.'
-      ],
-      image: '/src/assets/Images/white-label-img.png',
-      link: '#contact'
-    }
+
   ];
 
   active = 0;

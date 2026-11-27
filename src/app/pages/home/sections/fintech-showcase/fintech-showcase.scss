@@ -57,7 +57,7 @@
       height: 2.1em;
       border-radius: 999px;
       background: #8a7dff;
-      box-shadow: 0 0 14px rgba(129, 113, 255, 0.34);
+      // box-shadow: 0 0 14px rgba(129, 113, 255, 0.34);
     }
 
     .text-dark {
@@ -434,7 +434,7 @@
     font-weight: 500;
     font-size: clamp(24px, 2.3vw, 35.21px);
     text-align: center;
-    color: #9595DB;
+    color: #8080ff;
 
     span { color: #20203A !important; }
   }

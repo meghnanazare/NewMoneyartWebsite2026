@@ -34,7 +34,7 @@ export class HomePage {
     title: 'Explore Future-Ready Banking System',
     highlight: '& Verification Technology',
     description:
-      'Power smarter banking with next-gen technology and seamless verification solutions. Simplify transactions, strengthen security, and verify identities with confidence.',
+      'Power smarter banking with next-gen technology and seamless verification solutions. Simplify\ntransactions, strengthen security, and verify identities with confidence.',
     actions: [
       { label: 'Get Solution!', href: '#products', variant: 'primary' },
       { label: 'Contact Us', href: '#contact', variant: 'secondary' },

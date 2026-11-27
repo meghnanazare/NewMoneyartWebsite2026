@@ -1,0 +1,541 @@
+:host {
+  display: block;
+}
+
+/* ==========================================================================
+   BUSINESS MODEL  –  responsive, carousel version
+
+   How it scales
+   -------------
+   The blue background image (white-label-bg.png, 3768 x 5745) is split in
+   3 pieces so it never stretches, whatever the height of the content is:
+     - top 60 %     -> notch + flat dark area      (image, natural ratio)
+     - middle       -> flat #20203A fill           (grows with the content)
+     - bottom 35 %  -> U-shape + finger + arc      (image, natural ratio)
+
+   From 768px up everything is sized in `cqw` (1cqw = 1% of the card width)
+   so the section is a perfect scaled copy of your design at every laptop /
+   desktop / tablet width. Below 768px a stacked mobile layout is used.
+   ========================================================================== */
+
+.moneyart-business-model {
+  position: relative;
+  overflow: hidden;
+  padding: 30px 0 0;
+
+  /* ------------------------------------------------------------------
+     CARD  (container for the cqw units)
+     ------------------------------------------------------------------ */
+  .moneyart-business-model-card {
+    --lion-w: min(100cqw, 520px);  /* width of the lion image                   */
+    --pull: -0.1966;               /* how far the text slides up over the lion  */
+
+    position: relative;
+    display: flow-root;
+    width: 100%;
+    max-width: 1920px;
+    margin: 0 auto;
+    container-type: inline-size;
+    isolation: isolate;
+  }
+
+  /* ------------------------------------------------------------------
+     BACKGROUND (3 pieces)
+     1.5245 = 5745 / 3768  (image height / image width)
+     ------------------------------------------------------------------ */
+  .moneyart-bm-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      background-image: url('../../../assets/Images/white-label-bg.png');
+      background-repeat: no-repeat;
+      background-size: 100% auto;
+    }
+
+    &::before {
+      top: 0;
+      height: calc(100cqw * 1.5245 * 0.6);
+      background-position: center top;
+    }
+
+    &::after {
+      bottom: 0;
+      height: calc(100cqw * 1.5245 * 0.35);
+      background-position: center bottom;
+    }
+
+    .moneyart-bm-bg-fill {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100cqw * 1.5245 * 0.6 - 2px);
+      bottom: calc(100cqw * 1.5245 * 0.35 - 2px);
+      background: #20203A;
+    }
+  }
+
+  /* ------------------------------------------------------------------
+     TITLE  (sits inside the top-left tab of the background)
+     ------------------------------------------------------------------ */
+  .moneyart-business-title {
+    position: relative;
+    z-index: 3;
+    width: fit-content;
+    margin: 8cqw 0 0 6cqw;
+    text-align: left;
+
+    h6 {
+      margin: 0 0 6px;
+      color: #ffffff;
+      font-size: clamp(20px, 5.6cqw, 30px);
+      line-height: 1.2;
+      font-weight: 500;
+
+      span {
+        color: #aaa5ff;
+      }
+    }
+
+    p {
+      margin: 0;
+      color: #fff;
+      font-size: clamp(11px, 3.2cqw, 15px);
+
+font-family: "Zalando Sans SemiExpanded", sans-serif !important;
+      span {
+        color: #20203A;
+        background-color: #BDFF3E;
+      }
+    }
+  }
+
+  /* ------------------------------------------------------------------
+     CAROUSEL
+     ------------------------------------------------------------------ */
+  .moneyart-carousel {
+    --arrow: 36px;
+    --arrow-x: max(4%, 22px);   /* distance of the arrow from the card edge  */
+
+    position: relative;
+    z-index: 2;
+    margin-top: 2cqw;
+    outline: none;
+
+    &:focus-visible {
+      outline: 2px solid rgba(149, 149, 219, 0.6);
+      outline-offset: -2px;
+      border-radius: 20px;
+    }
+  }
+
+  .moneyart-carousel-viewport {
+    overflow: hidden;
+  }
+
+  .moneyart-carousel-track {
+    display: flex;
+    transition: transform 0.65s cubic-bezier(0.2, 0.75, 0.25, 1);
+    will-change: transform;
+  }
+
+  .moneyart-slide {
+    flex: 0 0 100%;
+    min-width: 0;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+
+    &.is-active {
+      opacity: 1;
+    }
+  }
+
+  /* ---------- left / right buttons ---------- */
+  .moneyart-carousel-arrow {
+    position: absolute;
+    z-index: 5;
+    top: calc(var(--lion-w) * 0.8655 * 0.31);   /* middle of the lion image */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--arrow);
+    height: var(--arrow);
+    padding: 0;
+    color: #ffffff;
+    background: #14142b;
+    border: 1px solid rgba(149, 149, 219, 0.35);
+    border-radius: 50%;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+    cursor: pointer;
+    translate: 0 -50%;
+    transition: background-color 0.25s ease, border-color 0.25s ease, scale 0.25s ease;
+
+    svg {
+      width: 44%;
+      height: 44%;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    &:hover,
+    &:focus-visible {
+      background: #3a3a8c;
+      border-color: #8080ff;
+      scale: 1.08;
+      outline: none;
+    }
+
+    &:active {
+      scale: 0.94;
+    }
+
+    &.is-prev {
+      left: var(--arrow-x);
+    }
+
+    &.is-next {
+      right: var(--arrow-x);
+    }
+  }
+
+  /* ------------------------------------------------------------------
+     LION IMAGE + CHECK NOW BUTTON
+     ------------------------------------------------------------------ */
+  .moneyart-lion-visual {
+    position: relative;
+    z-index: 1;
+    width: var(--lion-w);
+    margin: 0 auto;
+  }
+
+  .moneyart-lion-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+
+  .moneyart-business-btn {
+    position: absolute;
+    z-index: 3;
+    left: 50%;
+    top: 70%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.85em 2em;
+    color: #ffffff;
+    background: #3333334D;
+    border: 1px solid rgba(147, 133, 255, 0.5);
+    border-radius: 50px;
+    font-size: 13px;
+    line-height: 1;
+    white-space: nowrap;
+    text-decoration: none;
+    backdrop-filter: blur(13px);
+    -webkit-backdrop-filter: blur(13px);
+    box-shadow: 3.28px 3.28px 0.55px -3.83px #FFFFFFBF inset;
+    translate: -50% -50%;
+    transition: translate 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
+
+    &:hover,
+    &:focus-visible {
+      color: #ffffff;
+      translate: -50% calc(-50% - 2px);
+      box-shadow:
+        0 0 18px rgba(103, 91, 255, 0.55),
+        inset 0 0 10px rgba(103, 91, 255, 0.2);
+    }
+  }
+
+  /* ------------------------------------------------------------------
+     SERVICE HEADING + TEXT  (slides up over the bottom of the lion image)
+     ------------------------------------------------------------------ */
+  .moneyart-business-description-cursive {
+    position: relative;
+    z-index: 2;
+    max-width: 700px;
+    margin: calc(var(--lion-w) * var(--pull)) auto 0;
+    padding: 0 5cqw;
+    text-align: center;
+
+    h3 {
+      margin: 0;
+      color: #ffffff;
+      font-family: "Allison", cursive;
+      font-size: clamp(36px, 10.5cqw, 56px);
+      line-height: 1.1;
+      font-weight: 500;
+
+      span {
+        color: #8080FF;
+      }
+    }
+
+    p {
+      margin: 4px 0 0;
+      color: rgba(255, 255, 255, 0.48);
+      font-size: clamp(12px, 3.4cqw, 15px);
+      line-height: 1.6;
+      font-family: "Zalando Sans SemiExpanded", sans-serif !important;
+    }
+
+    .moneyart-desc-line {
+      display: block;
+    }
+  }
+
+  /* ------------------------------------------------------------------
+     CONNECTING IS THE FIRST STEP
+     ------------------------------------------------------------------ */
+  .moneyart-business-description {
+    position: relative;
+    z-index: 3;
+    max-width: 700px;
+    margin: 9cqw auto 0;
+    padding: 0 5cqw;
+    text-align: center;
+
+    h3 {
+      margin: 0;
+      color: #ffffff;
+      font-size: clamp(20px, 5.8cqw, 30px);
+      line-height: 1.15;
+      font-weight: 500;
+
+      span {
+        color: #8080ff;
+      }
+    }
+  }
+
+  /* ------------------------------------------------------------------
+     STATISTICS
+     ------------------------------------------------------------------ */
+  .moneyart-business-stats {
+    position: relative;
+    z-index: 3;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6cqw 3cqw;
+    width: 88cqw;
+    max-width: 760px;
+    margin: 7cqw auto 0;
+  }
+
+  .moneyart-business-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+
+    strong {
+      color: #ffffff;
+      font-size: clamp(26px, 8cqw, 40px);
+      line-height: 1;
+      font-weight: 400;
+      font-family: "Zalando Sans SemiExpanded", sans-serif !important;
+    }
+
+    span {
+      margin-top: 8px;
+      color: #ffffff;
+      font-weight: 400;
+      font-size: clamp(11px, 3.2cqw, 16px);
+      line-height: 1.3;
+      white-space: nowrap;
+      font-family: "Zalando Sans SemiExpanded", sans-serif !important;
+    }
+  }
+
+  /* ------------------------------------------------------------------
+     FINGER AREA  (same height as the bottom piece of the bg image,
+     so the icons always stay around the finger)
+     ------------------------------------------------------------------ */
+  .moneyart-hand-section {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    margin-top: 6cqw;
+    aspect-ratio: 3768 / 2011;
+  }
+
+  .moneyart-floating-icon {
+    --icon: clamp(28px, 7.5cqw, 48px);
+
+    position: absolute;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--icon);
+    height: var(--icon);
+    color: #ffffff;
+    border: 1px solid rgba(147, 140, 255, 0.7);
+    border-radius: 50%;
+    background: #7976FF33;
+    box-shadow:
+      0 0 24px 0 #7976FF inset,
+      0 0 32px 0 #7976FF;
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    translate: -50% -50%;
+    animation: moneyart-floating-icon 3s ease-in-out infinite;
+
+    i {
+      font-size: calc(var(--icon) * 0.32);
+    }
+  }
+
+  .moneyart-icon-1 {
+    left: 36.1%;
+    top: 6.1%;
+  }
+
+  .moneyart-icon-2 {
+    left: 63.9%;
+    top: 6.1%;
+    animation-delay: 0.6s;
+  }
+
+  .moneyart-icon-3 {
+    left: 23.7%;
+    top: 31.2%;
+    animation-delay: 1.1s;
+  }
+
+  .moneyart-icon-4 {
+    left: 76.3%;
+    top: 31.2%;
+    animation-delay: 1.6s;
+  }
+
+
+  /* ==================================================================
+     TABLET + LAPTOP + DESKTOP  (>= 768px)
+     Exact copy of the design, scaled with the card width.
+     1cqw = 1% of the card  =  15.12px on a 1536px wide screen
+     ================================================================== */
+  @media (min-width: 768px) {
+
+    .moneyart-business-model-card {
+      --lion-w: 60cqw;
+      --pull: -0.1966;
+    }
+
+    .moneyart-business-title {
+      margin: 3.5cqw 0 0 9.26cqw;
+
+      h6 {
+        margin-bottom: 0.4cqw;
+        font-size: max(20px, 2.12cqw);
+      }
+
+      p {
+        font-size: max(11.5px, 1.06cqw);
+        line-height: 1.25;
+      }
+    }
+
+    .moneyart-carousel {
+      --arrow: max(34px, 2.2cqw);
+      --arrow-x: calc(22.6% - var(--arrow) / 2);
+
+      margin-top: 6.66cqw;
+    }
+
+    .moneyart-carousel-arrow.is-next {
+      right: var(--arrow-x);
+    }
+
+    .moneyart-business-btn {
+      top: 72%;
+      font-size: max(12px, 0.93cqw);
+    }
+
+    .moneyart-business-description-cursive {
+      padding: 0;
+
+      h3 {
+        font-size: max(38px, 3.97cqw);
+      }
+
+      p {
+        margin-top: 0;
+        font-size: max(12.5px, 1.06cqw);
+      }
+    }
+
+    .moneyart-business-description {
+      margin-top: 8.4cqw;
+      padding: 0;
+
+      h3 {
+        font-size: max(22px, 2.12cqw);
+        line-height: 1.1;
+      }
+    }
+
+    .moneyart-business-stats {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      width: 69cqw;
+      max-width: none;
+      margin-top: 5.1cqw;
+    }
+
+    .moneyart-business-stat {
+      strong {
+        font-size: max(24px, 2.65cqw);
+      }
+
+      span {
+        margin-top: 0.4cqw;
+        font-size: max(11px, 1.12cqw);
+      }
+    }
+
+    .moneyart-hand-section {
+      margin-top: 4.76cqw;
+    }
+
+    .moneyart-floating-icon {
+      --icon: max(40px, 4.63cqw);
+    }
+  }
+}
+
+
+/* ==========================================================================
+   FLOATING ANIMATION
+   ========================================================================== */
+@keyframes moneyart-floating-icon {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .moneyart-business-model .moneyart-carousel-track,
+  .moneyart-business-model .moneyart-slide,
+  .moneyart-business-model .moneyart-floating-icon {
+    transition-duration: 0.01ms;
+    animation: none;
+  }
+}

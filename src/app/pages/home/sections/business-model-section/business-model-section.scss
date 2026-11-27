@@ -26,13 +26,13 @@
 
     h2 {
       margin: 0 0 8px;
-      color: #20203a;
+      color: #20203A;
       font-size: clamp(26px, 7vw, 40px);
       line-height: 1.2;
       font-weight: 500;
 
       span {
-        color: #9595db;
+        color: #8080ff;
       }
     }
 
@@ -95,10 +95,10 @@
 
   /* card background images */
   .moneyart-card-banking {
-    background-image: url('../../../../../../src/assets/Images/smart-digital-bg.png');
+    background-image: url('../../../../../../src/assets/Images/smart-digital-bg-1.png');
   }
   .moneyart-card-payment {
-    background-image: url('../../../../../../src/assets/Images/seamless-payment-bg.png');
+    background-image: url('../../../../../../src/assets/Images/seamless-payment-bg-1.png');
   }
   .moneyart-card-payout {
     background-image: url('../../../../../../src/assets/Images/smart-payout-bg.png');
@@ -364,7 +364,7 @@
       }
 
       p {
-        max-width: 42em;
+        max-width: 28em;
         margin: 0.833em 0 1.167em 0;
         font-size: 1.2em;
       }
@@ -383,7 +383,7 @@
       max-width: 100%;
     }
     .moneyart-card-collections .moneyart-business-card-copy {
-      max-width: 72%;
+      max-width: 84%;
     }
 
     .moneyart-business-link {
@@ -555,15 +555,15 @@
     --fw: 18%; }
 
   /* payment: incoming arrow next to "Amount Received" */
-  .moneyart-gif-payment-arrow    {     --fx: 32%;
-    --fy: 46%;
-    --fw: 14%; }
-  .moneyart-gif-payment-arrow-down    {      --fx: 22%;
-    --fy: 24%;
-    --fw: 13%;
+  .moneyart-gif-payment-arrow    {         --fx: 31.5%;
+    --fy: 46.2%;
+    --fw: 12%;}
+  .moneyart-gif-payment-arrow-down    {      --fx: 21.5%;
+    --fy: 24.3%;
+    --fw: 12%;
     --fr: 180deg; }
   /* payout: the round button in the middle of the pill */
-  .moneyart-gif-payout           {     --fx: 50%;
+  .moneyart-gif-payout           {     --fx: 48%;
     --fy: 49%;
     --fw: 72%; }
   .moneyart-utility-banking-received { --fx: 74%;
@@ -622,6 +622,7 @@
       width: 100%;
       height: auto;
       object-fit: contain;
+      margin-top: 7px;
     }
 
     /* silver tick seal that sits on the top edge of the black block
@@ -674,7 +675,7 @@
 top: 3.6em;
         right: 2.4em;
         width: 3.5em;
-        height: 5.4em;
+        height:5.6em;
         padding:3px;
         border-radius: 15px;
 
@@ -822,8 +823,8 @@ top: 3.6em;
         }
 
         .tracking-right {
-          right: -55%;
-          top: 55%;
+                right: -48%;
+        top: 55%;
         }
       }
     }
@@ -933,18 +934,18 @@ top: 3.6em;
 
     /* top right: KYC completed */
     .moneyart-kyc-verified {
---bx: 92.5%;
-    --by: 35%;
-    --bw: 27.6%;
+    --bx: 104.5%;
+    --by: 48%;
+    --bw: 34.6%;
     gap: 2%;
 
-      img { width: 46%; }
+      img { width: 62%; }
 
       span {
         position: relative;
         z-index: 2;
         color: #25213f;
-        font-size: 2.5cqw;
+        font-size: 3cqw;
         line-height: 1.15;
         font-weight: 500;
         text-align: center;
@@ -1000,8 +1001,12 @@ top: 3.6em;
     --fw: 7%; }
 
   /* play store + app store in the search bar (enable the <img> tags in the html first) */
-  .moneyart-gif-unified-playstore   { --fx: 81.5%; --fy: 56.1%; --fw: 4%; }
-  .moneyart-gif-unified-appstore    { --fx: 84.1%; --fy: 56.1%; --fw: 4%; }
+  .moneyart-gif-unified-playstore   {    --fx: 84.5%;
+    --fy: 56.3%;
+    --fw: 5%;}
+  .moneyart-gif-unified-appstore    { --fx: 82%;
+    --fy: 56.1%;
+    --fw: 5%; }
 
 
   /* ── corner badge: bottom-left version (only this card uses the modifier) ──
@@ -1037,3 +1042,6 @@ top: 3.6em;
     }
   }
 }
+.moneyart-gif-payout-done {--fx: 47%;
+    --fy: 22%;
+    --fw: 32%; }
