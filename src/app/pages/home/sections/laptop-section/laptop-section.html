@@ -6,10 +6,31 @@
         <div class="laptop-wrap">
           <div class="laptop-frame">
 
-            <!-- laptop image (pedestal + bottom gradient are part of this image) -->
-            <img class="laptop-img" src="/src/assets/Images/lap-image.png" alt="Moneyart dashboard on laptop" />
+            <!-- laptop image (pedestal + bottom gradient are part of this image; the screen is plain black) -->
+            <img class="laptop-img" src="/src/assets/Images/laptop-screen-updated.png" alt="Moneyart dashboard on laptop" />
 
-            <!-- GIFs / images placed on top of the laptop screen -->
+            <!-- NEW: everything that lives ON the laptop screen. It is cut to the screen shape
+                 (rounded corners + notch) with screen-mask.png, so nothing leaks over the frame. -->
+            <div class="screen-layer" aria-hidden="true">
+              <!-- 1. background video -->
+              <video
+                class="screen-video"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="auto"
+                disablepictureinpicture
+              >
+                <source src="/src/assets/Images/laptop-bg-video.webm" type="video/webm" />
+                <source src="/src/assets/Images/laptop-bg-video.gif" type="video/mp4" />
+              </video>
+
+              <!-- 2. dashboard screen on top of the video -->
+              <img class="screen-dashboard" src="/src/assets/Images/laptop-dashboard.png" alt="" />
+            </div>
+
+            <!-- GIFs / images placed on top of the dashboard (unchanged) -->
             <div class="slots">
               <!-- purple success badge in the wallet card -->
               <div class="slot success-badge">

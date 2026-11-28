@@ -29,6 +29,52 @@
         -webkit-user-drag: none;
       }
 
+      /* ---------- NEW: video + dashboard inside the laptop screen ----------
+         Everything is sized in % of the laptop image width (left / width = %,
+         top / height = cqw), exactly like the gif slots below, so it scales
+         with the laptop on every screen.
+         The layer is cut to the screen shape (rounded corners + camera notch)
+         with screen-mask.png. */
+      .screen-layer {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+        isolation: isolate;               /* keeps the blend below inside this layer */
+
+        -webkit-mask-image: url('/src/assets/Images/screen-mask.png');
+        mask-image: url('/src/assets/Images/screen-mask.png');
+        -webkit-mask-size: 100% 100%;
+        mask-size: 100% 100%;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+
+        /* background video: fills the whole screen */
+        .screen-video {
+          position: absolute;
+          left: 19.25%;
+          top: 1.86cqw;
+          width: 61.18%;
+          height: 31.46cqw;
+          object-fit: cover;
+          background: #1b1a5a;            /* shown for a split second before the video starts */
+          filter: saturate(1.15) brightness(0.85);   /* a little deeper so the dashboard text stays readable */
+        }
+
+        /* dashboard: black parts let the video shine through, white cards stay white.
+           change to `mix-blend-mode: normal` if you want the dashboard fully solid. */
+        .screen-dashboard {
+          position: absolute;
+          left: 20.69%;
+          top: 3.72cqw;
+          width: 58.15%;
+          height: auto;
+          mix-blend-mode: screen;
+          user-select: none;
+          -webkit-user-drag: none;
+        }
+      }
+
       /* ---------- GIF / image overlays ----------
          Measured on a 2145px wide laptop image.
          left / width  = % of image width
@@ -51,18 +97,18 @@
 
           /* half circle chart (1200 x 1200 canvas, gauge sits in the middle) */
           &.half-chart {
-            left: 68.5%;
-            top: 8.87cqw;
-            width: 8.98%;
+            left: 66.34%;
+            top: 9.23cqw;
+            width: 8.02%;
             aspect-ratio: 1 / 1;
           }
 
           /* lavender pill behind the two store icons */
           &.store-capsule {
-            left: 66.5%;
-            top: 18.89cqw;
-            width: 4.06%;
-            height: 1.96cqw;
+            left: 65.59%;
+            top: 19.17cqw;
+            width: 3.63%;
+            height: 1.75cqw;
             border-radius: 999px;
             background: linear-gradient(180deg, #d3cff8 0%, #bdb7f0 100%);
             box-shadow: inset 0 2px 6px rgba(80, 70, 200, 0.25);
@@ -70,22 +116,22 @@
 
           /* store icons (500 x 500 canvas, icon sits left of centre) */
           &.store-play {
-           left: 67.69%;
-    top: 17.7cqw;
-    width: 3.7%;
+           left: 66.65%;
+    top: 18.10cqw;
+    width: 3.31%;
     aspect-ratio: 1 / 1;
           }
 // success badge (purple check + dots) in the white wallet card
 &.success-badge {
-    left: 58%;
-    top: 10.50cqw;
-    width: 4.26%;
+    left: 56.96%;
+    top: 10.68cqw;
+    width: 3.81%;
     aspect-ratio: 1 / 1;
 }
           &.store-app {
-        left: 65.9%;
-    top: 17.7cqw;
-    width: 3.7%;
+        left: 65.05%;
+    top: 18.10cqw;
+    width: 3.31%;
     aspect-ratio: 1 / 1;
           }
         }

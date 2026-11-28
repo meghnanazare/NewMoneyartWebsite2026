@@ -27,6 +27,8 @@ export class LaptopSectionComponent implements AfterViewInit, OnDestroy {
 
   private section: HTMLElement | null = null;
   private frame: HTMLElement | null = null;
+  private video: HTMLVideoElement | null = null;
+  private videoObserver: IntersectionObserver | null = null;
   private current = 1;
   private target = 1;
   private raf = 0;
@@ -64,6 +66,29 @@ export class LaptopSectionComponent implements AfterViewInit, OnDestroy {
     this.updateTarget();
     this.current = this.target;
     this.apply();
+    this.setupVideo();
+  }
+
+  /** NEW: keeps the screen video playing (loops forever) and pauses it while the laptop is off screen. */
+  private setupVideo(): void {
+    const video = (this.section?.querySelector('.screen-video') as HTMLVideoElement | null) ?? null;
+    if (!video) return;
+    this.video = video;
+
+    video.muted = true; // browsers only autoplay muted video
+    video.play().catch(() => {});
+
+    if ('IntersectionObserver' in window) {
+      this.zone.runOutsideAngular(() => {
+        this.videoObserver = new IntersectionObserver((entries) => {
+          for (const e of entries) {
+            if (e.isIntersecting) video.play().catch(() => {});
+            else video.pause();
+          }
+        });
+        this.videoObserver.observe(video);
+      });
+    }
   }
 
   private onScroll = (): void => {
@@ -99,5 +124,6 @@ export class LaptopSectionComponent implements AfterViewInit, OnDestroy {
     window.removeEventListener('scroll', this.onScroll, true);
     window.removeEventListener('resize', this.onScroll);
     cancelAnimationFrame(this.raf);
+    this.videoObserver?.disconnect();
   }
 }
