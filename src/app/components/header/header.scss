@@ -267,3 +267,438 @@
     transition: none;
   }
 }
+
+
+/* ==========================================================================
+   MEGA MENU  (Products + Solutions)  -  added, nothing above was changed
+   desktop / tablet  >= 768px : glass panel that drops under the header bar
+   mobile            <  768px : accordion inside the mobile menu
+   ========================================================================== */
+
+/* the trigger looks exactly like the other nav links */
+.moneyart-nav-trigger {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: rgba(255, 255, 255, 0.8);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 180ms ease;
+
+  &::after {
+    position: absolute;
+    right: 0;
+    bottom: -7px;
+    left: 0;
+    height: 1px;
+    background: linear-gradient(90deg, #a999ff, #d7ceff);
+    content: '';
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 180ms ease;
+  }
+
+  .moneyart-caret {
+    font-size: 9px;
+    transition: transform 220ms ease;
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: #fff;
+
+    &::after {
+      transform: scaleX(1);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid rgba(169, 153, 255, 0.7);
+    outline-offset: 6px;
+    border-radius: 6px;
+  }
+}
+
+.moneyart-has-mega.is-open > .moneyart-nav-trigger {
+  color: #fff;
+
+  &::after {
+    transform: scaleX(1);
+  }
+
+  .moneyart-caret {
+    transform: rotate(180deg);
+  }
+}
+
+/* ---------------------------------------------------------------- panel */
+.moneyart-mega {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + 14px);
+  right: 0;
+  left: 0;
+  padding: 22px 22px 20px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 28px;
+  background:
+    radial-gradient(120% 90% at 0% 0%, rgba(150, 128, 255, 0.32) 0%, rgba(150, 128, 255, 0) 55%),
+    radial-gradient(90% 80% at 100% 100%, rgba(189, 255, 62, 0.1) 0%, rgba(189, 255, 62, 0) 60%),
+    linear-gradient(150deg, rgba(42, 36, 98, 0.94), rgba(14, 12, 42, 0.96));
+  box-shadow:
+    0 34px 70px rgba(10, 8, 40, 0.5),
+    3px 3px 0.5px -3.5px rgba(255, 255, 255, 0.75) inset,
+    0 1px 0 rgba(255, 255, 255, 0.22) inset;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px);
+  visibility: hidden;
+  transition: opacity 220ms ease, transform 220ms ease, visibility 220ms ease;
+
+  /* invisible bridge so the panel stays open while the mouse crosses the gap */
+  &::before {
+    position: absolute;
+    top: -16px;
+    right: 0;
+    left: 0;
+    height: 16px;
+    content: '';
+  }
+
+  /* glass shine across the top */
+  &::after {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 46%;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0));
+    content: '';
+    pointer-events: none;
+  }
+}
+
+.moneyart-has-mega.is-open > .moneyart-mega {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+  visibility: visible;
+}
+
+/* solutions = narrower panel, centred under the bar */
+.moneyart-mega-solutions {
+  right: 0;
+  left: 0;
+  width: min(620px, 100%);
+  margin-inline: auto;
+}
+
+.moneyart-mega-head {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.moneyart-mega-title {
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.moneyart-mega-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #bdff3e;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+
+  i {
+    font-size: 10px;
+    transition: transform 180ms ease;
+  }
+
+  &:hover i,
+  &:focus-visible i {
+    transform: translateX(4px);
+  }
+}
+
+/* ----------------------------------------------------------------- grid */
+.moneyart-mega-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.moneyart-mega-solutions .moneyart-mega-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* ---------------------------------------------------------------- cards */
+.moneyart-mega-card {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  height: 100%;
+  padding: 14px 14px 14px 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.02));
+  color: #fff;
+  text-decoration: none;
+  transition: transform 200ms ease, background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+
+  &:hover,
+  &:focus-visible {
+    border-color: rgba(189, 255, 62, 0.4);
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04));
+    box-shadow: 0 14px 30px rgba(8, 6, 34, 0.35);
+    transform: translateY(-3px);
+
+    .moneyart-mega-arrow {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid rgba(189, 255, 62, 0.7);
+    outline-offset: 2px;
+  }
+}
+
+.moneyart-mega-icon {
+  --c1: #7c6cff;
+  --c2: #b3a8ff;
+
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 13px;
+  background: linear-gradient(145deg, var(--c1), var(--c2));
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28), 2px 2px 1px -2px #fff inset;
+  color: #fff;
+  font-size: 16px;
+
+  /* colour of each product / solution icon */
+  &.tone-violet { --c1: #7c6cff; --c2: #b3a8ff; }
+  &.tone-blue   { --c1: #2f7bf5; --c2: #7cc4ff; }
+  &.tone-teal   { --c1: #0fb5a3; --c2: #6ee7d0; }
+  &.tone-lime   { --c1: #7dbb12; --c2: #cfff63; color: #20203a; }
+  &.tone-pink   { --c1: #e83e95; --c2: #ffa3d1; }
+  &.tone-indigo { --c1: #5558e8; --c2: #a5b4fc; }
+  &.tone-gold   { --c1: #e8920b; --c2: #ffd978; }
+  &.tone-amber  { --c1: #b8862a; --c2: #f6e3a3; color: #3a2a06; }
+}
+
+.moneyart-mega-text {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+
+  strong {
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  small {
+    color: rgba(255, 255, 255, 0.62);
+    font-size: 11.5px;
+    font-weight: 400;
+    line-height: 1.4;
+  }
+}
+
+.moneyart-mega-arrow {
+  align-self: center;
+  color: #bdff3e;
+  font-size: 11px;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+
+/* the original `.moneyart-nav a` rules (colour, underline, mobile padding) must not touch the mega links */
+.moneyart-nav .moneyart-mega-card {
+  display: flex;
+  color: #fff;
+  font-size: inherit;
+
+  &::after {
+    display: none;
+  }
+}
+
+.moneyart-nav .moneyart-mega-all {
+  display: inline-flex;
+  padding: 0;
+  color: #bdff3e;
+  font-size: 12px;
+
+  &::after {
+    display: none;
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: #dcff85;
+  }
+}
+
+.moneyart-nav .moneyart-mega-grid > li + li {
+  border-top: 0;
+}
+
+/* -------------------------------------------------- tablet: 2 columns */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .moneyart-mega {
+    padding: 18px;
+  }
+
+  .moneyart-mega-products .moneyart-mega-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* wider screens: header is 940px, give the 4 cards a little more air */
+@media (min-width: 1200px) {
+  .moneyart-mega-card {
+    padding: 16px 14px 16px 14px;
+  }
+}
+
+/* ------------------------------------------------ mobile: accordion */
+@media (max-width: 767.98px) {
+  .moneyart-nav-panel.moneyart-nav-open {
+    max-height: calc(100vh - 110px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .moneyart-nav-trigger {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    padding: 12px 0;
+    font-size: 14px;
+
+    &::after {
+      display: none;
+    }
+
+    .moneyart-caret {
+      font-size: 11px;
+    }
+  }
+
+  .moneyart-mega,
+  .moneyart-mega-solutions {
+    position: static;
+    display: none;
+    width: auto;
+    margin: 0 0 12px;
+    padding: 12px;
+    border-radius: 18px;
+    background: linear-gradient(150deg, rgba(60, 50, 140, 0.35), rgba(255, 255, 255, 0.04));
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.12) inset;
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+    visibility: visible;
+
+    &::before,
+    &::after {
+      display: none;
+    }
+  }
+
+  .moneyart-has-mega.is-open > .moneyart-mega {
+    display: block;
+  }
+
+  .moneyart-mega-head {
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+  }
+
+  .moneyart-mega-grid,
+  .moneyart-mega-solutions .moneyart-mega-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .moneyart-nav .moneyart-mega-card {
+    align-items: center;
+    padding: 10px;
+    border-radius: 14px;
+
+    &:hover,
+    &:focus-visible {
+      transform: none;
+    }
+  }
+
+  .moneyart-mega-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+    font-size: 14px;
+  }
+
+  .moneyart-mega-arrow {
+    opacity: 0.7;
+    transform: none;
+  }
+}
+
+/* very small phones: hide the long descriptions of the 8 products */
+@media (max-width: 359.98px) {
+  .moneyart-mega-text small {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .moneyart-mega,
+  .moneyart-mega-card,
+  .moneyart-mega-arrow,
+  .moneyart-mega-all i,
+  .moneyart-nav-trigger,
+  .moneyart-nav-trigger::after,
+  .moneyart-caret {
+    transition: none;
+  }
+}

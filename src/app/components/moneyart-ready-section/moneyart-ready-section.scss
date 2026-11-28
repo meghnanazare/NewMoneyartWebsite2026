@@ -338,8 +338,8 @@ width: 200px;
 @media (max-width: 575.98px) {
 
   .moneyart-ready-section {
-    min-height: 600px;
-    padding: 55px 18px 90px;
+    min-height: auto;
+    padding: 55px 18px 40px;
 
     &::before {
       top: -30px;

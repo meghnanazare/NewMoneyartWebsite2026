@@ -19,8 +19,84 @@
 
     <div class="moneyart-nav-panel" [class.moneyart-nav-open]="isMenuOpen" id="moneyart-navigation">
       <ul class="moneyart-nav">
-        <li *ngFor="let item of navItems">
-          <a [href]="item.href" (click)="closeMenu()">{{ item.label }}</a>
+        <li
+          *ngFor="let item of navItems"
+          [class.moneyart-has-mega]="item.mega"
+          [class.is-open]="openSub === item.key"
+          (mouseenter)="item.mega && hoverOpen(item.key)"
+          (mouseleave)="item.mega && hoverClose()"
+        >
+          <!-- plain link -->
+          <a *ngIf="!item.mega" [href]="item.href" (click)="closeMenu()">{{ item.label }}</a>
+
+          <!-- item with a mega menu -->
+          <ng-container *ngIf="item.mega">
+            <button
+              type="button"
+              class="moneyart-nav-trigger"
+              aria-haspopup="true"
+              [attr.aria-expanded]="openSub === item.key"
+              [attr.aria-controls]="'moneyart-mega-' + item.key"
+              (click)="toggleSub(item.key)"
+            >
+              <span>{{ item.label }}</span>
+              <i class="fa-solid fa-chevron-down moneyart-caret" aria-hidden="true"></i>
+            </button>
+
+            <!-- PRODUCTS : wide glass panel, 8 cards -->
+            <div
+              *ngIf="item.mega === 'products'"
+              class="moneyart-mega moneyart-mega-products"
+              [id]="'moneyart-mega-' + item.key"
+            >
+              <div class="moneyart-mega-head">
+                <span class="moneyart-mega-title">Our Products</span>
+                <a class="moneyart-mega-all" [href]="item.href" (click)="closeMenu()">
+                  View all <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
+
+              <ul class="moneyart-mega-grid">
+                <li *ngFor="let p of products">
+                  <a class="moneyart-mega-card" [href]="p.href" (click)="closeMenu()">
+                    <span class="moneyart-mega-icon" [ngClass]="p.tone"><i [class]="p.icon" aria-hidden="true"></i></span>
+                    <span class="moneyart-mega-text">
+                      <strong>{{ p.label }}</strong>
+                      <small>{{ p.desc }}</small>
+                    </span>
+                    <i class="fa-solid fa-arrow-right moneyart-mega-arrow" aria-hidden="true"></i>
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <!-- SOLUTIONS : compact glass panel with sub items -->
+            <div
+              *ngIf="item.mega === 'solutions'"
+              class="moneyart-mega moneyart-mega-solutions"
+              [id]="'moneyart-mega-' + item.key"
+            >
+              <div class="moneyart-mega-head">
+                <span class="moneyart-mega-title">Solutions</span>
+                <a class="moneyart-mega-all" [href]="item.href" (click)="closeMenu()">
+                  Explore all <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
+
+              <ul class="moneyart-mega-grid">
+                <li *ngFor="let s of solutions">
+                  <a class="moneyart-mega-card" [href]="s.href" (click)="closeMenu()">
+                    <span class="moneyart-mega-icon" [ngClass]="s.tone"><i [class]="s.icon" aria-hidden="true"></i></span>
+                    <span class="moneyart-mega-text">
+                      <strong>{{ s.label }}</strong>
+                      <small>{{ s.desc }}</small>
+                    </span>
+                    <i class="fa-solid fa-arrow-right moneyart-mega-arrow" aria-hidden="true"></i>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </ng-container>
         </li>
       </ul>
 

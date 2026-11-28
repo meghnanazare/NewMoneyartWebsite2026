@@ -449,8 +449,12 @@
 
       gap: 6px;
     }
-
-
+ .moneyart-trusted-card::before{
+  display: none !important;
+}
+.moneyart-trusted-card::after{
+  display: none !important;
+}
     .moneyart-logo-track-wrapper {
       width: 125px;
       height: 205px;
@@ -523,8 +527,9 @@
     height: 220px;
   }
 }
+
 /* ==========================================================================
-   WHY CHOOSE MONEYART SECTION  (v4 - svg glass shapes)
+   WHY CHOOSE MONEYART SECTION  (v6 - svg glass shapes + insights chip + responsive spacing)
 
    REPLACE everything in your component scss from the
    "WHY CHOOSE MONEYART SECTION" comment to the END of the file with this.
@@ -568,8 +573,18 @@ $wc-security-rim:  url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2
 $wc-insights-fill: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%2237.41%2022.44%20270.58%20309.31%22%3E%3Cpath%20d=%22M275.831%20110.973L296.384%2090.3989C301.366%2085.4214%20301.366%2077.3424%20296.384%2072.352C291.402%2067.3617%20283.349%2067.3617%20278.367%2072.352L257.814%2092.926C237.758%2076.3213%20212.771%2065.4728%20185.439%2062.8819V49.4679H210.923C217.969%2049.4679%20223.665%2043.7501%20223.665%2036.7049C223.665%2029.6597%20217.969%2023.9419%20210.923%2023.9419H134.471C127.424%2023.9419%20121.729%2029.6597%20121.729%2036.7049C121.729%2043.7501%20127.424%2049.4679%20134.471%2049.4679H159.955V62.8819C92.1416%2069.3272%2038.9053%20126.659%2038.9053%20196.243C38.9053%20270.141%2098.9204%20330.254%20172.697%20330.254C246.473%20330.254%20306.489%20270.141%20306.489%20196.243C306.489%20163.876%20294.97%20134.163%20275.831%20110.973Z%22%20fill=%22%23000%22/%3E%3C/svg%3E");
 $wc-insights-rim:  url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%2237.41%2022.44%20270.58%20309.31%22%3E%3Cpath%20d=%22M275.831%20110.973L296.384%2090.3989C301.366%2085.4214%20301.366%2077.3424%20296.384%2072.352C291.402%2067.3617%20283.349%2067.3617%20278.367%2072.352L257.814%2092.926C237.758%2076.3213%20212.771%2065.4728%20185.439%2062.8819V49.4679H210.923C217.969%2049.4679%20223.665%2043.7501%20223.665%2036.7049C223.665%2029.6597%20217.969%2023.9419%20210.923%2023.9419H134.471C127.424%2023.9419%20121.729%2029.6597%20121.729%2036.7049C121.729%2043.7501%20127.424%2049.4679%20134.471%2049.4679H159.955V62.8819C92.1416%2069.3272%2038.9053%20126.659%2038.9053%20196.243C38.9053%20270.141%2098.9204%20330.254%20172.697%20330.254C246.473%20330.254%20306.489%20270.141%20306.489%20196.243C306.489%20163.876%20294.97%20134.163%20275.831%20110.973Z%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%222%22/%3E%3C/svg%3E");
 
-/* one mixin = one glass shape. $ratio = svg width / height */
-@mixin wc-glass-shape($fill, $rim, $ratio) {
+/* one mixin = one glass shape.
+   $ratio = svg width / height,  $gx / $gy = centre (% of the gif box),  $gw = width (% of the gif box)
+   It also works out how far the glass sticks out past the gif box (--ov-*),
+   so on tablet / mobile the gif wrapper can reserve that space and nothing overlaps the text. */
+@mixin wc-glass-shape($fill, $rim, $ratio, $gx, $gy, $gw) {
+  --gx: #{$gx}%;
+  --gy: #{$gy}%;
+  --gw: #{$gw}%;
+  --ov-t: calc(max(0, #{$gw} / (200 * #{$ratio}) - #{$gy} / 100) * var(--img-w));
+  --ov-b: calc(max(0, #{$gy} / 100 + #{$gw} / (200 * #{$ratio}) - 1) * var(--img-w));
+  --ov-l: calc(max(0, #{$gw} / 200 - #{$gx} / 100) * var(--img-w));
+  --ov-r: calc(max(0, #{$gx} / 100 + #{$gw} / 200 - 1) * var(--img-w));
 
   /* glass body: tint + frosted blur, cut to the svg outline.
      It sits ABOVE the GIF (z-index 3), so the GIF shows blurred behind it. */
@@ -614,6 +629,31 @@ $wc-insights-rim:  url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2
 }
 
 
+/* ── nudge settings ──────────────────────────────────────────────
+   Your --nx / --ny values are pixels you tuned in the browser.
+   $wc-tuned-at  = the browser width (px) you tuned them at (1440, 1536, 1920 ...)
+   On every screen the gif is nudged by the same PROPORTION of its own width,
+   and on tablet / mobile its wrapper reserves that space (plus the space the
+   glass sticks out), so glass + gif keep the desktop look and never cover text.
+   $wc-scale-desktop-nudge: false = desktop keeps your exact px values (default)
+                            true  = desktop nudges scale with the screen too
+                                    (only turn on after $wc-tuned-at is right)   */
+$wc-tuned-at: 1536;
+$wc-scale-desktop-nudge: false;
+
+/* one gif = width on tablet/mobile (px), width on desktop (svg units),
+   rotation, nudge x, nudge y (px at $wc-tuned-at) */
+@mixin wc-gif($w, $u, $rot: 0deg, $nx: 0, $ny: 0) {
+  --gif-w: #{$w}px;
+  --gif-u: #{$u};
+  --gif-rot: #{$rot};
+  --nx: #{$nx}px;
+  --ny: #{$ny}px;
+  --kx: calc(#{$nx} * 1690 / (#{$u} * #{$wc-tuned-at}));   /* nudge as a fraction of the gif width */
+  --ky: calc(#{$ny} * 1690 / (#{$u} * #{$wc-tuned-at}));
+}
+
+
 .moneyart-why-choose-section {
   --u: 0.059172cqw;               /* 1 svg unit (100 / 1690) */
 
@@ -639,35 +679,9 @@ $wc-insights-rim:  url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2
   }
 
   /* ══════════════════════════════════════════════════════════════
-     GIF CONTROL PANEL  (one block per GIF)
-       --gif-w     width on tablet / mobile (px)
-       --gif-u     width on desktop (svg units, scales with the page)
-       --gif-rot   rotation (positive = clockwise)
-       --nx / --ny nudge the GIF on desktop (px)
+     GIF CONTROL PANEL  ->  moved to the "GLASS SHAPES" block further down
+     (one line per gif: @include wc-gif(width-tablet, width-desktop, rotation, nudge-x, nudge-y))
      ══════════════════════════════════════════════════════════════ */
-  .moneyart-wc-gif-rocket   { --gif-w: 150px; --gif-u: 200; --gif-rot: 27deg; --nx: 7px;  --ny: -61px; }
-  .moneyart-wc-gif-growth   { --gif-w: 205px; --gif-u: 205; --gif-rot: 0deg;  --nx: 18px; --ny: -44px; }
-  .moneyart-wc-gif-rupee    { --gif-w: 305px; --gif-u: 305; --gif-rot: 0deg;  --nx: 19px; --ny: -39px; }
-  .moneyart-wc-gif-brand    {     --gif-w: 275px;
-    --gif-u: 265;
-    --gif-rot: 0deg;
-    --nx: 25px;
-    --ny: -58px; }
-  .moneyart-wc-gif-tech     { --gif-w: 200px;
-    --gif-u: 200;
-    --gif-rot: 0deg;
-    --nx: 21px;
-    --ny: -28px;}
-  .moneyart-wc-gif-security {     --gif-w: 200px;
-    --gif-u: 200;
-    --gif-rot: 0deg;
-    --nx: -36px;
-    --ny: -22px; }
-  .moneyart-wc-gif-insights {     --gif-w: 200px;
-    --gif-u: 200;
-    --gif-rot: 0deg;
-    --nx: -55px;
-    --ny: 87px;}
 
   /* ══════════════════════════════════════════════════════════════
      CAPSULE  (tablet / mobile: drawn in CSS)
@@ -885,8 +899,18 @@ $wc-insights-rim:  url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2
     align-items: center;
     justify-content: center;
     /* room for the glass, which is bigger than the GIF box (tablet / mobile) */
-    margin: clamp(18px, 5cqw, 34px);
     transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+
+    --img-w: var(--gif-w, 140px);
+    --m-base: clamp(14px, 4cqw, 26px);
+
+    /* tablet / mobile: reserve room around the gif for
+       (a) the glass sticking out of the gif box  (--ov-*, set by the glass mixin)
+       (b) the gif nudge  (--kx / --ky = fraction of the gif width)               */
+    margin-top:    calc(var(--m-base) + max(var(--ov-t, 0px), var(--img-w) * var(--ky, 0) * -1));
+    margin-bottom: calc(var(--m-base) + max(var(--ov-b, 0px), var(--img-w) * var(--ky, 0)));
+    margin-left:   calc(var(--m-base) + max(var(--ov-l, 0px), var(--img-w) * var(--kx, 0) * -1));
+    margin-right:  calc(var(--m-base) + max(var(--ov-r, 0px), var(--img-w) * var(--kx, 0)));
 
     &:hover {
       transform: translateY(-6px) scale(1.04);
@@ -898,11 +922,12 @@ $wc-insights-rim:  url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2
     position: relative;
     z-index: 1;
     display: block;
-    width: var(--gif-w, 140px);
+    width: var(--img-w, 140px);
     max-width: 100%;
     height: auto;
     object-fit: contain;
     rotate: var(--gif-rot, 0deg);
+    translate: calc(var(--img-w) * var(--kx, 0)) calc(var(--img-w) * var(--ky, 0));
     filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.38));
   }
 
@@ -934,22 +959,65 @@ $wc-insights-rim:  url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2
     }
   }
 
-  .moneyart-wc-visual-growth   { --gx: 77%; --gy: 39%; --gw: 48%;  @include wc-glass-shape($wc-growth-fill,   $wc-growth-rim,   1.763); }
-  .moneyart-wc-visual-brand    {     --gx: 47%;
-    --gy: 47%;
-    --gw: 74%; @include wc-glass-shape($wc-brand-fill,    $wc-brand-rim,    1.171); }
-  .moneyart-wc-visual-rupee    {       --gx: 54%;
-    --gy: 46%;
-    --gw: 56%; @include wc-glass-shape($wc-rupee-fill,    $wc-rupee-rim,    0.75); }
-  .moneyart-wc-visual-tech     {    --gx: 33%;
-    --gy: 56%;
-    --gw: 88%; @include wc-glass-shape($wc-tech-fill,     $wc-tech-rim,     0.98); }
-  .moneyart-wc-visual-security {     --gx: 71%;
-    --gy: 22%;
-    --gw: 84%; @include wc-glass-shape($wc-security-fill, $wc-security-rim, 0.904); }
-  .moneyart-wc-visual-insights {    --gx: 64%;
-    --gy: 56%;
-    --gw: 116%; @include wc-glass-shape($wc-insights-fill, $wc-insights-rim, 0.875); }
+  .moneyart-wc-visual-rocket   { @include wc-gif(150, 200, 27deg, 7, -61); }
+
+  .moneyart-wc-visual-growth   {
+    @include wc-gif(205, 205, 0deg, 18, -44);
+    @include wc-glass-shape($wc-growth-fill, $wc-growth-rim, 1.763, 77, 39, 48); }
+
+  .moneyart-wc-visual-brand    {
+    @include wc-gif(275, 265, 0deg, 25, -58);
+    @include wc-glass-shape($wc-brand-fill, $wc-brand-rim, 1.171, 47, 47, 74); }
+
+  .moneyart-wc-visual-rupee    {
+    @include wc-gif(305, 305, 0deg, 19, -39);
+    @include wc-glass-shape($wc-rupee-fill, $wc-rupee-rim, 0.75, 54, 46, 56); }
+
+  .moneyart-wc-visual-tech     {
+    @include wc-gif(200, 200, 0deg, 21, -28);
+    @include wc-glass-shape($wc-tech-fill, $wc-tech-rim, 0.98, 33, 56, 88); }
+
+  .moneyart-wc-visual-security {
+    @include wc-gif(200, 200, 0deg, -36, -22);
+    @include wc-glass-shape($wc-security-fill, $wc-security-rim, 0.904, 71, 22, 84); }
+
+  .moneyart-wc-visual-insights {
+    @include wc-gif(200, 200, 0deg, -55, 87);
+    @include wc-glass-shape($wc-insights-fill, $wc-insights-rim, 0.875, 64, 56, 116); }
+
+  /* ── insights: white pill with the rupee + upi icons, on top of the stopwatch glass ──
+       The chip is anchored to the CENTRE OF THE DIAL (just under the glass centre),
+       so it moves and scales together with the glass on every screen.
+       size  = --chip-w  (share of the glass width, 0.46 = 46%)
+       move  = --chip-x / --chip-y  (extra nudge, in % of the gif width)           */
+  .moneyart-wc-insights-chip {
+    --chip-w: 0.46;
+    --chip-x: 0%;
+    --chip-y: 0%;
+
+    position: absolute;
+    z-index: 4;
+    left: var(--gx);
+    top: var(--gy);
+    /* 0.0709 = (dial centre 56.2% - glass centre 50%) / glass ratio 0.875 */
+    margin: calc(var(--gw) * 0.0709 + var(--chip-y)) 0 0 var(--chip-x);
+    width: calc(var(--gw) * var(--chip-w));
+    aspect-ratio: 252 / 124;
+    transform: translate(-50%, -50%);
+    border-radius: 999px;
+    background: #fff;
+    box-shadow:
+      0 8px 22px rgba(20, 16, 60, 0.28),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    pointer-events: none;
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+  }
 
   /* ── insights ── */
   .moneyart-wc-node-insights {
@@ -981,7 +1049,8 @@ $wc-insights-rim:  url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2
      ────────────────────────────────────────────────────────────── */
   @media (max-width: 767.98px) {
 
-    .moneyart-wc-img { width: calc(var(--gif-w, 140px) * 0.85); }
+    .moneyart-wc-step-visual,
+    .moneyart-wc-insights-visual { --img-w: calc(var(--gif-w, 140px) * 0.85); }
 
     .moneyart-wc-step-title { font-size: 20px; }
 
@@ -1046,31 +1115,25 @@ $wc-insights-rim:  url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2
     .moneyart-wc-arc { display: none; }
 
     /* dotted line - same coordinate system as the svg */
-.moneyart-wc-path {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  display: block;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
+    .moneyart-wc-path {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: block;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
 
-  path {
-    fill: none;
-
-    stroke: url("#moneyart-dotted-gradient");
-    stroke-width: 2.3;
-    stroke-linecap: butt;
-
-    /* dashed pattern */
-    stroke-dasharray: 8 8;
-
-    /* glass-like glow */
-    filter: url("#moneyart-dotted-glow");
-
-    vector-effect: non-scaling-stroke;
-  }
-}
+      path {
+        fill: none;
+        stroke: url("#moneyart-dotted-gradient");
+        stroke-width: 2.3;
+        stroke-linecap: butt;
+        stroke-dasharray: 8 8;
+        filter: url("#moneyart-dotted-glow");
+        vector-effect: non-scaling-stroke;
+      }
+    }
 
     .moneyart-wc-content-flow {
       position: absolute;
@@ -1171,10 +1234,17 @@ $wc-insights-rim:  url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2
       translate: -50% -50%;
     }
 
+    .moneyart-wc-step-visual,
+    .moneyart-wc-insights-visual {
+      --img-w: calc(var(--gif-u, 205) * var(--u));
+    }
+
     .moneyart-wc-img {
-      width: calc(var(--gif-u, 205) * var(--u));
       max-width: none;
-      translate: var(--nx, 0px) var(--ny, 0px);
+
+      @if not $wc-scale-desktop-nudge {
+        translate: var(--nx, 0px) var(--ny, 0px);   /* your exact px values */
+      }
     }
 
     /* x / y = text block, w = text width, cx / cy = GIF centre  (svg units) */
@@ -1232,4 +1302,3 @@ $wc-insights-rim:  url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2
     background: #fff url('../../../../../../src/assets/Images/arc-blue-bg.svg') center top / 100% auto no-repeat;
   }
 }
-

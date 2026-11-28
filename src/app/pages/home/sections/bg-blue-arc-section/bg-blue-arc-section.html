@@ -26,31 +26,14 @@
   focusable="false"
 >
   <defs>
-    <linearGradient
-      id="moneyart-dotted-gradient"
-      x1="0%"
-      y1="0%"
-      x2="100%"
-      y2="100%"
-    >
+    <linearGradient id="moneyart-dotted-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="4.08%" stop-color="#E2E2FF" />
       <stop offset="68.21%" stop-color="#A0A0FF" />
     </linearGradient>
 
     <!-- subtle glow similar to the glass effect -->
-    <filter
-      id="moneyart-dotted-glow"
-      x="-50%"
-      y="-50%"
-      width="200%"
-      height="200%"
-    >
-      <feGaussianBlur
-        in="SourceGraphic"
-        stdDeviation="1.5"
-        result="blur"
-      />
-
+    <filter id="moneyart-dotted-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="1.5" result="blur" />
       <feMerge>
         <feMergeNode in="blur" />
         <feMergeNode in="SourceGraphic" />
@@ -65,12 +48,11 @@
        Q508 844 537 844
        H1290
        Q1338 844 1338 892
-       V1130"
-  />
+       V1156" />                                  <!-- <<< was V1130 -->
 
   <!-- Second connector -->
   <path
-    d="M1301 1314
+    d="M1236 1314                                 
        H520
        Q484 1314 484 1350
        V1815
@@ -79,8 +61,7 @@
        Q1398 1852 1398 1880
        V2470
        Q1398 2500 1368 2500
-       H980"
-  />
+       H980" />                                   <!-- <<< first line was M1301 1314 -->
 </svg>
 
       <div class="moneyart-wc-content-flow">
@@ -220,9 +201,13 @@
                 Monitor transactions, track performance, and manage financial operations with greater visibility through a unified dashboard.
               </p>
             </div>
-            <div class="moneyart-wc-insights-visual moneyart-wc-visual-insights">
-              <img src="/src/assets/Images/Monitoring Eye.gif" alt="Real-Time Insights, Smarter Decisions" class="moneyart-wc-img moneyart-wc-gif-insights">
-            </div>
+<div class="moneyart-wc-insights-visual moneyart-wc-visual-insights">
+  <img src="/src/assets/Images/Monitoring Eye.gif" alt="Real-Time Insights, Smarter Decisions" class="moneyart-wc-img moneyart-wc-gif-insights">
+
+  <span class="moneyart-wc-insights-chip" aria-hidden="true">
+    <img src="/src/assets/Images/insights-group.png" alt="">
+  </span>
+</div>
           </div>
         </div>
 
