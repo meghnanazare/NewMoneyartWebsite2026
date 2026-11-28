@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { AfterViewInit, Component, Inject, NgZone, OnDestroy, PLATFORM_ID } from '@angular/core';
 
 interface ServiceSlide {
   title: string;
@@ -13,7 +14,7 @@ interface ServiceSlide {
   templateUrl: './moneyart-business-model.html',
   styleUrl: './moneyart-business-model.scss',
 })
-export class MoneyartBusinessModelComponent {
+export class MoneyartBusinessModelComponent implements AfterViewInit, OnDestroy {
   slides: ServiceSlide[] = [
     {
       title: 'White Label Solutions',
@@ -40,8 +41,28 @@ export class MoneyartBusinessModelComponent {
 
   active = 0;
 
+  private autoScrollTimer?: ReturnType<typeof setInterval>;
   private touchStartX = 0;
   private touchStartY = 0;
+
+  constructor(
+    @Inject(PLATFORM_ID) private platformId: object,
+    private ngZone: NgZone,
+  ) {}
+
+  ngAfterViewInit(): void {
+    if (isPlatformBrowser(this.platformId)) {
+      this.ngZone.runOutsideAngular(() => {
+        this.autoScrollTimer = setInterval(() => this.ngZone.run(() => this.next()), 5500);
+      });
+    }
+  }
+
+  ngOnDestroy(): void {
+    if (this.autoScrollTimer !== undefined) {
+      clearInterval(this.autoScrollTimer);
+    }
+  }
 
   prev(): void {
     this.active = (this.active - 1 + this.slides.length) % this.slides.length;
