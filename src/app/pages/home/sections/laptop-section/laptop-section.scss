@@ -5,7 +5,8 @@
 .laptop-section {
   position: relative;
   z-index: 1;               /* sits under .moneyart-business-modelsection (z-index: 2), which is what merges them */
-  overflow: visible;        /* scaled laptop is no longer clipped */
+  overflow: visible;        /* preserve vertical overflow from scaling */
+  overflow-x: clip;
   background: #ffffff;
 
   .laptop-wrap {
@@ -97,7 +98,7 @@
 
           /* half circle chart (1200 x 1200 canvas, gauge sits in the middle) */
           &.half-chart {
-            left: 66.34%;
+            left: 67.34%;
             top: 9.23cqw;
             width: 8.02%;
             aspect-ratio: 1 / 1;

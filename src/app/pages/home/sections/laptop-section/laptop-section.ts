@@ -21,17 +21,19 @@ export class LaptopSectionComponent implements AfterViewInit, OnDestroy {
   private zone = inject(NgZone);
 
   private readonly MIN_SCALE = 1;
-  private readonly MAX_SCALE = 1.10;
-  private readonly START_VIEWPORT_RATIO = 1;
-  private readonly END_VIEWPORT_RATIO = 0.15;
+  private readonly DESKTOP_MAX_SCALE = 1.12;
+  private readonly TABLET_MAX_SCALE = 1.07;
+  private readonly MOBILE_MAX_SCALE = 1.04;
 
   private section: HTMLElement | null = null;
   private frame: HTMLElement | null = null;
   private video: HTMLVideoElement | null = null;
   private videoObserver: IntersectionObserver | null = null;
+  private motionPreference: MediaQueryList | null = null;
   private current = 1;
   private target = 1;
   private raf = 0;
+  private scrollRaf = 0;
   private findTries = 0;
 
   constructor(@Inject(PLATFORM_ID) private platformId: object) {}
@@ -59,11 +61,13 @@ export class LaptopSectionComponent implements AfterViewInit, OnDestroy {
     }
 
     this.zone.runOutsideAngular(() => {
+      this.motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+      this.motionPreference.addEventListener('change', this.onMotionPreferenceChange);
       window.addEventListener('scroll', this.onScroll, { passive: true, capture: true });
       window.addEventListener('resize', this.onScroll, { passive: true });
     });
 
-    this.updateTarget();
+    if (!this.motionPreference?.matches) this.updateTarget();
     this.current = this.target;
     this.apply();
     this.setupVideo();
@@ -92,21 +96,46 @@ export class LaptopSectionComponent implements AfterViewInit, OnDestroy {
   }
 
   private onScroll = (): void => {
-    this.updateTarget();
-    if (!this.raf) this.raf = requestAnimationFrame(this.tick);
+    if (this.motionPreference?.matches || this.scrollRaf) return;
+    this.scrollRaf = requestAnimationFrame(() => {
+      this.scrollRaf = 0;
+      if (this.motionPreference?.matches) return;
+      this.updateTarget();
+      if (!this.raf) this.raf = requestAnimationFrame(this.tick);
+    });
   };
 
   private updateTarget(): void {
     if (!this.section) return;
     const rect = this.section.getBoundingClientRect();
     const vh = window.innerHeight;
-    const start = vh * this.START_VIEWPORT_RATIO;
-    const end = vh * this.END_VIEWPORT_RATIO;
-    const p = Math.min(1, Math.max(0, (start - rect.top) / (start - end)));
-    this.target = this.MIN_SCALE + (this.MAX_SCALE - this.MIN_SCALE) * p;
+    const sectionCenter = rect.top + rect.height / 2;
+    const maxDistance = (vh + rect.height) / 2;
+    const progress = Math.min(1, Math.max(0, 1 - Math.abs(sectionCenter - vh / 2) / maxDistance));
+    const easedProgress = progress * progress * (3 - 2 * progress);
+    const viewportWidth = window.innerWidth;
+    const maxScale = viewportWidth <= 767.98
+      ? this.MOBILE_MAX_SCALE
+      : viewportWidth <= 991.98
+        ? this.TABLET_MAX_SCALE
+        : this.DESKTOP_MAX_SCALE;
+    this.target = this.MIN_SCALE + (maxScale - this.MIN_SCALE) * easedProgress;
   }
 
-  /** Eases toward the scroll target: zooms in on scroll down, back out on scroll up. */
+  private onMotionPreferenceChange = (event: MediaQueryListEvent): void => {
+    if (event.matches) {
+      cancelAnimationFrame(this.raf);
+      this.raf = 0;
+      this.current = this.MIN_SCALE;
+      this.target = this.MIN_SCALE;
+      this.apply();
+      return;
+    }
+
+    this.onScroll();
+  };
+
+  /** Smoothly follows scroll progress in either direction. */
   private tick = (): void => {
     this.current += (this.target - this.current) * 0.12;
     if (Math.abs(this.target - this.current) < 0.0005) this.current = this.target;
@@ -123,7 +152,9 @@ export class LaptopSectionComponent implements AfterViewInit, OnDestroy {
     if (!isPlatformBrowser(this.platformId)) return;
     window.removeEventListener('scroll', this.onScroll, true);
     window.removeEventListener('resize', this.onScroll);
+    this.motionPreference?.removeEventListener('change', this.onMotionPreferenceChange);
     cancelAnimationFrame(this.raf);
+    cancelAnimationFrame(this.scrollRaf);
     this.videoObserver?.disconnect();
   }
 }
